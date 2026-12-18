@@ -26,8 +26,8 @@ a { color: inherit; }
 header { background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px); }
 .hd { max-width: 1280px; margin: 0 auto; padding: 16px 24px 0; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .logos { display: flex; align-items: center; gap: 12px; }
-.logo-slot { height: 60px; min-width: 48px; max-width: 170px; border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.logo-slot img { max-height: 60px; max-width: 170px; object-fit: contain; display: block; }
+.logo-slot { height: 48px; min-width: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.logo-slot img { display: block; }
 .logo-slot.vazio { border: 1px dashed var(--border2); padding: 0 12px; color: var(--text3); font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; text-align: center; line-height: 1.2; }
 .logos .x { color: var(--text3); font-size: 16px; }
 .hd-info { flex: 1; min-width: 200px; }
@@ -71,8 +71,8 @@ td.n, th.n { text-align: right; font-family: 'JetBrains Mono', monospace; white-
 tr:last-child td { border-bottom: none; }
 tr.total td { font-weight: 700; border-top: 1px solid var(--border2); }
 tbody tr:hover td { background: rgba(255,255,255,0.02); }
-.ev-nome { font-weight: 700; }
-.ev-local { color: var(--text3); font-size: 12px; margin-top: 2px; }
+.ev-nome { font-weight: 700; white-space: nowrap; }
+.ev-local { color: var(--text3); font-size: 12px; margin-top: 2px; white-space: nowrap; }
 .minibar { display: inline-block; width: 64px; height: 6px; background: var(--surface3); border-radius: 3px; vertical-align: middle; margin-left: 8px; overflow: hidden; }
 .minibar > span { display: block; height: 100%; background: var(--brand); border-radius: 3px; }
 .status { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
@@ -90,6 +90,19 @@ tbody tr:hover td { background: rgba(255,255,255,0.02); }
 .filtros select, .filtros input { font: inherit; font-size: 13px; background: var(--surface2); border: 1px solid var(--border2); color: var(--text); padding: 8px 10px; border-radius: 9px; }
 .filtros input { min-width: 220px; }
 .filtros .conta { color: var(--text3); font-size: 12px; margin-left: auto; }
+.seg { display: inline-flex; background: var(--surface2); border: 1px solid var(--border2); border-radius: 9px; padding: 3px; gap: 2px; }
+.seg button { font: inherit; font-size: 12px; font-weight: 600; color: var(--text2); background: none; border: none; padding: 6px 11px; border-radius: 7px; cursor: pointer; white-space: nowrap; }
+.seg button:hover { color: var(--text); }
+.seg button.on { background: var(--brand-soft); color: var(--text); box-shadow: inset 0 0 0 1px var(--brand); }
+th.grupo { text-align: center; color: var(--text2); border-bottom: 1px solid var(--border2); font-size: 10px; padding-bottom: 6px; }
+th.sep, td.sep { border-left: 1px solid var(--border2); }
+td.sub, th.sub { font-weight: 700; color: var(--text); }
+td.vazio { color: var(--text3); }
+.mix-row { display: grid; grid-template-columns: 200px 1fr 56px 48px; gap: 10px; align-items: center; font-size: 13px; padding: 5px 0; }
+.mix-row .bar { height: 8px; background: var(--surface3); border-radius: 4px; overflow: hidden; }
+.mix-row .bar span { display: block; height: 100%; border-radius: 4px; }
+.mix-grupo { font-size: 11px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: .5px; margin: 14px 0 4px; }
+.mix-grupo:first-child { margin-top: 0; }
 /* calendário */
 .cal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
 .mes h3 { font-size: 14px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; text-transform: capitalize; }
@@ -152,7 +165,6 @@ footer { max-width: 1280px; margin: 0 auto; padding: 10px 24px 40px; color: var(
   <nav class="tabs" id="tabs">
     <button class="tab-btn active" data-tab="geral">Visão geral</button>
     <button class="tab-btn" data-tab="calendario">Calendário</button>
-    <button class="tab-btn" data-tab="eventos">Eventos e entregas</button>
     <button class="tab-btn" data-tab="analises">Análises</button>
   </nav>
 </header>
@@ -161,8 +173,27 @@ footer { max-width: 1280px; margin: 0 auto; padding: 10px 24px 40px; color: var(
   <section class="tab" id="tab-geral">
     <div class="section-title">Resumo da temporada</div>
     <div class="kpis" id="kpis"></div>
-    <div class="section-title">Últimas entregas</div>
-    <div class="grid3" id="ultimos"></div>
+    <div class="section-title" id="titulo-tabela">Eventos entregues</div>
+    <div class="filtros">
+      <input type="search" id="f-busca" placeholder="Buscar evento ou local">
+      <select id="f-status"><option value="">Todos os status</option><option value="entregue">Entregue</option><option value="realizado">Pós em produção</option><option value="agendado">Agendado</option></select>
+      <select id="f-formato"><option value="">Todos os formatos</option></select>
+      <select id="f-produto"><option value="">Todos os produtos</option></select>
+      <div class="seg" id="f-visao" hidden>
+        <button type="button" data-v="total" class="on">Total</button>
+        <button type="button" data-v="marca" id="seg-marca">Por SKU</button>
+        <button type="button" data-v="todos">Todos os SKUs do evento</button>
+      </div>
+      <span class="conta" id="f-conta"></span>
+    </div>
+    <div class="card table-wrap">
+      <table id="tabela-eventos">
+        <thead></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+    <p class="nota" id="nota-tabela">“Por 1.000 pessoas” = garrafas consumidas ÷ público × 1.000. O total usa a média ponderada (volume total ÷ público total), não a média simples dos eventos.</p>
     <div id="bloco-proximos" hidden>
       <div class="section-title">Próximos eventos</div>
       <div class="grid3" id="proximos"></div>
@@ -185,36 +216,6 @@ footer { max-width: 1280px; margin: 0 auto; padding: 10px 24px 40px; color: var(
     <div class="cal-grid" id="calendario"></div>
   </section>
 
-  <section class="tab" id="tab-eventos" hidden>
-    <div class="section-title">Eventos e entregas</div>
-    <div class="filtros">
-      <input type="search" id="f-busca" placeholder="Buscar evento ou local">
-      <select id="f-status"><option value="">Todos os status</option><option value="entregue">Entregue</option><option value="realizado">Pós em produção</option><option value="agendado">Agendado</option></select>
-      <select id="f-formato"><option value="">Todos os formatos</option></select>
-      <select id="f-produto"><option value="">Todos os produtos</option></select>
-      <span class="conta" id="f-conta"></span>
-    </div>
-    <div class="card table-wrap">
-      <table id="tabela-eventos">
-        <thead><tr>
-          <th class="sort on" data-k="data">Data</th>
-          <th class="sort" data-k="evento">Evento</th>
-          <th>Status</th>
-          <th class="sort" data-k="formato">Formato</th>
-          <th class="sort" data-k="destaque">Destaque do cardápio</th>
-          <th class="sort n" data-k="pax">Público</th>
-          <th class="sort n" data-k="volume">Volume (un.)</th>
-          <th class="sort n" data-k="p1000">Por 1.000 pessoas</th>
-          <th>Pós-evento</th>
-          <th>Fotos</th>
-        </tr></thead>
-        <tbody></tbody>
-        <tfoot></tfoot>
-      </table>
-    </div>
-    <p class="nota">“Por 1.000 pessoas” = garrafas consumidas ÷ público × 1.000. O total usa a média ponderada (volume total ÷ público total), não a média simples dos eventos.</p>
-  </section>
-
   <section class="tab" id="tab-analises" hidden>
     <div class="section-title">Destaques</div>
     <div class="insights" id="insights"></div>
@@ -234,6 +235,11 @@ footer { max-width: 1280px; margin: 0 auto; padding: 10px 24px 40px; color: var(
     </div>
 
     <div class="section-title">Cruzamentos</div>
+    <div class="card" id="card-mix" hidden style="margin-bottom:12px">
+      <h3>Garrafas por SKU na temporada</h3>
+      <div class="hint">Soma dos pós-eventos. A porcentagem é a participação do SKU dentro do seu grupo.</div>
+      <div id="mix"></div>
+    </div>
     <div class="grid2">
       <div class="card"><h3>Por formato de bar</h3><div class="hint">Open Bar × Bar Vendido, com consumo ponderado pelo público.</div><div class="table-wrap" id="t-formato"></div></div>
       <div class="card"><h3>Por produto em destaque no cardápio</h3><div class="hint">Rótulo que puxou o cardápio de cada evento.</div><div class="table-wrap" id="t-produto"></div></div>
@@ -287,7 +293,12 @@ function logo(slot, fontes) {
   const tentar = i => {
     if (i >= fontes.length) return;
     const img = new Image();
-    img.onload = () => { slot.classList.remove('vazio'); slot.textContent = ''; img.alt = ''; slot.appendChild(img); };
+    img.onload = () => {
+      // mesma área visual para logos de proporções diferentes (um largo e um mais quadrado)
+      const r = img.naturalWidth / img.naturalHeight, AREA = 2600;
+      let h = Math.sqrt(AREA / r); h = Math.min(h, 44); img.style.height = h + 'px'; img.style.width = (h * r) + 'px';
+      slot.classList.remove('vazio'); slot.textContent = ''; img.alt = ''; slot.appendChild(img);
+    };
     img.onerror = () => tentar(i + 1);
     img.src = fontes[i];
   };
@@ -302,8 +313,9 @@ document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => {
   if (window.__G) graficos(...window.__G); // redesenha: gráficos em aba oculta nascem sem tamanho
 });
 function irParaEventos(busca) {
-  document.querySelector('.tab-btn[data-tab="eventos"]').click();
+  document.querySelector('.tab-btn[data-tab="geral"]').click();
   $('f-busca').value = busca || ''; filtrar();
+  $('titulo-tabela').scrollIntoView({ behavior: 'smooth' });
 }
 
 // ---------- agregações ----------
@@ -393,7 +405,6 @@ function render(D) {
       <div class="top"><div><div class="data">${dCurta(e.data)} · ${esc(e.formato || '')}</div><div class="ev-nome" style="margin-top:4px">${esc(e.evento)}</div><div class="ev-local">${esc(e.local)}</div></div>${badge(e.st)}</div>
       ${e.st === 'agendado' ? '' : `<div class="nums"><div>Público<b>${nf(e.pax)}</b></div><div>Garrafas<b>${nf(e.volume)}</b></div><div>Por 1.000<b>${nf(e.p1000, 1)}</b></div></div>`}
       <div class="links">${e.st === 'agendado' ? `<span class="tag">${esc(e.destaque || 'Cardápio a definir')}</span>` : linkBtn(e.pos_evento, 'doc', 'Pós-evento') + linkBtn(e.fotos, 'foto', 'Fotos')}</div></div>`;
-  $('ultimos').innerHTML = feitos.slice(-3).reverse().map(card).join('') || '<p class="nota">Nenhum evento realizado ainda.</p>';
   const prox = EV.filter(e => e.st === 'agendado');
   $('bloco-proximos').hidden = !prox.length;
   $('proximos').innerHTML = prox.slice(0, 6).map(card).join('');
@@ -421,14 +432,17 @@ function render(D) {
   const opts = (sel, vals) => { $(sel).innerHTML += [...new Set(vals.filter(Boolean))].sort().map(v => `<option>${esc(v)}</option>`).join(''); };
   opts('f-formato', EV.map(e => e.formato)); opts('f-produto', EV.map(e => e.destaque));
   window.__EV = EV; window.__media = media;
-  ['f-busca', 'f-status', 'f-formato', 'f-produto'].forEach(id => $(id).oninput = filtrar);
-  document.querySelectorAll('#tabela-eventos th.sort').forEach(th => th.onclick = () => {
-    const mesmo = th.classList.contains('on');
-    document.querySelectorAll('#tabela-eventos th.sort').forEach(x => x.classList.remove('on', 'asc'));
-    th.classList.add('on'); if (mesmo ? !ORD.asc : th.dataset.k === 'data' || th.dataset.k === 'evento') th.classList.add('asc');
-    ORD = { k: th.dataset.k, asc: th.classList.contains('asc') }; filtrar();
+  window.__SKU = catalogoSkus(EV, D.grupo_principal || D.marca.nome);
+  if (window.__SKU.length) {
+    $('f-visao').hidden = false;
+    $('seg-marca').textContent = 'Por SKU ' + (D.grupo_principal || D.marca.nome);
+    if (window.__SKU.length < 2) $('f-visao').querySelector('[data-v="todos"]').remove();
+  }
+  $('f-visao').querySelectorAll('button').forEach(b => b.onclick = () => {
+    $('f-visao').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    VISAO = b.dataset.v; filtrar();
   });
-  $('tabela-eventos').querySelector('th.on').classList.add('asc');
+  ['f-busca', 'f-status', 'f-formato', 'f-produto'].forEach(id => $(id).oninput = filtrar);
   filtrar();
 
   window.__G = window.Chart ? [EV, feitos, comNum, media, brand] : null;
@@ -436,27 +450,89 @@ function render(D) {
   analises(EV, comNum, media, totVol, totPax);
 }
 
-let ORD = { k: 'data', asc: true };
+let ORD = { k: 'data', asc: true }, VISAO = 'total';
+const ORDEM_GRUPOS = g => /bar players/i.test(g) ? 9 : /outr/i.test(g) ? 5 : 6;
+function catalogoSkus(EV, principal) {
+  const m = new Map();
+  for (const e of EV) for (const x of e.skus || []) {
+    if (!m.has(x.grupo)) m.set(x.grupo, new Map());
+    const g = m.get(x.grupo); g.set(x.sku, (g.get(x.sku) || 0) + x.garrafas);
+  }
+  return [...m.entries()].map(([grupo, skus]) => ({
+    grupo, principal: grupo === principal,
+    skus: [...skus.entries()].sort((a, b) => b[1] - a[1]).map(([sku, total]) => ({ sku, total, curto: sku.replace(new RegExp('^' + principal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+', 'i'), '') }))
+  })).sort((a, b) => (b.principal - a.principal) || (ORDEM_GRUPOS(a.grupo) - ORDEM_GRUPOS(b.grupo)) || a.grupo.localeCompare(b.grupo));
+}
+const qtdSku = (e, grupo, sku) => { const x = (e.skus || []).find(y => y.grupo === grupo && y.sku === sku); return x ? x.garrafas : null; };
+const totGrupo = (e, grupo) => { const L = (e.skus || []).filter(y => y.grupo === grupo); return L.length ? L.reduce((a, y) => a + y.garrafas, 0) : null; };
+
+function colunas() {
+  const ag = e => e.st === 'agendado';
+  const max = Math.max(...window.__EV.map(e => e.p1000 || 0));
+  const soma = (F, f) => { const v = F.map(f).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
+  const C = [
+    { t: 'Data', k: 'data', f: e => `<span class="mono" style="white-space:nowrap">${dCurta(e.data)}</span>` },
+    { t: 'Evento', k: 'evento', f: e => `<div class="ev-nome">${esc(e.evento)}</div><div class="ev-local">${esc(e.local)}</div>` },
+  ];
+  if (VISAO === 'total') C.push(
+    { t: 'Status', f: e => badge(e.st) },
+    { t: 'Formato', k: 'formato', f: e => `<span class="tag">${esc(e.formato || '—')}</span>` },
+    { t: 'Destaque do cardápio', k: 'destaque', f: e => esc(e.destaque || '—') });
+  C.push({ t: 'Público', k: 'pax', n: 1, f: e => ag(e) ? '—' : nf(e.pax), tot: F => nf(soma(F, e => e.pax)) });
+  if (VISAO === 'total') {
+    C.push({ t: 'Volume (un.)', k: 'volume', n: 1, f: e => ag(e) ? '—' : nf(e.volume), tot: F => nf(soma(F, e => e.volume)) });
+  } else {
+    const grupos = window.__SKU.filter(g => VISAO === 'todos' || g.principal);
+    for (const g of grupos) {
+      g.skus.forEach((s, i) => C.push({ t: g.principal || grupos.length > 1 ? s.curto : s.sku, g: g.grupo, sep: i === 0, k: 'sku:' + g.grupo + '|' + s.sku, n: 1,
+        v: e => qtdSku(e, g.grupo, s.sku), f: e => { const v = qtdSku(e, g.grupo, s.sku); return v == null ? '' : nf(v); }, tot: F => nf(soma(F, e => qtdSku(e, g.grupo, s.sku))) }));
+      if (g.skus.length > 1) C.push({ t: 'Total', g: g.grupo, sub: 1, k: 'tot:' + g.grupo, n: 1,
+        v: e => totGrupo(e, g.grupo), f: e => { const v = totGrupo(e, g.grupo); return v == null ? '' : nf(v); }, tot: F => nf(soma(F, e => totGrupo(e, g.grupo))) });
+    }
+  }
+  C.push({ t: 'Por 1.000 pessoas', k: 'p1000', n: 1, sep: VISAO !== 'total',
+    f: e => ag(e) ? '—' : nf(e.p1000, 1) + (VISAO === 'total' ? `<span class="minibar"><span style="width:${(e.p1000 || 0) / max * 100}%"></span></span>` : ''),
+    tot: F => { const pax = soma(F, e => e.pax), vol = soma(F, e => e.volume); return nf(p1000(vol, pax), 1) + (VISAO === 'total' ? '<span class="minibar" style="visibility:hidden"></span>' : ''); } });
+  if (VISAO !== 'todos') C.push(
+    { t: 'Pós-evento', f: e => ag(e) ? '<span class="pendente">—</span>' : linkBtn(e.pos_evento, 'doc', 'Abrir') },
+    { t: 'Fotos', f: e => ag(e) ? '<span class="pendente">—</span>' : linkBtn(e.fotos, 'foto', 'Abrir') });
+  return C;
+}
+function valorOrd(e, C) { const c = C.find(x => x.k === ORD.k); return c && c.v ? c.v(e) : e[ORD.k]; }
 function filtrar() {
   const b = $('f-busca').value.trim().toLowerCase(), st = $('f-status').value, fo = $('f-formato').value, pr = $('f-produto').value;
+  const C = colunas();
+  if (!C.some(c => c.k === ORD.k)) ORD = { k: 'data', asc: true };
   let L = window.__EV.filter(e => (!b || (e.evento + ' ' + e.local).toLowerCase().includes(b)) && (!st || e.st === st) && (!fo || e.formato === fo) && (!pr || e.destaque === pr));
-  L.sort((x, y) => { const a = x[ORD.k] ?? '', c = y[ORD.k] ?? ''; const r = typeof a === 'number' && typeof c === 'number' ? a - c : String(a).localeCompare(String(c), 'pt-BR'); return ORD.asc ? r : -r; });
-  const max = Math.max(...window.__EV.map(e => e.p1000 || 0));
-  $('tabela-eventos').querySelector('tbody').innerHTML = L.map(e => `<tr>
-    <td class="mono" style="white-space:nowrap">${dCurta(e.data)}</td>
-    <td><div class="ev-nome">${esc(e.evento)}</div><div class="ev-local">${esc(e.local)}</div></td>
-    <td>${badge(e.st)}</td>
-    <td><span class="tag">${esc(e.formato || '—')}</span></td>
-    <td>${esc(e.destaque || '—')}</td>
-    <td class="n">${e.st === 'agendado' ? '—' : nf(e.pax)}</td>
-    <td class="n">${e.st === 'agendado' ? '—' : nf(e.volume)}</td>
-    <td class="n">${e.st === 'agendado' ? '—' : nf(e.p1000, 1) + `<span class="minibar"><span style="width:${(e.p1000 || 0) / max * 100}%"></span></span>`}</td>
-    <td>${e.st === 'agendado' ? '<span class="pendente">—</span>' : linkBtn(e.pos_evento, 'doc', 'Abrir')}</td>
-    <td>${e.st === 'agendado' ? '<span class="pendente">—</span>' : linkBtn(e.fotos, 'foto', 'Abrir')}</td></tr>`).join('');
+  L.sort((x, y) => {
+    const a = valorOrd(x, C) ?? '', c = valorOrd(y, C) ?? '';
+    if (a === '' || c === '') return (a === '') - (c === '');  // vazios sempre no fim
+    const r = typeof a === 'number' && typeof c === 'number' ? a - c : String(a).localeCompare(String(c), 'pt-BR');
+    return ORD.asc ? r : -r;
+  });
+  const T = $('tabela-eventos');
+  const th = c => `<th class="${[c.k ? 'sort' : '', c.n ? 'n' : '', c.sep ? 'sep' : '', c.sub ? 'sub' : '', ORD.k === c.k ? 'on' + (ORD.asc ? ' asc' : '') : ''].join(' ')}"${c.k ? ` data-k="${esc(c.k)}"` : ''}>${esc(c.t)}</th>`;
+  let head = '';
+  if (C.some(c => c.g)) {
+    let row = '', i = 0;
+    while (i < C.length) {
+      const g = C[i].g; let n = 1; while (i + n < C.length && C[i + n].g === g) n++;
+      row += g ? `<th class="grupo sep" colspan="${n}">${esc(g)}</th>` : `<th colspan="${n}"></th>`; i += n;
+    }
+    head += `<tr>${row}</tr>`;
+  }
+  T.querySelector('thead').innerHTML = head + `<tr>${C.map(th).join('')}</tr>`;
+  T.querySelector('tbody').innerHTML = L.map(e => `<tr>${C.map(c => { const v = c.f(e); return `<td class="${[c.n ? 'n' : '', c.sep ? 'sep' : '', c.sub ? 'sub' : '', v === '' ? 'vazio' : ''].join(' ')}">${v === '' ? '—' : v}</td>`; }).join('')}</tr>`).join('');
   const F = L.filter(e => e.st !== 'agendado' && e.pax);
-  const pax = F.reduce((a, e) => a + e.pax, 0), vol = F.reduce((a, e) => a + (e.volume || 0), 0);
-  $('tabela-eventos').querySelector('tfoot').innerHTML = F.length ? `<tr class="total"><td colspan="5">Total${L.length < window.__EV.length ? ' (filtrado)' : ''}</td><td class="n">${nf(pax)}</td><td class="n">${nf(vol)}</td><td class="n">${nf(p1000(vol, pax), 1)}<span class="minibar" style="visibility:hidden"></span></td><td colspan="2"></td></tr>` : '';
+  T.querySelector('tfoot').innerHTML = F.length ? `<tr class="total">${C.map((c, i) => `<td class="${[c.n ? 'n' : '', c.sep ? 'sep' : ''].join(' ')}">${i === 0 ? 'Total' + (L.length < window.__EV.length ? ' (filtro)' : '') : c.tot ? c.tot(F) : ''}</td>`).join('')}</tr>` : '';
+  T.querySelectorAll('th.sort').forEach(h => h.onclick = () => {
+    const k = h.dataset.k, mesmo = ORD.k === k;
+    ORD = { k, asc: mesmo ? !ORD.asc : (k === 'data' || k === 'evento' || k === 'formato' || k === 'destaque') }; filtrar();
+  });
   $('f-conta').textContent = `${L.length} de ${window.__EV.length} eventos`;
+  $('nota-tabela').textContent = VISAO === 'total'
+    ? '“Por 1.000 pessoas” = garrafas consumidas ÷ público × 1.000. O total usa a média ponderada (volume total ÷ público total), não a média simples dos eventos.'
+    : 'Garrafas por SKU, conforme o pós-evento de cada festa. “—” indica que o SKU não foi servido ou não foi medido naquele evento. “Por 1.000 pessoas” considera o volume total da marca.';
 }
 
 function graficos(EV, feitos, comNum, media, brand) {
@@ -508,6 +584,15 @@ function analises(EV, comNum, media, totVol, totPax) {
   const porProduto = agrupar(comNum, 'destaque').sort((a, b) => b.p1000 - a.p1000);
   const porLocal = agrupar(comNum, e => (e.local || '').trim()).sort((a, b) => b.volume - a.volume);
   $('t-formato').innerHTML = tabelaGrupo(porFormato, 'Formato');
+  if (window.__SKU.length) {
+    $('card-mix').hidden = false;
+    $('mix').innerHTML = window.__SKU.map(g => {
+      const tot = g.skus.reduce((a, s) => a + s.total, 0), max = Math.max(...g.skus.map(s => s.total));
+      const cor = g.principal ? 'var(--brand)' : /bar players/i.test(g.grupo) ? 'rgba(255,255,255,0.28)' : 'var(--s1)';
+      const nEv = s => EV.filter(e => (e.skus || []).some(x => x.grupo === g.grupo && x.sku === s.sku)).length;
+      return `<div class="mix-grupo">${esc(g.grupo)} · ${nf(tot)} garrafas</div>` + g.skus.map(s => `<div class="mix-row" title="${esc(s.sku)}: em ${nEv(s)} evento(s)"><span>${esc(s.sku)}</span><span class="bar"><span style="width:${s.total / max * 100}%;background:${cor}"></span></span><span class="mono" style="text-align:right">${nf(s.total)}</span><span class="mono" style="text-align:right;color:var(--text3)">${pct(s.total / tot)}</span></div>`).join('');
+    }).join('');
+  }
   $('t-produto').innerHTML = tabelaGrupo(porProduto, 'Produto');
   $('t-local').innerHTML = tabelaGrupo(porLocal, 'Local');
 

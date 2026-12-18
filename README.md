@@ -42,6 +42,20 @@ pelo nome (sem diferenciar acento/maiúsculas): Marca, Local, PAX, Pós Evento,
 Fotos, Formato, Volume Consumido UN, Volume Percapta, Destaques do Cardápio.
 Os links das colunas *Pós Evento* e *Fotos* (link ou chip do Drive) viram botões.
 
+### Aba SKUs (opcional)
+
+Uma aba chamada **SKUs** na mesma planilha, uma linha por SKU por evento:
+
+| Evento | Data | Grupo | SKU | Garrafas |
+|---|---|---|---|---|
+| Retronejo | 27/06 | Jack Daniel's | Jack Daniel's N7 | 160 |
+| Lúcio | 29/08 | Outras marcas Brown-Forman | El Jimador | 104 |
+| Retronejo | 27/06 | Bar players | Vodka | 592 |
+
+Evento e Data precisam ser iguais aos da aba principal. O grupo com o nome da
+marca aparece no botão "Por SKU"; os demais grupos entram em "Todos os SKUs do evento"
+e no quadro "Garrafas por SKU" da aba Análises. Sem a aba, os botões não aparecem.
+
 Opcionais: **Status** (se preenchida, manda: "Entregue", "Agendado", "Em produção")
 e **Observação**.
 

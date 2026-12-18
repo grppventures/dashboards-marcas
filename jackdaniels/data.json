@@ -11,7 +11,8 @@
  "periodo": "Temporada 2026",
  "ano": 2026,
  "planilha_url": null,
- "atualizado_em": "2026-12-18T17:56-03:00",
+ "atualizado_em": "2026-12-18T18:26-03:00",
+ "grupo_principal": "Jack Daniel's",
  "eventos": [
   {
    "evento": "Retronejo",
@@ -33,7 +34,39 @@
    "fotos": {
     "nome": "Retronejo 27/06",
     "url": "https://drive.google.com/drive/u/4/folders/1WcoPpUKGGX13rmjM687MNk6tip9zhz9y"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's N7",
+     "garrafas": 160
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Honey",
+     "garrafas": 20
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Apple",
+     "garrafas": 21
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 59
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Vodka",
+     "garrafas": 592
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Gin",
+     "garrafas": 308
+    }
+   ]
   },
   {
    "evento": "Astral",
@@ -55,7 +88,39 @@
    "fotos": {
     "nome": "Jack Daniel's",
     "url": "https://drive.google.com/drive/u/4/folders/1Xyjxt-tZDlRj3eMh_VTZ9Eiw3jzyIv5D"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's N7",
+     "garrafas": 86
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Honey",
+     "garrafas": 4
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Apple",
+     "garrafas": 11
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 2
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Vodka",
+     "garrafas": 332
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Gin",
+     "garrafas": 248
+    }
+   ]
   },
   {
    "evento": "Bar dos Bixos",
@@ -77,7 +142,14 @@
    "fotos": {
     "nome": "Bar dos Bixos 31/07",
     "url": "https://drive.google.com/drive/u/4/folders/1OlohC4H_S5b1hhx4PZeBLNjNh5oujQNG"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 24
+    }
+   ]
   },
   {
    "evento": "Glamurosa",
@@ -99,7 +171,44 @@
    "fotos": {
     "nome": "Glamurosa 01/08",
     "url": "https://drive.google.com/drive/folders/114acKJ50dGlzkhllraAcnexOkZSkT9JI?usp=sharing"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's N7",
+     "garrafas": 22
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Honey",
+     "garrafas": 1
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Apple",
+     "garrafas": 1
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 1
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Blackberry",
+     "garrafas": 1
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Vodka",
+     "garrafas": 127
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Gin",
+     "garrafas": 68
+    }
+   ]
   },
   {
    "evento": "Control",
@@ -121,7 +230,44 @@
    "fotos": {
     "nome": "Control 07/08",
     "url": "https://drive.google.com/drive/u/4/folders/1njvJBMM-zBoLeseLVCezpo0Pw8hNpoAS"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's N7",
+     "garrafas": 81
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Honey",
+     "garrafas": 20
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Apple",
+     "garrafas": 28
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 13
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Blackberry",
+     "garrafas": 7
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Vodka",
+     "garrafas": 476
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Gin",
+     "garrafas": 231
+    }
+   ]
   },
   {
    "evento": "GVJADA",
@@ -143,7 +289,14 @@
    "fotos": {
     "nome": "Gvjada 15/08",
     "url": "https://drive.google.com/drive/u/4/folders/1qbTqbqfjRyC7hqoBtSBXYKaDir1846_X"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 22
+    }
+   ]
   },
   {
    "evento": "Boca Boca",
@@ -165,7 +318,44 @@
    "fotos": {
     "nome": "Boca Boca 22/08",
     "url": "https://drive.google.com/drive/u/4/folders/1VPtIrZp-6QjM0odxG0oc3OPIR75SRSyV"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's N7",
+     "garrafas": 60
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Honey",
+     "garrafas": 7
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Apple",
+     "garrafas": 6
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 7
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Blackberry",
+     "garrafas": 2
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Vodka",
+     "garrafas": 189
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Gin",
+     "garrafas": 169
+    }
+   ]
   },
   {
    "evento": "Lúcio",
@@ -187,7 +377,44 @@
    "fotos": {
     "nome": "Lúcio 29/08",
     "url": "https://drive.google.com/drive/u/4/folders/1OTxuBfONuHV-rHkRd1h1zIAmDtwiwFiV"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's N7",
+     "garrafas": 64
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Honey",
+     "garrafas": 50
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Apple",
+     "garrafas": 114
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 101
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Blackberry",
+     "garrafas": 231
+    },
+    {
+     "grupo": "Outras marcas Brown-Forman",
+     "sku": "El Jimador",
+     "garrafas": 104
+    },
+    {
+     "grupo": "Outras marcas Brown-Forman",
+     "sku": "Ford's Gin",
+     "garrafas": 46
+    }
+   ]
   },
   {
    "evento": "Pandora",
@@ -209,7 +436,34 @@
    "fotos": {
     "nome": "Pandora 11/09",
     "url": "https://drive.google.com/drive/u/4/folders/1svme3Md2Xea9Ev-PcCW_-5QRBpesL1BW?hl=pt-br"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's N7",
+     "garrafas": 18
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Honey",
+     "garrafas": 12
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Apple",
+     "garrafas": 24
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 33
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Blackberry",
+     "garrafas": 33
+    }
+   ]
   },
   {
    "evento": "Pororoca",
@@ -231,7 +485,34 @@
    "fotos": {
     "nome": "Pororoca 12/09",
     "url": "https://drive.google.com/drive/u/4/folders/1bVajPPmSkDN58oD323PquoEwerCk-hnA?hl=pt-br"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's N7",
+     "garrafas": 13
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Honey",
+     "garrafas": 8
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Apple",
+     "garrafas": 17
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 3
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Blackberry",
+     "garrafas": 11
+    }
+   ]
   },
   {
    "evento": "Mackbixos",
@@ -253,7 +534,14 @@
    "fotos": {
     "nome": "Mackbixos 18/09",
     "url": "https://drive.google.com/drive/u/4/folders/1bXYlNxBKo8NlhBX7o6mnghvrSqlqGFp7?hl=pt-br"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Blackberry",
+     "garrafas": 24
+    }
+   ]
   },
   {
    "evento": "Quintaneja",
@@ -272,7 +560,14 @@
     "nome": "Quintaneja 24/09 - Jack Daniels.pptx",
     "url": "https://docs.google.com/presentation/d/19agy9tE_x_6pZcZU9JVhr1Xumuqz2Bw6/edit?slide=id.h4c14f36f20a5df5d_0_0#slide=id.h4c14f36f20a5df5d_0_0"
    },
-   "fotos": null
+   "fotos": null,
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Blackberry",
+     "garrafas": 12
+    }
+   ]
   },
   {
    "evento": "Gioconda Venuta",
@@ -294,7 +589,54 @@
    "fotos": {
     "nome": "Gioconda 02/10",
     "url": "https://drive.google.com/drive/folders/1EnHGvqgTMnK7j3V77hFy1uRD9LuGhUYM"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's N7",
+     "garrafas": 29
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Honey",
+     "garrafas": 25
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Apple",
+     "garrafas": 54
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 51
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Blackberry",
+     "garrafas": 18
+    },
+    {
+     "grupo": "Outras marcas Brown-Forman",
+     "sku": "El Jimador",
+     "garrafas": 21
+    },
+    {
+     "grupo": "Outras marcas Brown-Forman",
+     "sku": "Ford's Gin",
+     "garrafas": 13
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Vodka",
+     "garrafas": 312
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Gin",
+     "garrafas": 115
+    }
+   ]
   },
   {
    "evento": "Astral",
@@ -316,7 +658,44 @@
    "fotos": {
     "nome": "Astral 03/10",
     "url": "https://drive.google.com/drive/folders/1y8tC6C5sn8Wps0G0Kj_53zQR6dHpK0YH"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's N7",
+     "garrafas": 67
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Honey",
+     "garrafas": 3
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Apple",
+     "garrafas": 3
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 2
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Blackberry",
+     "garrafas": 1
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Vodka",
+     "garrafas": 189
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Gin",
+     "garrafas": 169
+    }
+   ]
   },
   {
    "evento": "Monte Carlo",
@@ -338,7 +717,49 @@
    "fotos": {
     "nome": "Monte Carlo 23/10",
     "url": "https://drive.google.com/drive/folders/1jzg2nSpiF0Mu29S_iZZZsMpzs1QRLb-Y"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's N7",
+     "garrafas": 80
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Honey",
+     "garrafas": 21
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Apple",
+     "garrafas": 36
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 59
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Blackberry",
+     "garrafas": 12
+    },
+    {
+     "grupo": "Outras marcas Brown-Forman",
+     "sku": "Gentleman Jack",
+     "garrafas": 3
+    },
+    {
+     "grupo": "Outras marcas Brown-Forman",
+     "sku": "Woodford Reserve",
+     "garrafas": 8
+    },
+    {
+     "grupo": "Outras marcas Brown-Forman",
+     "sku": "El Jimador",
+     "garrafas": 10
+    }
+   ]
   },
   {
    "evento": "Quinta Funk",
@@ -360,7 +781,14 @@
    "fotos": {
     "nome": "QuintaFunk 05/11",
     "url": "https://drive.google.com/drive/folders/1kOlI4WU6bVEbpXN0LGDghK_lW-4r7z_q"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 23
+    }
+   ]
   },
   {
    "evento": "Bota Fora",
@@ -382,7 +810,44 @@
    "fotos": {
     "nome": "Bota Fora 06/11",
     "url": "https://drive.google.com/drive/folders/17EHlnNrnwWMkuMPHr5QY0B7fTK4efsCM"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's N7",
+     "garrafas": 50
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Honey",
+     "garrafas": 36
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Apple",
+     "garrafas": 60
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 82
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Blackberry",
+     "garrafas": 35
+    },
+    {
+     "grupo": "Outras marcas Brown-Forman",
+     "sku": "El Jimador",
+     "garrafas": 36
+    },
+    {
+     "grupo": "Outras marcas Brown-Forman",
+     "sku": "Ford's Gin",
+     "garrafas": 16
+    }
+   ]
   },
   {
    "evento": "Control",
@@ -404,7 +869,44 @@
    "fotos": {
     "nome": "Control 04/12",
     "url": "https://drive.google.com/drive/folders/1T6ghhuC9nom1frU90VufI552E3l7AEiW"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's N7",
+     "garrafas": 72
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Honey",
+     "garrafas": 12
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Apple",
+     "garrafas": 16
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 21
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Blackberry",
+     "garrafas": 3
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Vodka",
+     "garrafas": 366
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Gin",
+     "garrafas": 160
+    }
+   ]
   },
   {
    "evento": "Astral",
@@ -426,7 +928,44 @@
    "fotos": {
     "nome": "Astral 05/12",
     "url": "https://drive.google.com/drive/folders/19hYIHFzgnSstZVcIAMml37PwGyy2bip7"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's N7",
+     "garrafas": 76
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Honey",
+     "garrafas": 5
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Apple",
+     "garrafas": 5
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 26
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Blackberry",
+     "garrafas": 3
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Vodka",
+     "garrafas": 268
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Gin",
+     "garrafas": 150
+    }
+   ]
   },
   {
    "evento": "Glamurosa",
@@ -448,7 +987,44 @@
    "fotos": {
     "nome": "Glamurosa 12/12",
     "url": "https://drive.google.com/drive/folders/1m7dA9kFs9qcs7Tfxhl1n0e-yCBFUbrQn"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's N7",
+     "garrafas": 29
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Honey",
+     "garrafas": 2
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Apple",
+     "garrafas": 2
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 1
+    },
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Blackberry",
+     "garrafas": 1
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Vodka",
+     "garrafas": 85
+    },
+    {
+     "grupo": "Bar players",
+     "sku": "Gin",
+     "garrafas": 55
+    }
+   ]
   },
   {
    "evento": "Saidera",
@@ -470,7 +1046,14 @@
    "fotos": {
     "nome": "Saidera 12/12",
     "url": "https://drive.google.com/drive/folders/1byNM4cT7g2Uk7jtct_CTHKbkHfouYoRT"
-   }
+   },
+   "skus": [
+    {
+     "grupo": "Jack Daniel's",
+     "sku": "Jack Daniel's Fire",
+     "garrafas": 20
+    }
+   ]
   }
  ]
 }
