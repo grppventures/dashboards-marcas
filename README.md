@@ -1,1 +1,84 @@
-# dashboards-marcas
+# Dashboards de marca (relatórios de patrocínio)
+
+Relatório online para cada marca patrocinadora acompanhar a temporada:
+calendário de eventos, status de entrega, links do pós-evento e das fotos,
+volume performado, volume × público e cruzamentos (formato de bar, produto em
+destaque, local, mês, eventos recorrentes).
+
+Os dados saem da planilha **[ACOMPANHAMENTO] Marca: …** de cada marca.
+
+## Como funciona
+
+```
+template/index.html        página do dashboard (igual para todas as marcas)
+jackdaniels/index.html     cópia do template para a marca
+jackdaniels/data.json      dados da planilha (ou data.enc, se a marca tiver senha)
+jackdaniels/marca.png      logo da marca (você sobe)
+assets/trupe.png           logo da Trupe (você sobe, vale para todas)
+scripts/publicar.py        lê a planilha e grava na pasta da marca
+```
+
+Link da marca: `https://grppventures.github.io/dashboards-marcas/jackdaniels/`
+
+### Aberto ou com senha
+- **Sem senha (padrão):** os dados ficam em `data.json`. Como o repositório é
+  público, qualquer pessoa que achar o link ou o repositório vê os números e os
+  links das pastas do Drive.
+- **Com senha:** preencha `"senha"` da marca no `marcas.json`. O link continua
+  limpo; a página pede a senha uma vez e os dados ficam cifrados (`data.enc`, AES-GCM).
+
+## Logos
+
+- **Trupe:** suba `assets/trupe.png` (ou `trupe.svg`). Vale para todos os dashboards.
+- **Marca:** suba `<pasta-da-marca>/marca.png` (ex.: `jackdaniels/marca.png`; também aceita `marca.svg` / `marca.jpg`).
+
+Se o arquivo não existir, o dashboard mostra um espaço reservado com o nome.
+PNG com fundo transparente, até ~150 px de largura útil, fica melhor (o fundo é escuro).
+
+## Colunas lidas da planilha
+
+A linha de cabeçalho precisa ter **Evento** e **Data**. As demais são reconhecidas
+pelo nome (sem diferenciar acento/maiúsculas): Marca, Local, PAX, Pós Evento,
+Fotos, Formato, Volume Consumido UN, Volume Percapta, Destaques do Cardápio.
+Os links das colunas *Pós Evento* e *Fotos* (link ou chip do Drive) viram botões.
+
+Opcionais: **Status** (se preenchida, manda: "Entregue", "Agendado", "Em produção")
+e **Observação**.
+
+Sem coluna Status, o status é automático:
+- data futura → **Agendado**
+- data passada com link de pós-evento → **Entregue**
+- data passada sem link de pós-evento → **Pós em produção**
+
+“Por 1.000 pessoas” = garrafas ÷ público × 1.000 (mesma conta da coluna Volume Percapta).
+
+## Atualizar os dados
+
+**Automático:** o GitHub Actions roda todo dia às 07:17 e também pode ser
+disparado na aba *Actions → Publicar dashboards de marca → Run workflow*.
+
+Segredos do repositório (*Settings → Secrets and variables → Actions*):
+- `GOOGLE_SA_JSON`: JSON da conta de serviço do Google com a API do Sheets ativada.
+  Compartilhe cada planilha de acompanhamento com o e-mail dessa conta (Leitor).
+- `MARCAS_CONFIG`: conteúdo do `marcas.json` (marcas, planilhas e senhas). Veja `marcas.exemplo.json`.
+
+**Manual (no computador):**
+```bash
+pip install cryptography google-auth requests
+export GOOGLE_APPLICATION_CREDENTIALS=conta-servico.json
+python scripts/publicar.py --marca jack-daniels
+git add -A && git commit -m "Atualiza" && git push
+```
+
+## Nova marca
+
+```bash
+python scripts/publicar.py --nova-marca heineken "Heineken" <ID_DA_PLANILHA>            # aberto
+python scripts/publicar.py --nova-marca heineken "Heineken" <ID_DA_PLANILHA> --senha xyz # com senha
+python scripts/publicar.py --marca heineken
+python scripts/publicar.py --links      # mostra os links
+```
+A pasta (e o final do link) é o slug sem hífen (`heineken/`); dá para trocar pelo campo `"caminho"`.
+Depois, cole o `marcas.json` atualizado no segredo `MARCAS_CONFIG` e suba o logo em `heineken/marca.png`.
+
+> `marcas.json` está no `.gitignore` e não deve ir para o repositório: ele pode ter senhas.
