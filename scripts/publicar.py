@@ -5,17 +5,19 @@ Publica os dashboards de marca.
 Para cada marca da configuração:
   1. lê a planilha de acompanhamento no Google Sheets (inclusive os links das células);
   2. monta o JSON do dashboard;
-  3. cifra o JSON (AES-GCM) com a chave da marca e grava em m/<token>/data.enc;
-  4. copia template/index.html para m/<token>/index.html.
+  3. grava os dados em <caminho>/ (ex.: jackdaniels/):
+       - sem senha: <caminho>/data.json (aberto, qualquer um com o link vê);
+       - com senha: <caminho>/data.enc (cifrado com AES-GCM; a página pede a senha);
+  4. copia template/index.html para <caminho>/index.html.
 
-A chave nunca vai para o repositório: ela fica no final do link do cliente,
-depois do "#", e só existe na configuração (arquivo local marcas.json, que está
-no .gitignore, ou no segredo MARCAS_CONFIG do GitHub Actions).
+Link da marca: https://grppventures.github.io/dashboards-marcas/<caminho>/
+A configuração (marcas.json, no .gitignore, ou o segredo MARCAS_CONFIG do
+GitHub Actions) guarda as senhas e nunca vai para o repositório.
 
 Uso:
   python scripts/publicar.py                       # publica todas as marcas
   python scripts/publicar.py --marca jack-daniels  # publica uma marca
-  python scripts/publicar.py --nova-marca heineken "Heineken" <ID_DA_PLANILHA>
+  python scripts/publicar.py --nova-marca heineken "Heineken" <ID_DA_PLANILHA> [--senha xyz]
   python scripts/publicar.py --links               # mostra o link de cada marca
   python scripts/publicar.py --marca x --grid-json resposta.json   # sem Google (teste)
 
@@ -217,6 +219,23 @@ def cifrar(payload: dict, chave_b64u: str) -> dict:
     return {"v": 1, "iv": b64u(iv), "ct": b64u(ct)}
 
 
+PBKDF2_ITER = 250_000
+
+
+def cifrar_com_senha(payload: dict, senha: str) -> dict:
+    """Chave = PBKDF2-SHA256(senha, sal). A página deriva a mesma chave no navegador."""
+    import hashlib
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    sal, iv = secrets.token_bytes(16), secrets.token_bytes(12)
+    chave = hashlib.pbkdf2_hmac("sha256", senha.encode(), sal, PBKDF2_ITER, 32)
+    ct = AESGCM(chave).encrypt(iv, json.dumps(payload, ensure_ascii=False).encode(), None)
+    return {"v": 2, "kdf": "pbkdf2-sha256", "iter": PBKDF2_ITER, "salt": b64u(sal), "iv": b64u(iv), "ct": b64u(ct)}
+
+
+def caminho(m):
+    return (m.get("caminho") or re.sub(r"[^a-z0-9]", "", norm(m["slug"]))).strip("/")
+
+
 def publicar(m, grid=None):
     resp = grid if grid is not None else ler_planilha(m["planilha_id"], m.get("aba"))
     eventos = eventos_da_planilha(linhas_do_grid(resp), m.get("ano", dt.date.today().year), m.get("filtro_marca"))
@@ -230,11 +249,19 @@ def publicar(m, grid=None):
         "atualizado_em": dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).isoformat(timespec="minutes"),
         "eventos": eventos,
     }
-    pasta = RAIZ / "m" / m["token"]
+    pasta = RAIZ / caminho(m)
     pasta.mkdir(parents=True, exist_ok=True)
-    (pasta / "data.enc").write_text(json.dumps(cifrar(payload, m["chave"])))
+    for velho in ("data.json", "data.enc"):
+        (pasta / velho).unlink(missing_ok=True)
+    if m.get("senha"):
+        (pasta / "data.enc").write_text(json.dumps(cifrar_com_senha(payload, m["senha"])))
+    elif m.get("chave"):  # modo antigo: chave no final do link, depois do "#"
+        (pasta / "data.enc").write_text(json.dumps(cifrar(payload, m["chave"])))
+    else:
+        (pasta / "data.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1))
     shutil.copyfile(RAIZ / "template" / "index.html", pasta / "index.html")
-    print(f"✓ {m['nome']}: {len(eventos)} eventos → m/{m['token']}/")
+    modo = "com senha" if m.get("senha") else "com chave no link" if m.get("chave") else "aberto"
+    print(f"✓ {m['nome']}: {len(eventos)} eventos → {caminho(m)}/ ({modo})")
     return payload
 
 
@@ -247,7 +274,10 @@ def carregar_config():
 
 
 def link(m):
-    return f"{BASE_URL}/m/{m['token']}/#{m['chave']}"
+    url = f"{BASE_URL}/{caminho(m)}/"
+    if m.get("senha"):
+        return f"{url}   (senha: {m['senha']})"
+    return url + (f"#{m['chave']}" if m.get("chave") else "")
 
 
 def main():
@@ -255,6 +285,7 @@ def main():
     ap.add_argument("--marca", help="slug da marca (padrão: todas)")
     ap.add_argument("--grid-json", help="usar uma resposta salva do spreadsheets.get em vez de chamar o Google")
     ap.add_argument("--nova-marca", nargs=3, metavar=("SLUG", "NOME", "PLANILHA_ID"))
+    ap.add_argument("--senha", help="com --nova-marca: protege o dashboard com esta senha")
     ap.add_argument("--links", action="store_true")
     a = ap.parse_args()
 
@@ -264,10 +295,11 @@ def main():
         if any(x["slug"] == slug for x in cfg["marcas"]):
             sys.exit(f"Já existe a marca {slug}.")
         m = {"slug": slug, "nome": nome, "planilha_id": pid, "aba": None, "ano": dt.date.today().year,
-             "cor": "#c8892b", "token": secrets.token_hex(12), "chave": b64u(secrets.token_bytes(32))}
+             "cor": "#c8892b", "senha": a.senha}
+        m["caminho"] = caminho(m)
         cfg["marcas"].append(m)
         CONFIG_LOCAL.write_text(json.dumps(cfg, ensure_ascii=False, indent=2))
-        print(f"Marca criada em marcas.json. Pasta: m/{m['token']}/  Logo da marca: m/{m['token']}/marca.png")
+        print(f"Marca criada em marcas.json. Pasta: {m['caminho']}/  Logo da marca: {m['caminho']}/marca.png")
         print("Lembre de atualizar o segredo MARCAS_CONFIG no GitHub com o novo marcas.json.")
         print("Link:", link(m))
         return

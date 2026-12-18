@@ -342,6 +342,7 @@ function baseChart() {
   Chart.defaults.plugins.tooltip.padding = 10;
   Chart.defaults.plugins.tooltip.titleFont = { weight: '700' };
   Chart.defaults.maintainAspectRatio = false;
+  Chart.defaults.animation = false;
 }
 const eixoY = titulo => ({ beginAtZero: true, grid: { color: 'rgba(255,255,255,0.06)' }, border: { display: false }, title: { display: !!titulo, text: titulo, color: cssVar('--text3') }, ticks: { callback: v => nf(v) } });
 const eixoX = titulo => ({ grid: { display: false }, border: { color: 'rgba(255,255,255,0.12)' }, title: { display: !!titulo, text: titulo, color: cssVar('--text3') } });
@@ -359,7 +360,7 @@ function render(D) {
   $('meta').textContent = [D.periodo, atual ? 'Atualizado em ' + atual.toLocaleDateString('pt-BR') + ' às ' + atual.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : ''].filter(Boolean).join(' · ');
   $('logo-agencia').innerHTML = 'Logo<br>' + esc(D.agencia.nome);
   $('logo-marca').innerHTML = 'Logo<br>' + esc(D.marca.nome);
-  logo($('logo-agencia'), ['../../assets/trupe.svg', '../../assets/trupe.png']);
+  logo($('logo-agencia'), ['../assets/trupe.svg', '../assets/trupe.png']);
   logo($('logo-marca'), ['marca.svg', 'marca.png', 'marca.jpg']);
   $('rodape-agencia').textContent = `Relatório preparado por ${D.agencia.nome}${D.agencia.instagram ? ' · ' + D.agencia.instagram : ''}`;
   $('rodape-atualizado').textContent = 'Dados da planilha de acompanhamento de marca';
@@ -540,22 +541,58 @@ function analises(EV, comNum, media, totVol, totPax) {
   $('insights').innerHTML = I.map(i => `<div class="insight"><div class="k">${esc(i.k)}</div><div class="v">${esc(i.v)}</div><p>${esc(i.p)}</p></div>`).join('');
 }
 
-// ---------- dados cifrados (AES-GCM). A chave vem depois do "#" no link e nunca é enviada ao servidor. ----------
+// ---------- dados ----------
+// Sem senha: data.json aberto. Com senha: data.enc (AES-GCM, chave = PBKDF2 da senha), a senha nunca sai do navegador.
 const b64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - s.length % 4) % 4)), c => c.charCodeAt(0));
-async function carregar() {
-  const chave = location.hash.slice(1);
-  if (!chave) throw new Error('sem-chave');
-  const env = await (await fetch('data.enc?t=' + Date.now(), { cache: 'no-store' })).json();
-  const k = await crypto.subtle.importKey('raw', b64u(chave), 'AES-GCM', false, ['decrypt']);
+const LS = 'dash-senha:' + location.pathname;
+const guardar = (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} };
+const lerGuardado = k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+async function abrir(env, senha) {
+  let k;
+  if (env.salt) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
+    k = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b64u(env.salt), iterations: env.iter }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  } else {
+    k = await crypto.subtle.importKey('raw', b64u(senha), 'AES-GCM', false, ['decrypt']);
+  }
   const claro = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64u(env.iv) }, k, b64u(env.ct));
   return JSON.parse(new TextDecoder().decode(claro));
 }
-carregar().then(render).catch(e => {
+function pedirSenha(env, erro) {
+  const tit = $('titulo').textContent;
+  $('titulo').textContent = 'Relatório protegido';
+  $('tabs').hidden = true; $('app').hidden = true;
+  let box = $('caixa-senha');
+  if (!box) { box = document.createElement('div'); box.id = 'caixa-senha'; $('app').before(box); }
+  box.innerHTML = `<form class="erro" id="form-senha" autocomplete="off"><h2>Digite a senha de acesso</h2>
+    <p style="margin-bottom:16px">A senha foi enviada junto com o link do relatório.</p>
+    <div class="filtros" style="justify-content:center"><input type="password" id="senha" placeholder="Senha" style="min-width:240px"><button class="btn-link" type="submit" style="padding:9px 16px">Entrar</button></div>
+    ${erro ? '<p style="color:var(--warn);margin-top:6px">Senha incorreta. Tente de novo.</p>' : ''}</form>`;
+  $('senha').focus();
+  $('form-senha').onsubmit = async ev => {
+    ev.preventDefault();
+    const s = $('senha').value;
+    let d;
+    try { d = await abrir(env, s); } catch (e) { pedirSenha(env, true); return; }
+    guardar(LS, s); box.remove(); $('tabs').hidden = false; $('app').hidden = false;
+    render(d);
+  };
+}
+async function carregar() {
+  const r = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
+  if (r.ok) return render(await r.json());
+  const env = await (await fetch('data.enc?t=' + Date.now(), { cache: 'no-store' })).json();
+  if (!env.salt) return render(await abrir(env, location.hash.slice(1)));
+  const s = lerGuardado(LS);
+  if (s) { try { return render(await abrir(env, s)); } catch (e) { guardar(LS, null); } }
+  pedirSenha(env, false);
+}
+carregar().catch(e => {
   console.error(e);
-  $('titulo').textContent = 'Link incompleto ou inválido';
+  $('titulo').textContent = 'Não foi possível abrir o relatório';
   $('meta').textContent = '';
   $('tabs').hidden = true;
-  $('app').innerHTML = '<div class="erro"><h2>Não foi possível abrir o relatório</h2>Abra o dashboard pelo link completo que você recebeu (incluindo a parte depois do “#”).</div>';
+  $('app').innerHTML = '<div class="erro"><h2>Não foi possível abrir o relatório</h2>Confira o link e tente de novo em alguns minutos.</div>';
 });
 </script>
 </body>

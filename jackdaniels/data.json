@@ -1,0 +1,476 @@
+{
+ "marca": {
+  "nome": "Jack Daniel's",
+  "cor": "#c8892b"
+ },
+ "agencia": {
+  "nome": "Trupe",
+  "instagram": "@trupe.ag"
+ },
+ "titulo": "Acompanhamento de patrocínio",
+ "periodo": "Temporada 2026",
+ "ano": 2026,
+ "planilha_url": null,
+ "atualizado_em": "2026-12-18T17:56-03:00",
+ "eventos": [
+  {
+   "evento": "Retronejo",
+   "data": "2026-06-27",
+   "data_txt": "27/06",
+   "marca": "Jack Daniel's",
+   "local": "Hangar Campo de Marte",
+   "pax": 4254,
+   "formato": "Open Bar",
+   "volume": 260,
+   "percapta_planilha": 61.12,
+   "destaque": "Jack Daniel's N7",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Retronejo 27/06 - Jack Daniel's.pptx",
+    "url": "https://docs.google.com/presentation/d/1Co2IRddHBnrV8VwsG5IYuQ3BOYePB_fa/edit?slide=id.g3f06c42a993_1_0#slide=id.g3f06c42a993_1_0"
+   },
+   "fotos": {
+    "nome": "Retronejo 27/06",
+    "url": "https://drive.google.com/drive/u/4/folders/1WcoPpUKGGX13rmjM687MNk6tip9zhz9y"
+   }
+  },
+  {
+   "evento": "Astral",
+   "data": "2026-07-25",
+   "data_txt": "25/07",
+   "marca": "Jack Daniel's",
+   "local": "Hangar Campo de Marte",
+   "pax": 4043,
+   "formato": "Bar Vendido",
+   "volume": 103,
+   "percapta_planilha": 25.48,
+   "destaque": "Jack Daniel's N7",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Astral 25/07 - Jack Daniel's.pptx",
+    "url": "https://docs.google.com/presentation/d/17aWLMrYLRTBiYMjTtC6QqwyuMf41qn8z/edit?slide=id.g37107b6fe14_0_457#slide=id.g37107b6fe14_0_457"
+   },
+   "fotos": {
+    "nome": "Jack Daniel's",
+    "url": "https://drive.google.com/drive/u/4/folders/1Xyjxt-tZDlRj3eMh_VTZ9Eiw3jzyIv5D"
+   }
+  },
+  {
+   "evento": "Bar dos Bixos",
+   "data": "2026-07-31",
+   "data_txt": "31/07",
+   "marca": "Jack Daniel's",
+   "local": "Sonora Garden",
+   "pax": 3587,
+   "formato": "Open Bar",
+   "volume": 24,
+   "percapta_planilha": 6.69,
+   "destaque": "Jack Daniel's Fire",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Bar dos Bixos 31/07- Jack Daniels.pptx",
+    "url": "https://docs.google.com/presentation/d/1Oyn3LmvZpURHty1NrBcHAE5KZCwqmYt5/edit?slide=id.g3ce524c49b0_0_0#slide=id.g3ce524c49b0_0_0"
+   },
+   "fotos": {
+    "nome": "Bar dos Bixos 31/07",
+    "url": "https://drive.google.com/drive/u/4/folders/1OlohC4H_S5b1hhx4PZeBLNjNh5oujQNG"
+   }
+  },
+  {
+   "evento": "Glamurosa",
+   "data": "2026-08-01",
+   "data_txt": "01/08",
+   "marca": "Jack Daniel's",
+   "local": "Solon",
+   "pax": 1231,
+   "formato": "Bar Vendido",
+   "volume": 26,
+   "percapta_planilha": 21.12,
+   "destaque": "Jack Daniel's N7",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Glamurosa 01/08 - Jack Daniel's.pptx",
+    "url": "https://docs.google.com/presentation/d/105y7cgH4qwCNTU7n1LiLcXQUMdpigHmC/edit?usp=sharing&ouid=111563963660614433161&rtpof=true&sd=true"
+   },
+   "fotos": {
+    "nome": "Glamurosa 01/08",
+    "url": "https://drive.google.com/drive/folders/114acKJ50dGlzkhllraAcnexOkZSkT9JI?usp=sharing"
+   }
+  },
+  {
+   "evento": "Control",
+   "data": "2026-08-07",
+   "data_txt": "07/08",
+   "marca": "Jack Daniel's",
+   "local": "Hangar Campo de Marte",
+   "pax": 3784,
+   "formato": "Open Bar",
+   "volume": 149,
+   "percapta_planilha": 39.38,
+   "destaque": "Jack Daniel's N7",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Control 07/08 - Jack Daniel's.pptx",
+    "url": "https://docs.google.com/presentation/d/1k_j59OJSMedtwrr97Ax6yAsHcAMfkerI/edit?slide=id.g3f3e12f8d87_0_2#slide=id.g3f3e12f8d87_0_2"
+   },
+   "fotos": {
+    "nome": "Control 07/08",
+    "url": "https://drive.google.com/drive/u/4/folders/1njvJBMM-zBoLeseLVCezpo0Pw8hNpoAS"
+   }
+  },
+  {
+   "evento": "GVJADA",
+   "data": "2026-08-15",
+   "data_txt": "15/08",
+   "marca": "Jack Daniel's",
+   "local": "Aguia De Ouro",
+   "pax": 4154,
+   "formato": "Open Bar",
+   "volume": 22,
+   "percapta_planilha": 5.3,
+   "destaque": "Jack Daniel's Fire",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Gvjada 15/08 - Jack Daniels.pptx",
+    "url": "https://docs.google.com/presentation/d/1zzCijZyos3-fIaivTSFHOPhm5SrA_wOZ/edit?slide=id.g3f78227d66c_0_0#slide=id.g3f78227d66c_0_0"
+   },
+   "fotos": {
+    "nome": "Gvjada 15/08",
+    "url": "https://drive.google.com/drive/u/4/folders/1qbTqbqfjRyC7hqoBtSBXYKaDir1846_X"
+   }
+  },
+  {
+   "evento": "Boca Boca",
+   "data": "2026-08-22",
+   "data_txt": "22/08",
+   "marca": "Jack Daniel's",
+   "local": "Hangar Campo de Marte",
+   "pax": 4392,
+   "formato": "Open Bar",
+   "volume": 82,
+   "percapta_planilha": 18.67,
+   "destaque": "Jack Daniel's N7",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Boca Boca 22/08 - Jack Daniel's.pptx",
+    "url": "https://docs.google.com/presentation/d/1avM_lRnywNGSW_Ah28ffmGGupaUTCkU2/edit?slide=id.g3b7d836275a_0_168#slide=id.g3b7d836275a_0_168"
+   },
+   "fotos": {
+    "nome": "Boca Boca 22/08",
+    "url": "https://drive.google.com/drive/u/4/folders/1VPtIrZp-6QjM0odxG0oc3OPIR75SRSyV"
+   }
+  },
+  {
+   "evento": "Lúcio",
+   "data": "2026-08-29",
+   "data_txt": "29/08",
+   "marca": "Jack Daniel's",
+   "local": "Komplexo Tempo",
+   "pax": 7624,
+   "formato": "Open Bar",
+   "volume": 560,
+   "percapta_planilha": 73.45,
+   "destaque": "Jack Daniel's Blackberry",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Lúcio 29/08 - Brown Forman.pptx",
+    "url": "https://docs.google.com/presentation/d/1reDKwsV1_1KpLL9yEP5PppZ9eMLBnzNg/edit?slide=id.g3b7d836275a_0_168#slide=id.g3b7d836275a_0_168"
+   },
+   "fotos": {
+    "nome": "Lúcio 29/08",
+    "url": "https://drive.google.com/drive/u/4/folders/1OTxuBfONuHV-rHkRd1h1zIAmDtwiwFiV"
+   }
+  },
+  {
+   "evento": "Pandora",
+   "data": "2026-09-11",
+   "data_txt": "11/09",
+   "marca": "Jack Daniel's",
+   "local": "Vip Station",
+   "pax": 1186,
+   "formato": "Open Bar",
+   "volume": 120,
+   "percapta_planilha": 101.18,
+   "destaque": "Jack Daniel's Blackberry",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Pandora 11/09 - Jack Daniel's.pptx",
+    "url": "https://docs.google.com/presentation/d/1qbBqS8XaA-V3jW4zsuJSmkA1TsG-MGqG/edit?slide=id.g3fb891cf4dc_0_0#slide=id.g3fb891cf4dc_0_0"
+   },
+   "fotos": {
+    "nome": "Pandora 11/09",
+    "url": "https://drive.google.com/drive/u/4/folders/1svme3Md2Xea9Ev-PcCW_-5QRBpesL1BW?hl=pt-br"
+   }
+  },
+  {
+   "evento": "Pororoca",
+   "data": "2026-09-12",
+   "data_txt": "12/09",
+   "marca": "Jack Daniel's",
+   "local": "Usine",
+   "pax": 1071,
+   "formato": "Open Bar",
+   "volume": 52,
+   "percapta_planilha": 48.55,
+   "destaque": "Jack Daniel's Apple",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Pororoca 12/09 - Jack Daniels.pptx",
+    "url": "https://docs.google.com/presentation/d/1bJYwnTXy4I71Er2AZcBXi9pRv5QWOldB/edit?slide=id.h330f0fc08994c437_0_0#slide=id.h330f0fc08994c437_0_0"
+   },
+   "fotos": {
+    "nome": "Pororoca 12/09",
+    "url": "https://drive.google.com/drive/u/4/folders/1bVajPPmSkDN58oD323PquoEwerCk-hnA?hl=pt-br"
+   }
+  },
+  {
+   "evento": "Mackbixos",
+   "data": "2026-09-18",
+   "data_txt": "18/09",
+   "marca": "Jack Daniel's",
+   "local": "Hangar Campo de Marte",
+   "pax": 3630,
+   "formato": "Open Bar",
+   "volume": 24,
+   "percapta_planilha": 6.61,
+   "destaque": "Jack Daniel's Blackberry",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Mackbixos 18/09 - Jack Daniels.pptx",
+    "url": "https://docs.google.com/presentation/d/1mJ9dFY2s-qaT7FQ0BLRN5kNfMs23kU32/edit?slide=id.h33bef3a48030e01e_0_0#slide=id.h33bef3a48030e01e_0_0"
+   },
+   "fotos": {
+    "nome": "Mackbixos 18/09",
+    "url": "https://drive.google.com/drive/u/4/folders/1bXYlNxBKo8NlhBX7o6mnghvrSqlqGFp7?hl=pt-br"
+   }
+  },
+  {
+   "evento": "Quintaneja",
+   "data": "2026-09-24",
+   "data_txt": "24/09",
+   "marca": "Jack Daniel's",
+   "local": "Carribbean Club",
+   "pax": 647,
+   "formato": "Open Bar",
+   "volume": 12,
+   "percapta_planilha": 18.55,
+   "destaque": "Jack Daniel's Blackberry",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Quintaneja 24/09 - Jack Daniels.pptx",
+    "url": "https://docs.google.com/presentation/d/19agy9tE_x_6pZcZU9JVhr1Xumuqz2Bw6/edit?slide=id.h4c14f36f20a5df5d_0_0#slide=id.h4c14f36f20a5df5d_0_0"
+   },
+   "fotos": null
+  },
+  {
+   "evento": "Gioconda Venuta",
+   "data": "2026-10-02",
+   "data_txt": "02/10",
+   "marca": "Jack Daniel's",
+   "local": "Hangar Campo de Marte",
+   "pax": 3555,
+   "formato": "Open Bar",
+   "volume": 177,
+   "percapta_planilha": 49.79,
+   "destaque": "Jack Daniel's Apple",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Gioconda 02/10 - Brown Forman.pptx",
+    "url": "https://docs.google.com/presentation/d/1tyUKCIU3i7hnUVQnFfTSF-O0yC67BIwq/edit?slide=id.h4609ef57f265cf2d_0_0#slide=id.h4609ef57f265cf2d_0_0"
+   },
+   "fotos": {
+    "nome": "Gioconda 02/10",
+    "url": "https://drive.google.com/drive/folders/1EnHGvqgTMnK7j3V77hFy1uRD9LuGhUYM"
+   }
+  },
+  {
+   "evento": "Astral",
+   "data": "2026-10-03",
+   "data_txt": "03/10",
+   "marca": "Jack Daniel's",
+   "local": "Hangar Campo de Marte",
+   "pax": 3580,
+   "formato": "Bar Vendido",
+   "volume": 76,
+   "percapta_planilha": 21.23,
+   "destaque": "Jack Daniel's N7",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Astral 03/10 - Jack Daniel's.pptx",
+    "url": "https://docs.google.com/presentation/d/1KdSSW3GN9WnetpIisDInITP_YLKQDUe8/edit?slide=id.h56848b5755857a20_0_0#slide=id.h56848b5755857a20_0_0"
+   },
+   "fotos": {
+    "nome": "Astral 03/10",
+    "url": "https://drive.google.com/drive/folders/1y8tC6C5sn8Wps0G0Kj_53zQR6dHpK0YH"
+   }
+  },
+  {
+   "evento": "Monte Carlo",
+   "data": "2026-10-23",
+   "data_txt": "23/10",
+   "marca": "Jack Daniel's",
+   "local": "Hangar Campo de Marte",
+   "pax": 4027,
+   "formato": "Open Bar",
+   "volume": 208,
+   "percapta_planilha": 51.65,
+   "destaque": "Jack Daniel's N7",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Monte Carlo 23/10 - Brown Forman.pptx",
+    "url": "https://docs.google.com/presentation/d/1CGpEh1VnQfWszx1-dO9eeS132yRSgruI/edit?slide=id.g3fa042c4228_0_6#slide=id.g3fa042c4228_0_6"
+   },
+   "fotos": {
+    "nome": "Monte Carlo 23/10",
+    "url": "https://drive.google.com/drive/folders/1jzg2nSpiF0Mu29S_iZZZsMpzs1QRLb-Y"
+   }
+  },
+  {
+   "evento": "Quinta Funk",
+   "data": "2026-11-05",
+   "data_txt": "05/11",
+   "marca": "Jack Daniel's",
+   "local": "Club A",
+   "pax": 1001,
+   "formato": "Open Bar",
+   "volume": 23,
+   "percapta_planilha": 22.98,
+   "destaque": "Jack Daniel's Fire",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Quinta Funk 05/11 - Jack Daniel's.pptx",
+    "url": "https://docs.google.com/presentation/d/1-BvgjIXXADWhZvSdDtPRiDjxrVQm15j5/edit?slide=id.g3fb891cf4dc_0_0#slide=id.g3fb891cf4dc_0_0"
+   },
+   "fotos": {
+    "nome": "QuintaFunk 05/11",
+    "url": "https://drive.google.com/drive/folders/1kOlI4WU6bVEbpXN0LGDghK_lW-4r7z_q"
+   }
+  },
+  {
+   "evento": "Bota Fora",
+   "data": "2026-11-06",
+   "data_txt": "06/11",
+   "marca": "Jack Daniel's",
+   "local": "Complexo Canindé",
+   "pax": 1457,
+   "formato": "Open Bar",
+   "volume": 263,
+   "percapta_planilha": 180.51,
+   "destaque": "Jack Daniel's Fire",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Bota Fora 06/11 - Brown Forman.pptx",
+    "url": "https://docs.google.com/presentation/d/1GFSZXx59qUNZRo2EheA7kDWL-0EIk1uG/edit?slide=id.hf659dbc280928ee_0_0#slide=id.hf659dbc280928ee_0_0"
+   },
+   "fotos": {
+    "nome": "Bota Fora 06/11",
+    "url": "https://drive.google.com/drive/folders/17EHlnNrnwWMkuMPHr5QY0B7fTK4efsCM"
+   }
+  },
+  {
+   "evento": "Control",
+   "data": "2026-12-04",
+   "data_txt": "04/12",
+   "marca": "Jack Daniel's",
+   "local": "Hangar Campo de Marte",
+   "pax": 2955,
+   "formato": "Open Bar",
+   "volume": 124,
+   "percapta_planilha": 41.96,
+   "destaque": "Jack Daniel's N7",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Control 04/12  - Jack Daniel's.pptx",
+    "url": "https://docs.google.com/presentation/d/1Z80VctRK5cT5k5POTC3fXkbZ_wMHzWgU/edit?slide=id.h633383bc90e55668_0_0#slide=id.h633383bc90e55668_0_0"
+   },
+   "fotos": {
+    "nome": "Control 04/12",
+    "url": "https://drive.google.com/drive/folders/1T6ghhuC9nom1frU90VufI552E3l7AEiW"
+   }
+  },
+  {
+   "evento": "Astral",
+   "data": "2026-12-05",
+   "data_txt": "05/12",
+   "marca": "Jack Daniel's",
+   "local": "Hangar Campo de Marte",
+   "pax": 3283,
+   "formato": "Bar Vendido",
+   "volume": 115,
+   "percapta_planilha": 35.03,
+   "destaque": "Jack Daniel's N7",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Astral 05/12 - Jack Daniel's.pptx",
+    "url": "https://docs.google.com/presentation/d/1bXf7RkfQdS_ACw2bx4wtbsYuvrtQINLV/edit?slide=id.h49cac74dc027dff6_0_0#slide=id.h49cac74dc027dff6_0_0"
+   },
+   "fotos": {
+    "nome": "Astral 05/12",
+    "url": "https://drive.google.com/drive/folders/19hYIHFzgnSstZVcIAMml37PwGyy2bip7"
+   }
+  },
+  {
+   "evento": "Glamurosa",
+   "data": "2026-12-12",
+   "data_txt": "12/12",
+   "marca": "Jack Daniel's",
+   "local": "Armazem Solon",
+   "pax": 1275,
+   "formato": "Bar Vendido",
+   "volume": 35,
+   "percapta_planilha": 27.45,
+   "destaque": "Jack Daniel's N7",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Glamurosa 12/12 - Jack Daniel's.pptx",
+    "url": "https://docs.google.com/presentation/d/1452fCYt8UBFWxkBz8vdDI3vo2g7zX9Sr/edit?slide=id.g3f3cfe867bd_0_0#slide=id.g3f3cfe867bd_0_0"
+   },
+   "fotos": {
+    "nome": "Glamurosa 12/12",
+    "url": "https://drive.google.com/drive/folders/1m7dA9kFs9qcs7Tfxhl1n0e-yCBFUbrQn"
+   }
+  },
+  {
+   "evento": "Saidera",
+   "data": "2026-12-12",
+   "data_txt": "12/12",
+   "marca": "Jack Daniel's",
+   "local": "Mancha Verde",
+   "pax": 2984,
+   "formato": "Open Bar",
+   "volume": 20,
+   "percapta_planilha": 6.7,
+   "destaque": "Jack Daniel's Fire",
+   "status": "",
+   "observacao": "",
+   "pos_evento": {
+    "nome": "Saidera 12/12 - Jack Daniels.pptx",
+    "url": "https://docs.google.com/presentation/d/1z0693vcb8PHs60V0xzYCzgV8DSfbU6kt/edit?slide=id.g37107b6fe14_0_371#slide=id.g37107b6fe14_0_371"
+   },
+   "fotos": {
+    "nome": "Saidera 12/12",
+    "url": "https://drive.google.com/drive/folders/1byNM4cT7g2Uk7jtct_CTHKbkHfouYoRT"
+   }
+  }
+ ]
+}
