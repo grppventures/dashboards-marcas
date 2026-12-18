@@ -1,0 +1,19 @@
+{
+  "marcas": [
+    {
+      "slug": "jack-daniels",
+      "nome": "Jack Daniel's",
+      "planilha_id": "ID_DA_PLANILHA_DE_ACOMPANHAMENTO",
+      "aba": "Página1",
+      "ano": 2026,
+      "periodo": "Temporada 2026",
+      "cor": "#c8892b",
+      "titulo": "Acompanhamento de patrocínio",
+      "agencia": "Trupe",
+      "instagram": "@trupe.ag",
+      "filtro_marca": null,
+      "token": "gerado pelo script (nome da pasta em m/)",
+      "chave": "gerada pelo script (vai no final do link, depois do #)"
+    }
+  ]
+}

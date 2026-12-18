@@ -1,0 +1,6 @@
+# configuração com as chaves dos links — NUNCA versionar
+marcas.json
+*.sa.json
+service-account*.json
+__pycache__/
+.DS_Store

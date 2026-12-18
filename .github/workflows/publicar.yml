@@ -1,0 +1,44 @@
+name: Publicar dashboards de marca
+
+on:
+  workflow_dispatch:
+    inputs:
+      marca:
+        description: "Slug da marca (vazio = todas)"
+        required: false
+  schedule:
+    - cron: "17 10 * * *"   # todo dia às 07:17 (Brasília)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install cryptography google-auth requests
+      - name: Ler planilhas e gerar dados cifrados
+        env:
+          MARCAS_CONFIG: ${{ secrets.MARCAS_CONFIG }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+        run: |
+          if [ -n "${{ github.event.inputs.marca }}" ]; then
+            python scripts/publicar.py --marca "${{ github.event.inputs.marca }}"
+          else
+            python scripts/publicar.py
+          fi
+      - name: Commit
+        run: |
+          git config user.name "grpp-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add m/
+          git diff --cached --quiet || git commit -m "Atualiza dashboards de marca"
+          git push
