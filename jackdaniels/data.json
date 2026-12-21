@@ -11,8 +11,26 @@
  "periodo": "Temporada 2026",
  "ano": 2026,
  "planilha_url": null,
- "atualizado_em": "2026-12-18T18:26-03:00",
+ "atualizado_em": "2026-12-21T08:29-03:00",
  "grupo_principal": "Jack Daniel's",
+ "kpi_skus": [
+  {
+   "sku": "Jack Daniel's N7",
+   "rotulo": "Jack Daniel's Old Nº7"
+  },
+  {
+   "sku": "Jack Daniel's Fire",
+   "rotulo": "Jack Daniel's Fire"
+  },
+  {
+   "sku": "Jack Daniel's Honey",
+   "rotulo": "Jack Daniel's Honey"
+  },
+  {
+   "sku": "Jack Daniel's Blackberry",
+   "rotulo": "Jack Daniel's Blackberry"
+  }
+ ],
  "eventos": [
   {
    "evento": "Retronejo",
@@ -66,7 +84,16 @@
      "sku": "Gin",
      "garrafas": 308
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "20-30",
+    "ticket": 367.73,
+    "fem": 58,
+    "masc": 42,
+    "idade_min": 20,
+    "idade_max": 30,
+    "idade_media": 25.0
+   }
   },
   {
    "evento": "Astral",
@@ -120,7 +147,16 @@
      "sku": "Gin",
      "garrafas": 248
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "22-30",
+    "ticket": 172.84,
+    "fem": 55,
+    "masc": 45,
+    "idade_min": 22,
+    "idade_max": 30,
+    "idade_media": 26.0
+   }
   },
   {
    "evento": "Bar dos Bixos",
@@ -149,7 +185,16 @@
      "sku": "Jack Daniel's Fire",
      "garrafas": 24
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "18-23",
+    "ticket": 160.8,
+    "fem": 47.27,
+    "masc": 52.34,
+    "idade_min": 18,
+    "idade_max": 23,
+    "idade_media": 20.5
+   }
   },
   {
    "evento": "Glamurosa",
@@ -208,7 +253,16 @@
      "sku": "Gin",
      "garrafas": 68
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "25-30",
+    "ticket": 174.69,
+    "fem": 52,
+    "masc": 48,
+    "idade_min": 25,
+    "idade_max": 30,
+    "idade_media": 27.5
+   }
   },
   {
    "evento": "Control",
@@ -267,7 +321,16 @@
      "sku": "Gin",
      "garrafas": 231
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "18-24",
+    "ticket": 353.28,
+    "fem": 58,
+    "masc": 42,
+    "idade_min": 18,
+    "idade_max": 24,
+    "idade_media": 21.0
+   }
   },
   {
    "evento": "GVJADA",
@@ -296,7 +359,16 @@
      "sku": "Jack Daniel's Fire",
      "garrafas": 22
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "18-22",
+    "ticket": 164.75,
+    "fem": 49,
+    "masc": 51,
+    "idade_min": 18,
+    "idade_max": 22,
+    "idade_media": 20.0
+   }
   },
   {
    "evento": "Boca Boca",
@@ -355,7 +427,16 @@
      "sku": "Gin",
      "garrafas": 169
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "22-30",
+    "ticket": 223.95,
+    "fem": 60,
+    "masc": 40,
+    "idade_min": 22,
+    "idade_max": 30,
+    "idade_media": 26.0
+   }
   },
   {
    "evento": "Lúcio",
@@ -414,7 +495,16 @@
      "sku": "Ford's Gin",
      "garrafas": 46
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "18-24",
+    "ticket": 220.68,
+    "fem": 48,
+    "masc": 52,
+    "idade_min": 18,
+    "idade_max": 24,
+    "idade_media": 21.0
+   }
   },
   {
    "evento": "Pandora",
@@ -463,7 +553,16 @@
      "sku": "Jack Daniel's Blackberry",
      "garrafas": 33
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "18-24",
+    "ticket": 239.74,
+    "fem": 35,
+    "masc": 65,
+    "idade_min": 18,
+    "idade_max": 24,
+    "idade_media": 21.0
+   }
   },
   {
    "evento": "Pororoca",
@@ -512,7 +611,16 @@
      "sku": "Jack Daniel's Blackberry",
      "garrafas": 11
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "18-23",
+    "ticket": 140.88,
+    "fem": 65,
+    "masc": 35,
+    "idade_min": 18,
+    "idade_max": 23,
+    "idade_media": 20.5
+   }
   },
   {
    "evento": "Mackbixos",
@@ -541,7 +649,16 @@
      "sku": "Jack Daniel's Blackberry",
      "garrafas": 24
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "18-23",
+    "ticket": 144.81,
+    "fem": 45,
+    "masc": 55,
+    "idade_min": 18,
+    "idade_max": 23,
+    "idade_media": 20.5
+   }
   },
   {
    "evento": "Quintaneja",
@@ -567,7 +684,16 @@
      "sku": "Jack Daniel's Blackberry",
      "garrafas": 12
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "18-22",
+    "ticket": 116.65,
+    "fem": 55,
+    "masc": 45,
+    "idade_min": 18,
+    "idade_max": 22,
+    "idade_media": 20.0
+   }
   },
   {
    "evento": "Gioconda Venuta",
@@ -636,7 +762,16 @@
      "sku": "Gin",
      "garrafas": 115
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "18-22",
+    "ticket": 194.96,
+    "fem": 48,
+    "masc": 52,
+    "idade_min": 18,
+    "idade_max": 22,
+    "idade_media": 20.0
+   }
   },
   {
    "evento": "Astral",
@@ -695,7 +830,16 @@
      "sku": "Gin",
      "garrafas": 169
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "24-30",
+    "ticket": 166.65,
+    "fem": 54,
+    "masc": 46,
+    "idade_min": 24,
+    "idade_max": 30,
+    "idade_media": 27.0
+   }
   },
   {
    "evento": "Monte Carlo",
@@ -759,7 +903,16 @@
      "sku": "El Jimador",
      "garrafas": 10
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "18-23",
+    "ticket": 235.08,
+    "fem": 47,
+    "masc": 53,
+    "idade_min": 18,
+    "idade_max": 23,
+    "idade_media": 20.5
+   }
   },
   {
    "evento": "Quinta Funk",
@@ -788,7 +941,16 @@
      "sku": "Jack Daniel's Fire",
      "garrafas": 23
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "18-22",
+    "ticket": 118.55,
+    "fem": 49,
+    "masc": 51,
+    "idade_min": 18,
+    "idade_max": 22,
+    "idade_media": 20.0
+   }
   },
   {
    "evento": "Bota Fora",
@@ -847,7 +1009,16 @@
      "sku": "Ford's Gin",
      "garrafas": 16
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "18-24",
+    "ticket": 204.18,
+    "fem": 49,
+    "masc": 51,
+    "idade_min": 18,
+    "idade_max": 24,
+    "idade_media": 21.0
+   }
   },
   {
    "evento": "Control",
@@ -906,7 +1077,16 @@
      "sku": "Gin",
      "garrafas": 160
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "18-24",
+    "ticket": 328.62,
+    "fem": 55,
+    "masc": 55,
+    "idade_min": 18,
+    "idade_max": 24,
+    "idade_media": 21.0
+   }
   },
   {
    "evento": "Astral",
@@ -965,7 +1145,16 @@
      "sku": "Gin",
      "garrafas": 150
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "24-30",
+    "ticket": 166.27,
+    "fem": 56,
+    "masc": 44,
+    "idade_min": 24,
+    "idade_max": 30,
+    "idade_media": 27.0
+   }
   },
   {
    "evento": "Glamurosa",
@@ -1024,7 +1213,16 @@
      "sku": "Gin",
      "garrafas": 55
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "25-30",
+    "ticket": 180.81,
+    "fem": 58,
+    "masc": 42,
+    "idade_min": 25,
+    "idade_max": 30,
+    "idade_media": 27.5
+   }
   },
   {
    "evento": "Saidera",
@@ -1053,7 +1251,16 @@
      "sku": "Jack Daniel's Fire",
      "garrafas": 20
     }
-   ]
+   ],
+   "perfil": {
+    "faixa": "18-22",
+    "ticket": 131.03,
+    "fem": 54,
+    "masc": 46,
+    "idade_min": 18,
+    "idade_max": 22,
+    "idade_media": 20.0
+   }
   }
  ]
 }

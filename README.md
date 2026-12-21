@@ -56,6 +56,20 @@ Evento e Data precisam ser iguais aos da aba principal. O grupo com o nome da
 marca aparece no botão "Por SKU"; os demais grupos entram em "Todos os SKUs do evento"
 e no quadro "Garrafas por SKU" da aba Análises. Sem a aba, os botões não aparecem.
 
+### Aba Perfil (opcional)
+
+| Evento | Data | Faixa etária | Ticket médio (R$) | % Feminino | % Masculino |
+|---|---|---|---|---|---|
+| Retronejo | 27/06 | 20-30 | 367,73 | 58 | 42 |
+
+Alimenta a seção "Perfil do público × consumo" da aba Insights (idade média =
+ponto médio da faixa etária). Sem a aba, a seção não aparece.
+
+### Cabeçalho do dashboard
+Mostra eventos entregues, público, volume geral e o volume de até 4 SKUs, definidos
+em `kpi_skus` no `marcas.json` (sem isso, usa os 4 SKUs de maior volume).
+Garrafas de 1 L: volume em litros = garrafas; per capita em ml = litros × 1.000 ÷ público.
+
 Opcionais: **Status** (se preenchida, manda: "Entregue", "Agendado", "Em produção")
 e **Observação**.
 

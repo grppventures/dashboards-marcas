@@ -43,10 +43,11 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px; }
 .section-title { font-size: 12px; font-weight: 700; color: var(--text2); margin: 30px 0 12px; display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: .6px; }
 .section-title:first-child { margin-top: 0; }
 .section-title::before { content: ''; width: 3px; height: 14px; border-radius: 2px; background: var(--brand); }
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.kpi .kpi-label { min-height: 30px; }
 .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
 .kpi-label { font-size: 12px; color: var(--text2); font-weight: 500; }
-.kpi-value { font-size: 28px; font-weight: 700; margin-top: 8px; white-space: nowrap; letter-spacing: -0.6px; }
+.kpi-value { font-size: 26px; font-weight: 700; margin-top: 8px; white-space: nowrap; letter-spacing: -0.6px; }
 .kpi-value small { font-size: 14px; color: var(--text3); font-weight: 600; margin-left: 4px; letter-spacing: 0; }
 .kpi-sub { font-size: 12px; color: var(--text3); margin-top: 6px; line-height: 1.45; }
 .kpi.hero { background: linear-gradient(135deg, var(--brand-soft), var(--surface) 65%); border-color: var(--border2); }
@@ -165,7 +166,7 @@ footer { max-width: 1280px; margin: 0 auto; padding: 10px 24px 40px; color: var(
   <nav class="tabs" id="tabs">
     <button class="tab-btn active" data-tab="geral">Visão geral</button>
     <button class="tab-btn" data-tab="calendario">Calendário</button>
-    <button class="tab-btn" data-tab="analises">Análises</button>
+    <button class="tab-btn" data-tab="analises">Insights</button>
   </nav>
 </header>
 
@@ -193,7 +194,7 @@ footer { max-width: 1280px; margin: 0 auto; padding: 10px 24px 40px; color: var(
         <tfoot></tfoot>
       </table>
     </div>
-    <p class="nota" id="nota-tabela">“Por 1.000 pessoas” = garrafas consumidas ÷ público × 1.000. O total usa a média ponderada (volume total ÷ público total), não a média simples dos eventos.</p>
+    <p class="nota" id="nota-tabela">“Per capita” = mililitros da marca por pessoa: garrafas (1 L cada) × 1.000 ÷ público. O total usa a média ponderada (volume total ÷ público total). “Destilados” soma vodka, gin, whisky e licores do bar; “% whisky” é a parte de whisky e licores de whisky nesse total.</p>
     <div id="bloco-proximos" hidden>
       <div class="section-title">Próximos eventos</div>
       <div class="grid3" id="proximos"></div>
@@ -201,7 +202,7 @@ footer { max-width: 1280px; margin: 0 auto; padding: 10px 24px 40px; color: var(
     <div class="section-title">Volume por evento</div>
     <div class="card">
       <h3>Garrafas consumidas em cada evento</h3>
-      <div class="hint">Em ordem de data. Passe o mouse sobre uma barra para ver público e consumo por 1.000 pessoas.</div>
+      <div class="hint">Em ordem de data. Passe o mouse sobre uma barra para ver público e consumo per capita.</div>
       <div class="chart-box"><canvas id="ch-volume-tempo"></canvas></div>
     </div>
   </section>
@@ -217,7 +218,22 @@ footer { max-width: 1280px; margin: 0 auto; padding: 10px 24px 40px; color: var(
   </section>
 
   <section class="tab" id="tab-analises" hidden>
-    <div class="section-title">Destaques</div>
+    <div id="bloco-perfil" hidden>
+      <div class="section-title">Perfil do público × consumo</div>
+      <div class="insights" id="insights-perfil"></div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="card"><h3>Ticket médio × consumo per capita</h3><div class="hint" id="hint-ticket"></div><div class="chart-box"><canvas id="ch-ticket"></canvas></div></div>
+        <div class="card"><h3>Idade média do público × participação do Old Nº7</h3><div class="hint" id="hint-idade-n7"></div><div class="chart-box"><canvas id="ch-idade-n7"></canvas></div></div>
+      </div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="card"><h3>Idade média do público × consumo per capita</h3><div class="hint" id="hint-idade"></div><div class="chart-box"><canvas id="ch-idade"></canvas></div></div>
+        <div class="card"><h3>Mix de consumo por perfil de público</h3><div class="hint">Participação de cada SKU no volume da marca, por idade média e por ticket médio do evento. Passe o mouse para ver os números.</div><div class="chart-box"><canvas id="ch-mix-perfil"></canvas></div></div>
+      </div>
+      <div class="card" style="margin-top:12px"><h3>Perfil de consumo por faixa de público</h3>
+        <div class="hint">Idade média = ponto médio da faixa etária do pós-evento. Ticket médio e idade ponderados pelo público. “% whisky nos destilados” só considera os eventos em que o consumo de vodka e gin foi medido.</div>
+        <div class="table-wrap" id="t-perfil"></div></div>
+    </div>
+    <div class="section-title">Destaques da temporada</div>
     <div class="insights" id="insights"></div>
 
     <div class="section-title">Volume × público</div>
@@ -228,7 +244,7 @@ footer { max-width: 1280px; margin: 0 auto; padding: 10px 24px 40px; color: var(
         <div class="chart-box"><canvas id="ch-dispersao"></canvas></div>
       </div>
       <div class="card">
-        <h3>Ranking de consumo por 1.000 pessoas</h3>
+        <h3>Ranking de consumo per capita</h3>
         <div class="hint" id="hint-ranking"></div>
         <div class="chart-box alto"><canvas id="ch-ranking"></canvas></div>
       </div>
@@ -246,7 +262,7 @@ footer { max-width: 1280px; margin: 0 auto; padding: 10px 24px 40px; color: var(
     </div>
     <div class="grid2" style="margin-top:12px">
       <div class="card"><h3>Volume por mês</h3><div class="hint">Garrafas consumidas somadas por mês.</div><div class="chart-box"><canvas id="ch-mes-volume"></canvas></div></div>
-      <div class="card"><h3>Consumo por 1.000 pessoas, por mês</h3><div class="hint">Média ponderada dos eventos do mês.</div><div class="chart-box"><canvas id="ch-mes-p1000"></canvas></div></div>
+      <div class="card"><h3>Consumo per capita por mês</h3><div class="hint">Média ponderada dos eventos do mês.</div><div class="chart-box"><canvas id="ch-mes-p1000"></canvas></div></div>
     </div>
     <div class="grid2" style="margin-top:12px">
       <div class="card"><h3>Por local</h3><div class="hint">Casas que receberam mais de um evento aparecem somadas.</div><div class="table-wrap" id="t-local"></div></div>
@@ -332,7 +348,7 @@ function agrupar(evs, chave) {
 function tabelaGrupo(grupos, rotulo, maxV) {
   const tot = grupos.reduce((a, g) => ({ eventos: a.eventos + g.eventos, pax: a.pax + g.pax, volume: a.volume + g.volume }), { eventos: 0, pax: 0, volume: 0 });
   maxV = maxV || Math.max(...grupos.map(g => g.p1000 || 0));
-  return `<table><thead><tr><th>${rotulo}</th><th class="n">Eventos</th><th class="n">Público</th><th class="n">Volume</th><th class="n">Vol./evento</th><th class="n">Por 1.000 pessoas</th></tr></thead><tbody>` +
+  return `<table><thead><tr><th>${rotulo}</th><th class="n">Eventos</th><th class="n">Público</th><th class="n">Volume</th><th class="n">Vol./evento</th><th class="n">Per capita (ml)</th></tr></thead><tbody>` +
     grupos.map(g => `<tr><td>${esc(g.nome)}</td><td class="n">${g.eventos}</td><td class="n">${nf(g.pax)}</td><td class="n">${nf(g.volume)}</td><td class="n">${nf(g.volume / g.eventos, 1)}</td>
       <td class="n">${nf(g.p1000, 1)}<span class="minibar"><span style="width:${Math.min(100, (g.p1000 || 0) / maxV * 100)}%"></span></span></td></tr>`).join('') +
     (grupos.length > 1 ? `<tr class="total"><td>Total</td><td class="n">${tot.eventos}</td><td class="n">${nf(tot.pax)}</td><td class="n">${nf(tot.volume)}</td><td class="n">${nf(tot.volume / tot.eventos, 1)}</td><td class="n">${nf(p1000(tot.volume, tot.pax), 1)}<span class="minibar" style="visibility:hidden"></span></td></tr>` : '') +
@@ -366,6 +382,7 @@ function render(D) {
   const rgb = brand.match(/\w\w/g).map(h => parseInt(h, 16));
   document.documentElement.style.setProperty('--brand-soft', `rgba(${rgb.join(',')},0.16)`);
   window.__marca = D.marca.nome;
+  window.__principal = D.grupo_principal || D.marca.nome;
   document.title = `${D.marca.nome} · ${D.titulo}`;
   $('titulo').textContent = `${D.marca.nome} · ${D.titulo}`;
   const atual = D.atualizado_em ? new Date(D.atualizado_em) : null;
@@ -390,20 +407,23 @@ function render(D) {
   $('chip-progresso').hidden = false;
   $('chip-progresso').textContent = `${feitos.length} de ${EV.length} eventos realizados`;
 
-  // KPIs
+  // KPIs: entregas, público, volume geral e volume dos SKUs principais (garrafas de 1 L)
+  const principal = D.grupo_principal || D.marca.nome;
+  const volSku = sku => feitos.reduce((a, e) => a + ((e.skus || []).find(x => x.grupo === principal && x.sku === sku)?.garrafas || 0), 0);
+  const L = v => nf(v) + '<small>L</small>';
+  const kpiSkus = (D.kpi_skus && D.kpi_skus.length ? D.kpi_skus : catalogoSkus(EV, principal).filter(g => g.principal).flatMap(g => g.skus).slice(0, 4).map(x => ({ sku: x.sku })));
   $('kpis').innerHTML = `
     <div class="kpi hero"><div class="kpi-label">Eventos entregues</div><div class="kpi-value">${nEntregue}<small>de ${EV.length}</small></div>
       <div class="progress"><span style="width:${EV.length ? nEntregue / EV.length * 100 : 0}%"></span></div>
-      <div class="kpi-sub">${EV.length - feitos.length ? (EV.length - feitos.length) + ' agendado(s) · ' : ''}${feitos.length - nEntregue ? (feitos.length - nEntregue) + ' com pós-evento em produção' : 'todos os realizados com pós-evento'}</div></div>
-    <div class="kpi"><div class="kpi-label">Público impactado</div><div class="kpi-value">${nf(totPax)}<small>pessoas</small></div><div class="kpi-sub">média de ${nf(totPax / (comNum.length || 1))} por evento</div></div>
-    <div class="kpi"><div class="kpi-label">Volume performado</div><div class="kpi-value">${nf(totVol)}<small>garrafas</small></div><div class="kpi-sub">média de ${nf(totVol / (comNum.length || 1), 1)} por evento</div></div>
-    <div class="kpi"><div class="kpi-label">Consumo por 1.000 pessoas</div><div class="kpi-value">${nf(media, 1)}<small>garrafas</small></div><div class="kpi-sub">volume total ÷ público total</div></div>
-    <div class="kpi"><div class="kpi-label">Materiais entregues</div><div class="kpi-value">${nPos + nFotos}<small>de ${feitos.length * 2}</small></div><div class="kpi-sub">${nPos} relatórios pós-evento · ${nFotos} pastas de fotos</div></div>`;
+      <div class="kpi-sub">${EV.length - feitos.length ? (EV.length - feitos.length) + ' agendado(s)' : 'temporada completa'}${feitos.length - nEntregue ? ' · ' + (feitos.length - nEntregue) + ' com pós em produção' : ''}</div></div>
+    <div class="kpi"><div class="kpi-label">Público impactado offline</div><div class="kpi-value">${nf(totPax)}</div><div class="kpi-sub">pessoas nos eventos</div></div>
+    <div class="kpi"><div class="kpi-label">Volume performado geral</div><div class="kpi-value">${L(totVol)}</div><div class="kpi-sub">${nf(totVol)} garrafas de 1 L</div></div>` +
+    kpiSkus.map(k => { const v = volSku(k.sku); return `<div class="kpi"><div class="kpi-label">Volume ${esc(k.rotulo || k.sku)}</div><div class="kpi-value">${L(v)}</div><div class="kpi-sub">${pct(totVol ? v / totVol : null)} do volume</div></div>`; }).join('');
 
   // cards
   const card = e => `<div class="ev-card">
       <div class="top"><div><div class="data">${dCurta(e.data)} · ${esc(e.formato || '')}</div><div class="ev-nome" style="margin-top:4px">${esc(e.evento)}</div><div class="ev-local">${esc(e.local)}</div></div>${badge(e.st)}</div>
-      ${e.st === 'agendado' ? '' : `<div class="nums"><div>Público<b>${nf(e.pax)}</b></div><div>Garrafas<b>${nf(e.volume)}</b></div><div>Por 1.000<b>${nf(e.p1000, 1)}</b></div></div>`}
+      ${e.st === 'agendado' ? '' : `<div class="nums"><div>Público<b>${nf(e.pax)}</b></div><div>Garrafas<b>${nf(e.volume)}</b></div><div>ml/pessoa<b>${nf(e.p1000, 1)}</b></div></div>`}
       <div class="links">${e.st === 'agendado' ? `<span class="tag">${esc(e.destaque || 'Cardápio a definir')}</span>` : linkBtn(e.pos_evento, 'doc', 'Pós-evento') + linkBtn(e.fotos, 'foto', 'Fotos')}</div></div>`;
   const prox = EV.filter(e => e.st === 'agendado');
   $('bloco-proximos').hidden = !prox.length;
@@ -445,6 +465,7 @@ function render(D) {
   ['f-busca', 'f-status', 'f-formato', 'f-produto'].forEach(id => $(id).oninput = filtrar);
   filtrar();
 
+  perfilPublico(comNum, media);
   window.__G = window.Chart ? [EV, feitos, comNum, media, brand] : null;
   if (window.__G) graficos(...window.__G);
   analises(EV, comNum, media, totVol, totPax);
@@ -463,6 +484,12 @@ function catalogoSkus(EV, principal) {
     skus: [...skus.entries()].sort((a, b) => b[1] - a[1]).map(([sku, total]) => ({ sku, total, curto: sku.replace(new RegExp('^' + principal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+', 'i'), '') }))
   })).sort((a, b) => (b.principal - a.principal) || (ORDEM_GRUPOS(a.grupo) - ORDEM_GRUPOS(b.grupo)) || a.grupo.localeCompare(b.grupo));
 }
+// destilados do bar = tudo o que o pós-evento mediu (só quando há o consumo de vodka/gin dos bar players)
+const temBar = e => (e.skus || []).some(x => /bar players/i.test(x.grupo));
+const destilados = e => temBar(e) ? e.skus.reduce((a, x) => a + x.garrafas, 0) : null;
+const ehWhisky = x => x.grupo === window.__principal || /jack|woodford|whisk|bourbon|old forester/i.test(x.sku);
+const whisky = e => (e.skus || []).filter(ehWhisky).reduce((a, x) => a + x.garrafas, 0);
+const pWhisky = e => { const d = destilados(e); return d ? whisky(e) / d : null; };
 const qtdSku = (e, grupo, sku) => { const x = (e.skus || []).find(y => y.grupo === grupo && y.sku === sku); return x ? x.garrafas : null; };
 const totGrupo = (e, grupo) => { const L = (e.skus || []).filter(y => y.grupo === grupo); return L.length ? L.reduce((a, y) => a + y.garrafas, 0) : null; };
 
@@ -476,11 +503,10 @@ function colunas() {
   ];
   if (VISAO === 'total') C.push(
     { t: 'Status', f: e => badge(e.st) },
-    { t: 'Formato', k: 'formato', f: e => `<span class="tag">${esc(e.formato || '—')}</span>` },
-    { t: 'Destaque do cardápio', k: 'destaque', f: e => esc(e.destaque || '—') });
+    { t: 'Formato', k: 'formato', f: e => `<span class="tag">${esc(e.formato || '—')}</span>` });
   C.push({ t: 'Público', k: 'pax', n: 1, f: e => ag(e) ? '—' : nf(e.pax), tot: F => nf(soma(F, e => e.pax)) });
   if (VISAO === 'total') {
-    C.push({ t: 'Volume (un.)', k: 'volume', n: 1, f: e => ag(e) ? '—' : nf(e.volume), tot: F => nf(soma(F, e => e.volume)) });
+    C.push({ t: 'Volume (L)', k: 'volume', n: 1, f: e => ag(e) ? '—' : nf(e.volume), tot: F => nf(soma(F, e => e.volume)) });
   } else {
     const grupos = window.__SKU.filter(g => VISAO === 'todos' || g.principal);
     for (const g of grupos) {
@@ -490,9 +516,14 @@ function colunas() {
         v: e => totGrupo(e, g.grupo), f: e => { const v = totGrupo(e, g.grupo); return v == null ? '' : nf(v); }, tot: F => nf(soma(F, e => totGrupo(e, g.grupo))) });
     }
   }
-  C.push({ t: 'Por 1.000 pessoas', k: 'p1000', n: 1, sep: VISAO !== 'total',
+  C.push({ t: 'Per capita (ml)', k: 'p1000', n: 1, sep: VISAO !== 'total',
     f: e => ag(e) ? '—' : nf(e.p1000, 1) + (VISAO === 'total' ? `<span class="minibar"><span style="width:${(e.p1000 || 0) / max * 100}%"></span></span>` : ''),
     tot: F => { const pax = soma(F, e => e.pax), vol = soma(F, e => e.volume); return nf(p1000(vol, pax), 1) + (VISAO === 'total' ? '<span class="minibar" style="visibility:hidden"></span>' : ''); } });
+  if (VISAO === 'total') C.push(
+    { t: 'Destilados (L)', k: 'destilados', n: 1, v: e => destilados(e), f: e => { const d = destilados(e); return d == null ? `<span class="pendente" title="O pós-evento não trouxe o consumo de vodka e gin">sem dado</span>` : nf(d); },
+      tot: F => { const L = F.filter(e => destilados(e) != null); return L.length ? nf(L.reduce((a, e) => a + destilados(e), 0)) : ''; } },
+    { t: '% whisky', k: 'pwhisky', n: 1, v: e => pWhisky(e), f: e => { const w = pWhisky(e); return w == null ? '' : pct(w) + `<span class="minibar"><span style="width:${w * 100}%"></span></span>`; },
+      tot: F => { const L = F.filter(e => destilados(e) != null), d = L.reduce((a, e) => a + destilados(e), 0); return d ? pct(L.reduce((a, e) => a + whisky(e), 0) / d) + '<span class="minibar" style="visibility:hidden"></span>' : ''; }});
   if (VISAO !== 'todos') C.push(
     { t: 'Pós-evento', f: e => ag(e) ? '<span class="pendente">—</span>' : linkBtn(e.pos_evento, 'doc', 'Abrir') },
     { t: 'Fotos', f: e => ag(e) ? '<span class="pendente">—</span>' : linkBtn(e.fotos, 'foto', 'Abrir') });
@@ -531,8 +562,117 @@ function filtrar() {
   });
   $('f-conta').textContent = `${L.length} de ${window.__EV.length} eventos`;
   $('nota-tabela').textContent = VISAO === 'total'
-    ? '“Por 1.000 pessoas” = garrafas consumidas ÷ público × 1.000. O total usa a média ponderada (volume total ÷ público total), não a média simples dos eventos.'
-    : 'Garrafas por SKU, conforme o pós-evento de cada festa. “—” indica que o SKU não foi servido ou não foi medido naquele evento. “Por 1.000 pessoas” considera o volume total da marca.';
+    ? '“Per capita” = mililitros da marca por pessoa: garrafas (1 L cada) × 1.000 ÷ público. O total usa a média ponderada (volume total ÷ público total). “Destilados” soma vodka, gin, whisky e licores do bar; “% whisky” é a parte de whisky e licores de whisky nesse total.'
+    : 'Garrafas por SKU, conforme o pós-evento de cada festa. “—” indica que o SKU não foi servido ou não foi medido naquele evento. “Per capita (ml)” considera o volume total da marca.';
+}
+
+// ---------- perfil do público × consumo ----------
+const corr = (x, y) => {
+  const n = x.length; if (n < 4) return null;
+  const mx = x.reduce((a, b) => a + b, 0) / n, my = y.reduce((a, b) => a + b, 0) / n;
+  let sxy = 0, sx = 0, sy = 0; for (let i = 0; i < n; i++) { sxy += (x[i] - mx) * (y[i] - my); sx += (x[i] - mx) ** 2; sy += (y[i] - my) ** 2; }
+  return sx && sy ? sxy / Math.sqrt(sx * sy) : null;
+};
+const forca = r => r == null ? '' : Math.abs(r) < 0.3 ? 'fraca' : Math.abs(r) < 0.6 ? 'moderada' : 'forte';
+const rTxt = r => r == null ? '' : `correlação ${forca(r)} (r = ${nf(r, 2)})`;
+let PERFIL = null;
+function prepararPerfil(comNum) {
+  const P = window.__principal;
+  const E = comNum.filter(e => e.perfil && e.perfil.idade_media != null).map(e => {
+    const jd = (e.skus || []).filter(x => x.grupo === P), tot = jd.reduce((a, x) => a + x.garrafas, 0);
+    const sku = nome => (jd.find(x => x.sku === nome) || {}).garrafas || 0;
+    return { e, idade: e.perfil.idade_media, ticket: e.perfil.ticket, fem: e.perfil.fem, ml: e.p1000, jd, tot, nSkus: jd.length, sku };
+  });
+  if (E.length < 4) return null;
+  const SK = (window.__SKU.find(g => g.principal) || { skus: [] }).skus;
+  const n7 = (SK.find(x => /n7|n°7|nº7|old/i.test(x.sku)) || SK[0] || {}).sku;
+  const segs = [
+    { grupo: 'Idade média', nome: 'Até 22 anos', f: x => x.idade <= 22 },
+    { grupo: 'Idade média', nome: '23 anos ou mais', f: x => x.idade > 22 },
+    { grupo: 'Ticket médio', nome: 'Até R$ 170', f: x => x.ticket != null && x.ticket < 170 },
+    { grupo: 'Ticket médio', nome: 'R$ 170 a 250', f: x => x.ticket >= 170 && x.ticket <= 250 },
+    { grupo: 'Ticket médio', nome: 'Acima de R$ 250', f: x => x.ticket > 250 },
+  ].map(sg => {
+    const L = E.filter(sg.f), pax = L.reduce((a, x) => a + x.e.pax, 0), vol = L.reduce((a, x) => a + x.e.volume, 0);
+    const pond = k => { const M = L.filter(x => x[k] != null), p = M.reduce((a, x) => a + x.e.pax, 0); return p ? M.reduce((a, x) => a + x[k] * x.e.pax, 0) / p : null; };
+    const jdTot = L.reduce((a, x) => a + x.tot, 0);
+    const B = L.filter(x => destilados(x.e) != null), d = B.reduce((a, x) => a + destilados(x.e), 0);
+    return { ...sg, L, n: L.length, pax, vol, ml: p1000(vol, pax), ticket: pond('ticket'), idade: pond('idade'), fem: pond('fem'),
+      mix: SK.map(k => ({ sku: k.sku, curto: k.curto, v: L.reduce((a, x) => a + x.sku(k.sku), 0) })), jdTot,
+      n7: jdTot ? L.reduce((a, x) => a + x.sku(n7), 0) / jdTot : null, pw: d ? B.reduce((a, x) => a + whisky(x.e), 0) / d : null, nBar: B.length };
+  }).filter(sg => sg.n);
+  return { E, SK, n7, segs };
+}
+
+function perfilPublico(comNum, media) {
+  PERFIL = prepararPerfil(comNum);
+  $('bloco-perfil').hidden = !PERFIL;
+  if (!PERFIL) return;
+  const { E, n7, segs } = PERFIL;
+  const n7curto = (PERFIL.SK.find(x => x.sku === n7) || {}).curto || n7;
+  const completo = E.filter(x => x.nSkus >= 3);
+  const rIdN7 = corr(completo.map(x => x.idade), completo.map(x => x.sku(n7) / x.tot));
+  const rTkMl = corr(E.map(x => x.ticket), E.map(x => x.ml));
+  const rIdMl = corr(E.map(x => x.idade), E.map(x => x.ml));
+  $('hint-idade-n7').textContent = `Só eventos com cardápio completo (3 ou mais SKUs), para não misturar com ativações de um SKU só. ${rTxt(rIdN7)}.`;
+  $('hint-ticket').textContent = `Cada ponto é um evento, na cor do formato de bar. ${rTxt(rTkMl)}.`;
+  $('hint-idade').textContent = `Cada ponto é um evento, na cor do formato de bar. ${rTxt(rIdMl)}.`;
+
+  // tabela
+  const linha = sg => `<tr><td>${esc(sg.nome)}</td><td class="n">${sg.n}</td><td class="n">${nf(sg.pax)}</td><td class="n">R$ ${nf(sg.ticket, 0)}</td><td class="n">${nf(sg.idade, 1)}</td><td class="n">${pct(sg.fem / 100)}</td>
+    <td class="n">${nf(sg.ml, 1)}</td><td class="n">${pct(sg.n7)}</td><td class="n">${sg.n7 == null ? '—' : pct(1 - sg.n7)}</td><td class="n">${sg.pw == null ? '—' : pct(sg.pw) + ` <span style="color:var(--text3)">(${sg.nBar})</span>`}</td></tr>`;
+  let html = `<table><thead><tr><th>Segmento</th><th class="n">Eventos</th><th class="n">Público</th><th class="n">Ticket médio</th><th class="n">Idade média</th><th class="n">% feminino</th><th class="n">Per capita (ml)</th><th class="n">% ${esc(n7curto)}</th><th class="n">% saborizados</th><th class="n">% whisky nos destilados (eventos)</th></tr></thead><tbody>`;
+  for (const g of [...new Set(segs.map(x => x.grupo))]) html += `<tr><td colspan="10" class="mix-grupo" style="padding-top:14px">${esc(g)}</td></tr>` + segs.filter(x => x.grupo === g).map(linha).join('');
+  $('t-perfil').innerHTML = html + '</tbody></table>';
+
+  // insights automáticos
+  const I = [];
+  const jov = segs.find(x => x.nome === 'Até 22 anos'), vel = segs.find(x => x.nome === '23 anos ou mais');
+  if (jov && vel && jov.n7 != null && vel.n7 != null) {
+    const topSab = [...jov.mix].filter(m => m.sku !== n7).sort((a, b) => b.v - a.v)[0];
+    I.push({ k: 'Idade × preferência de SKU', v: `${pct(vel.n7)} × ${pct(jov.n7)} de ${n7curto}`, p: `Em públicos de 23 anos ou mais, o ${n7curto} responde por ${pct(vel.n7)} do volume; até 22 anos, por ${pct(jov.n7)}, e o saborizado mais consumido é o ${topSab ? topSab.curto : '—'}. Nos eventos com cardápio completo, ${rTxt(rIdN7)}.` });
+  }
+  const alto = segs.find(x => x.nome === 'Acima de R$ 250'), baixo = segs.find(x => x.nome === 'Até R$ 170');
+  if (alto && baixo) I.push({ k: 'Ticket × consumo per capita', v: `${nf(alto.ml, 1)} × ${nf(baixo.ml, 1)} ml por pessoa`, p: `Eventos com ticket acima de R$ 250 (${alto.n}) consumiram ${nf(alto.ml / baixo.ml, 1)}× mais por pessoa que os de até R$ 170 (${baixo.n}). No conjunto, ${rTxt(rTkMl)}.${new Set(alto.L.map(x => x.e.formato)).size === 1 ? ` Todos os eventos de ticket alto foram ${alto.L[0].e.formato}, o que também pesa no resultado.` : ''}` });
+  if (jov && vel) I.push({ k: 'Idade × consumo per capita', v: `${nf(jov.ml, 1)} × ${nf(vel.ml, 1)} ml por pessoa`, p: `Até 22 anos: ${nf(jov.ml, 1)} ml por pessoa; 23 anos ou mais: ${nf(vel.ml, 1)}. A idade muda mais o que se bebe do que quanto se bebe (${rTxt(rIdMl)}).` });
+  const shot = E.filter(x => x.nSkus === 1), cheio = E.filter(x => x.nSkus >= 3);
+  const mlDe = L => p1000(L.reduce((a, x) => a + x.e.volume, 0), L.reduce((a, x) => a + x.e.pax, 0));
+  if (shot.length && cheio.length) I.push({ k: 'Ativação de um SKU × cardápio completo', v: `${nf(mlDe(shot), 1)} × ${nf(mlDe(cheio), 1)} ml por pessoa`, p: `Os ${shot.length} eventos com um único SKU (welcome shot ou SKU exclusivo) ficaram em ${nf(mlDe(shot), 1)} ml por pessoa, contra ${nf(mlDe(cheio), 1)} nos ${cheio.length} eventos com cardápio completo.` });
+  const B = E.filter(x => destilados(x.e) != null);
+  if (B.length) {
+    const d = B.reduce((a, x) => a + destilados(x.e), 0), w = B.reduce((a, x) => a + whisky(x.e), 0);
+    const top = [...B].sort((a, b) => pWhisky(b.e) - pWhisky(a.e))[0];
+    I.push({ k: 'Whisky no bar', v: `${pct(w / d)} dos destilados`, p: `Nos ${B.length} eventos em que vodka e gin foram medidos, whisky e licores de whisky somaram ${nf(w)} de ${nf(d)} garrafas de destilados. O maior peso foi no ${top.e.evento.trim()} (${pct(pWhisky(top.e))}).` });
+  }
+  $('insights-perfil').innerHTML = I.map(i => `<div class="insight"><div class="k">${esc(i.k)}</div><div class="v">${esc(i.v)}</div><p>${esc(i.p)}</p></div>`).join('');
+}
+
+function graficosPerfil(brand) {
+  if (!PERFIL) return;
+  const { E, n7, segs, SK } = PERFIL;
+  const formatos = [...new Set(E.map(x => x.e.formato || 'Não informado'))];
+  const cores = [cssVar('--s1'), cssVar('--s2'), cssVar('--s3'), cssVar('--s4')];
+  const ponto = (L, fx, fy) => formatos.map((f, i) => ({ label: f, data: L.filter(x => (x.e.formato || 'Não informado') === f).map(x => ({ x: fx(x), y: fy(x), x0: x })),
+    backgroundColor: cores[i % 4], borderColor: cssVar('--surface'), borderWidth: 2, pointRadius: 6, pointHoverRadius: 9, pointHitRadius: 10 }));
+  const tip = (fmtY) => ({ callbacks: { title: c => { const x = c[0].raw.x0; return dCurta(x.e.data) + ' ' + x.e.evento.trim(); },
+    label: c => { const x = c.raw.x0; return [`Idade média ${nf(x.idade, 1)} · ticket R$ ${nf(x.ticket, 0)}`, fmtY(x), `${x.e.formato} · ${nf(x.e.pax)} pessoas`]; } } });
+  const legenda = { display: true, position: 'bottom', labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, boxHeight: 8, padding: 14 } };
+  const mlY = x => `${nf(x.ml, 1)} ml por pessoa`;
+  CHARTS.push(new Chart($('ch-ticket'), { type: 'scatter', data: { datasets: ponto(E, x => x.ticket, x => x.ml) },
+    options: { scales: { x: { ...eixoY('ticket médio (R$)'), beginAtZero: false, grid: { color: 'rgba(255,255,255,0.04)' } }, y: eixoY('ml por pessoa') }, plugins: { legend: legenda, tooltip: tip(mlY) } } }));
+  CHARTS.push(new Chart($('ch-idade'), { type: 'scatter', data: { datasets: ponto(E, x => x.idade, x => x.ml) },
+    options: { scales: { x: { ...eixoY('idade média (anos)'), beginAtZero: false, grid: { color: 'rgba(255,255,255,0.04)' } }, y: eixoY('ml por pessoa') }, plugins: { legend: legenda, tooltip: tip(mlY) } } }));
+  const C3 = E.filter(x => x.nSkus >= 3);
+  CHARTS.push(new Chart($('ch-idade-n7'), { type: 'scatter', data: { datasets: ponto(C3, x => x.idade, x => x.sku(n7) / x.tot * 100) },
+    options: { scales: { x: { ...eixoY('idade média (anos)'), beginAtZero: false, grid: { color: 'rgba(255,255,255,0.04)' } }, y: { ...eixoY('% do volume'), max: 100, ticks: { callback: v => v + '%' } } },
+      plugins: { legend: legenda, tooltip: tip(x => `${pct(x.sku(n7) / x.tot)} do volume em ${(SK.find(k => k.sku === n7) || {}).curto || n7}`) } } }));
+  // mix 100% empilhado por segmento
+  const pal = [brand, cssVar('--s1'), cssVar('--s3'), cssVar('--s2'), cssVar('--s5'), cssVar('--s4')];
+  CHARTS.push(new Chart($('ch-mix-perfil'), { type: 'bar',
+    data: { labels: segs.map(sg => sg.nome), datasets: SK.map((k, i) => ({ label: k.curto, data: segs.map(sg => sg.jdTot ? (sg.mix.find(m => m.sku === k.sku).v / sg.jdTot * 100) : 0),
+      backgroundColor: pal[i % pal.length], borderColor: cssVar('--surface'), borderWidth: { right: 2 }, borderSkipped: false, maxBarThickness: 26 })) },
+    options: { indexAxis: 'y', scales: { x: { stacked: true, max: 100, grid: { color: 'rgba(255,255,255,0.06)' }, border: { display: false }, ticks: { callback: v => v + '%' } }, y: { stacked: true, grid: { display: false }, border: { display: false } } },
+      plugins: { legend: legenda, tooltip: { callbacks: { label: c => { const sg = segs[c.dataIndex], m = sg.mix[c.datasetIndex]; return `${m.curto}: ${pct(m.v / sg.jdTot)} (${nf(m.v)} L)`; } } } } } }));
 }
 
 function graficos(EV, feitos, comNum, media, brand) {
@@ -544,7 +684,7 @@ function graficos(EV, feitos, comNum, media, brand) {
     type: 'bar',
     data: { labels: comNum.map(lbl), datasets: [{ data: comNum.map(e => e.volume), backgroundColor: brand, hoverBackgroundColor: brand, ...barra }] },
     options: { scales: { y: eixoY('garrafas'), x: { ...eixoX(), ticks: { maxRotation: 60, minRotation: 45, autoSkip: false, font: { size: 11 } } } },
-      plugins: { tooltip: { callbacks: { label: c => { const e = comNum[c.dataIndex]; return [`${nf(e.volume)} garrafas`, `${nf(e.pax)} pessoas`, `${nf(e.p1000, 1)} por 1.000 pessoas`]; } } } } }
+      plugins: { tooltip: { callbacks: { label: c => { const e = comNum[c.dataIndex]; return [`${nf(e.volume)} garrafas`, `${nf(e.pax)} pessoas`, `${nf(e.p1000, 1)} ml por pessoa`]; } } } } }
   }));
   // dispersão
   const maxPax = Math.max(...comNum.map(e => e.pax)) * 1.05;
@@ -555,16 +695,16 @@ function graficos(EV, feitos, comNum, media, brand) {
       { type: 'line', data: [{ x: 0, y: 0 }, { x: maxPax, y: maxPax * media / 1000 }], borderColor: 'rgba(255,255,255,0.35)', borderDash: [5, 5], borderWidth: 1.5, pointRadius: 0, pointHitRadius: 0, tooltip: { enabled: false } }
     ] },
     options: { scales: { x: { ...eixoY('público (pessoas)'), grid: { color: 'rgba(255,255,255,0.04)' } }, y: eixoY('garrafas') },
-      plugins: { tooltip: { filter: c => c.datasetIndex === 0, callbacks: { title: c => { const e = c[0].raw.e; return e ? lbl(e) : ''; }, label: c => { const e = c.raw.e; return e ? [`${nf(e.pax)} pessoas · ${nf(e.volume)} garrafas`, `${nf(e.p1000, 1)} por 1.000 (média ${nf(media, 1)})`] : ''; } } } } }
+      plugins: { tooltip: { filter: c => c.datasetIndex === 0, callbacks: { title: c => { const e = c[0].raw.e; return e ? lbl(e) : ''; }, label: c => { const e = c.raw.e; return e ? [`${nf(e.pax)} pessoas · ${nf(e.volume)} garrafas`, `${nf(e.p1000, 1)} ml por pessoa (média ${nf(media, 1)})`] : ''; } } } } }
   }));
   // ranking
   const rk = [...comNum].sort((a, b) => b.p1000 - a.p1000);
-  $('hint-ranking').innerHTML = `Garrafas a cada 1.000 pessoas. Barras na cor da marca ficaram acima da média da temporada (<b>${nf(media, 1)}</b>); em cinza, abaixo.`;
+  $('hint-ranking').innerHTML = `Mililitros da marca por pessoa (garrafa de 1 L). Barras na cor da marca ficaram acima da média da temporada (<b>${nf(media, 1)}</b>); em cinza, abaixo.`;
   CHARTS.push(new Chart($('ch-ranking'), {
     type: 'bar',
     data: { labels: rk.map(lbl), datasets: [{ data: rk.map(e => e.p1000), backgroundColor: rk.map(e => e.p1000 >= media ? brand : 'rgba(255,255,255,0.22)'), borderRadius: { topRight: 4, bottomRight: 4 }, borderSkipped: 'left', maxBarThickness: 18, categoryPercentage: 0.85, barPercentage: 0.9 }] },
-    options: { indexAxis: 'y', scales: { x: { ...eixoY('por 1.000 pessoas') }, y: { grid: { display: false }, border: { display: false }, ticks: { autoSkip: false, font: { size: 11 } } } },
-      plugins: { tooltip: { callbacks: { label: c => { const e = rk[c.dataIndex]; return [`${nf(e.p1000, 1)} por 1.000 pessoas`, `${nf(e.volume)} garrafas · ${nf(e.pax)} pessoas`, `${esc(e.formato)} · ${e.destaque}`]; } } } } }
+    options: { indexAxis: 'y', scales: { x: { ...eixoY('ml por pessoa') }, y: { grid: { display: false }, border: { display: false }, ticks: { autoSkip: false, font: { size: 11 } } } },
+      plugins: { tooltip: { callbacks: { label: c => { const e = rk[c.dataIndex]; return [`${nf(e.p1000, 1)} ml por pessoa`, `${nf(e.volume)} garrafas · ${nf(e.pax)} pessoas`, `${esc(e.formato)} · ${e.destaque}`]; } } } } }
   }));
   // por mês (dois gráficos, um eixo cada)
   const porMes = agrupar(comNum, e => e.data.slice(0, 7)).sort((a, b) => a.nome.localeCompare(b.nome));
@@ -575,8 +715,9 @@ function graficos(EV, feitos, comNum, media, brand) {
   }));
   CHARTS.push(new Chart($('ch-mes-p1000'), {
     type: 'bar', data: { labels: mLbl, datasets: [{ data: porMes.map(g => g.p1000), backgroundColor: cssVar('--s1'), ...barra }] },
-    options: { scales: { y: eixoY('por 1.000 pessoas'), x: eixoX() }, plugins: { tooltip: { callbacks: { label: c => { const g = porMes[c.dataIndex]; return [`${nf(g.p1000, 1)} por 1.000 pessoas`, `${g.eventos} evento(s)`]; } } } } }
+    options: { scales: { y: eixoY('ml por pessoa'), x: eixoX() }, plugins: { tooltip: { callbacks: { label: c => { const g = porMes[c.dataIndex]; return [`${nf(g.p1000, 1)} ml por pessoa`, `${g.eventos} evento(s)`]; } } } } }
   }));
+  graficosPerfil(brand);
 }
 
 function analises(EV, comNum, media, totVol, totPax) {
@@ -598,7 +739,7 @@ function analises(EV, comNum, media, totVol, totPax) {
 
   const nomeBase = e => e.evento.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const rec = agrupar(comNum, nomeBase).filter(g => g.eventos > 1).sort((a, b) => b.eventos - a.eventos || b.volume - a.volume);
-  $('t-recorrentes').innerHTML = rec.length ? `<table><thead><tr><th>Evento</th><th>Edição</th><th class="n">Público</th><th class="n">Volume</th><th class="n">Por 1.000</th><th class="n">Variação</th></tr></thead><tbody>` +
+  $('t-recorrentes').innerHTML = rec.length ? `<table><thead><tr><th>Evento</th><th>Edição</th><th class="n">Público</th><th class="n">Volume</th><th class="n">ml/pessoa</th><th class="n">Variação</th></tr></thead><tbody>` +
     rec.map(g => g.lista.map((e, i) => {
       const ant = i ? g.lista[i - 1].p1000 : null, v = ant ? (e.p1000 / ant - 1) : null;
       return `<tr><td>${i ? '' : `<b>${esc(e.evento)}</b>`}</td><td class="mono">${dCurta(e.data)}</td><td class="n">${nf(e.pax)}</td><td class="n">${nf(e.volume)}</td><td class="n">${nf(e.p1000, 1)}</td><td class="n" style="color:${v == null ? 'var(--text3)' : v >= 0 ? 'var(--good)' : 'var(--warn)'}">${v == null ? '—' : (v >= 0 ? '+' : '') + pct(v)}</td></tr>`;
@@ -606,10 +747,10 @@ function analises(EV, comNum, media, totVol, totPax) {
 
   // destaques automáticos
   const I = [];
-  I.push({ k: 'Média da temporada', v: `${nf(media, 1)} garrafas / 1.000 pessoas`, p: `${nf(totVol)} garrafas consumidas por ${nf(totPax)} pessoas em ${comNum.length} eventos.` });
+  I.push({ k: 'Média da temporada', v: `${nf(media, 1)} ml por pessoa`, p: `${nf(totVol)} garrafas consumidas por ${nf(totPax)} pessoas em ${comNum.length} eventos.` });
   if (porFormato.length >= 2) {
     const [a, b] = [...porFormato].sort((x, y) => y.p1000 - x.p1000);
-    I.push({ k: 'Formato de bar', v: `${a.nome}: ${nf(a.p1000 / b.p1000, 1)}× ${b.nome}`, p: `${a.nome} rendeu ${nf(a.p1000, 1)} garrafas por 1.000 pessoas (${a.eventos} eventos), contra ${nf(b.p1000, 1)} no ${b.nome} (${b.eventos} eventos).` });
+    I.push({ k: 'Formato de bar', v: `${a.nome}: ${nf(a.p1000 / b.p1000, 1)}× ${b.nome}`, p: `${a.nome} rendeu ${nf(a.p1000, 1)} ml por pessoa (${a.eventos} eventos), contra ${nf(b.p1000, 1)} no ${b.nome} (${b.eventos} eventos).` });
   }
   const topPc = [...comNum].sort((a, b) => b.p1000 - a.p1000)[0];
   if (topPc) I.push({ k: 'Maior consumo por pessoa', v: `${topPc.evento.trim()} · ${nf(topPc.p1000, 1)}`, p: `${nf(topPc.p1000 / media, 1)}× a média da temporada: ${nf(topPc.volume)} garrafas para ${nf(topPc.pax)} pessoas (${dLonga(topPc.data)}, ${topPc.local.trim()}).` });
@@ -618,11 +759,11 @@ function analises(EV, comNum, media, totVol, totPax) {
     const top3 = topVol.slice(0, 3).reduce((a, e) => a + e.volume, 0);
     I.push({ k: 'Maior volume absoluto', v: `${topVol[0].evento.trim()} · ${nf(topVol[0].volume)} garrafas`, p: `${pct(topVol[0].volume / totVol)} de todo o volume da temporada. Os 3 maiores eventos somam ${pct(top3 / totVol)} do total.` });
   }
-  if (porProduto.length >= 2) I.push({ k: 'Produto em destaque', v: `${porProduto[0].nome}`, p: `Eventos com ${porProduto[0].nome} no cardápio tiveram ${nf(porProduto[0].p1000, 1)} garrafas por 1.000 pessoas, o maior índice entre os rótulos (${porProduto.map(g => `${g.nome.replace(new RegExp('^' + window.__marca.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+', 'i'), '')} ${nf(g.p1000, 1)}`).join(' · ')}).` });
+  if (porProduto.length >= 2) I.push({ k: 'Produto em destaque', v: `${porProduto[0].nome}`, p: `Eventos com ${porProduto[0].nome} no cardápio tiveram ${nf(porProduto[0].p1000, 1)} ml por pessoa, o maior índice entre os rótulos (${porProduto.map(g => `${g.nome.replace(new RegExp('^' + window.__marca.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+', 'i'), '')} ${nf(g.p1000, 1)}`).join(' · ')}).` });
   const casa = porLocal[0];
-  if (casa && casa.eventos > 1) I.push({ k: 'Casa mais recorrente', v: `${casa.nome} · ${casa.eventos} eventos`, p: `${nf(casa.volume)} garrafas e ${nf(casa.pax)} pessoas no local, com ${nf(casa.p1000, 1)} garrafas por 1.000 pessoas.` });
+  if (casa && casa.eventos > 1) I.push({ k: 'Casa mais recorrente', v: `${casa.nome} · ${casa.eventos} eventos`, p: `${nf(casa.volume)} garrafas e ${nf(casa.pax)} pessoas no local, com ${nf(casa.p1000, 1)} ml por pessoa.` });
   const abaixo = comNum.filter(e => e.p1000 < media / 2);
-  if (abaixo.length) I.push({ k: 'Abaixo da metade da média', v: `${abaixo.length} evento${abaixo.length > 1 ? 's' : ''}`, p: `${abaixo.map(e => e.evento.trim()).join(', ')} ficaram abaixo de ${nf(media / 2, 1)} garrafas por 1.000 pessoas, onde a ativação tem mais espaço para crescer.` });
+  if (abaixo.length) I.push({ k: 'Abaixo da metade da média', v: `${abaixo.length} evento${abaixo.length > 1 ? 's' : ''}`, p: `${abaixo.map(e => e.evento.trim()).join(', ')} ficaram abaixo de ${nf(media / 2, 1)} ml por pessoa, onde a ativação tem mais espaço para crescer.` });
   $('insights').innerHTML = I.map(i => `<div class="insight"><div class="k">${esc(i.k)}</div><div class="v">${esc(i.v)}</div><p>${esc(i.p)}</p></div>`).join('');
 }
 

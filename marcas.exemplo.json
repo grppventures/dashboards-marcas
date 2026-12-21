@@ -13,6 +13,10 @@
       "instagram": "@trupe.ag",
       "filtro_marca": null,
       "caminho": "jackdaniels",
+      "kpi_skus": [
+        {"sku": "Jack Daniel's N7", "rotulo": "Jack Daniel's Old Nº7"},
+        {"sku": "Jack Daniel's Fire", "rotulo": "Jack Daniel's Fire"}
+      ],
       "senha": null
     }
   ]

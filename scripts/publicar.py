@@ -125,7 +125,7 @@ CAMPOS_GRID = (
 )
 
 
-def ler_planilha(planilha_id, aba, aba_skus="SKUs"):
+def ler_planilha(planilha_id, aba, extras=("SKUs", "Perfil")):
     from google.oauth2 import service_account
     from google.auth.transport.requests import AuthorizedSession
 
@@ -146,20 +146,24 @@ def ler_planilha(planilha_id, aba, aba_skus="SKUs"):
     meta.raise_for_status()
     abas = [x["properties"]["title"] for x in meta.json()["sheets"]]
     principal = aba or abas[0]
-    ranges = [f"'{principal}'"] + ([f"'{aba_skus}'"] if aba_skus and aba_skus in abas and aba_skus != principal else [])
+    ranges = [f"'{principal}'"] + [f"'{x}'" for x in extras if x in abas and x != principal]
     r = s.get(url, params={"includeGridData": "true", "fields": CAMPOS_GRID, "ranges": ranges}, timeout=60)
     r.raise_for_status()
     return r.json()
 
 
-def linhas_do_grid(resp, indice=0):
-    """Aceita a resposta da API (ou a mesma resposta embrulhada em {"content": ...})."""
+def linhas_do_grid(resp, titulo=None):
+    """Linhas de uma aba (pelo título; sem título = a primeira). Aceita a resposta
+    da API ou a mesma resposta embrulhada em {"content": ...}."""
     if "content" in resp:
         resp = resp["content"]
-    if indice >= len(resp["sheets"]):
+    abas = resp["sheets"]
+    if titulo is not None:
+        abas = [x for x in abas if norm((x.get("properties") or {}).get("title")) == norm(titulo)]
+    if not abas:
         return []
     linhas = []
-    for bloco in resp["sheets"][indice].get("data", []):
+    for bloco in abas[0].get("data", []):
         for row in bloco.get("rowData", []):
             linhas.append([{"t": (c.get("formattedValue") or "").strip(), "url": link_da_celula(c)}
                            for c in row.get("values", [])])
@@ -240,6 +244,38 @@ def skus_da_planilha(linhas, ano):
     return out
 
 
+def perfil_da_planilha(linhas, ano):
+    """Aba Perfil: Evento | Data | Faixa etária | Ticket médio (R$) | % Feminino | % Masculino."""
+    cab_i, col = None, {}
+    for i, row in enumerate(linhas):
+        nomes = [norm(c["t"]) for c in row]
+        if "evento" in nomes and any(n.startswith("faixa") or n.startswith("ticket") for n in nomes):
+            cab_i = i
+            for j, n in enumerate(nomes):
+                if len(n) > 30:  # notas/observações no cabeçalho não são colunas
+                    continue
+                k = ("evento" if n == "evento" else "data" if n == "data" else
+                     "faixa" if n.startswith(("faixa", "idade")) else "ticket" if n.startswith("ticket") else
+                     "fem" if "fem" in n else "masc" if "masc" in n else None)
+                if k and k not in col:
+                    col[k] = j
+            break
+    out = {}
+    if cab_i is None:
+        return out
+    for row in linhas[cab_i + 1:]:
+        val = lambda k: row[col[k]]["t"] if k in col and col[k] < len(row) else ""
+        ev = val("evento")
+        if not ev:
+            continue
+        idades = [int(x) for x in re.findall(r"\d{1,2}", val("faixa"))]
+        p = {"faixa": val("faixa"), "ticket": numero(val("ticket")), "fem": numero(val("fem")), "masc": numero(val("masc"))}
+        if len(idades) >= 2:
+            p.update(idade_min=min(idades[:2]), idade_max=max(idades[:2]), idade_media=(idades[0] + idades[1]) / 2)
+        out[(norm(ev), data_iso(val("data"), ano))] = p
+    return out
+
+
 # ---------------------------------------------------------------- publicação
 def cifrar(payload: dict, chave_b64u: str) -> dict:
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -269,12 +305,13 @@ def caminho(m):
 def publicar(m, grid=None):
     ano = m.get("ano", dt.date.today().year)
     resp = grid if grid is not None else ler_planilha(m["planilha_id"], m.get("aba"), m.get("aba_skus", "SKUs"))
-    eventos = eventos_da_planilha(linhas_do_grid(resp), ano, m.get("filtro_marca"))
-    skus = skus_da_planilha(linhas_do_grid(resp, 1), ano)
-    if m.get("_grid_skus"):
-        skus = skus_da_planilha(linhas_do_grid(m["_grid_skus"]), ano)
+    eventos = eventos_da_planilha(linhas_do_grid(resp, m.get("aba")), ano, m.get("filtro_marca"))
+    skus = skus_da_planilha(linhas_do_grid(resp, "SKUs"), ano)
+    perfil = perfil_da_planilha(linhas_do_grid(resp, "Perfil"), ano)
     for e in eventos:
-        e["skus"] = skus.get((norm(e["evento"]), e["data"]), [])
+        chave = (norm(e["evento"]), e["data"])
+        e["skus"] = skus.get(chave, [])
+        e["perfil"] = perfil.get(chave)
     payload = {
         "marca": {"nome": m["nome"], "cor": m.get("cor", "#c8892b")},
         "agencia": {"nome": m.get("agencia", "Trupe"), "instagram": m.get("instagram", "@trupe.ag")},
@@ -284,6 +321,7 @@ def publicar(m, grid=None):
         "planilha_url": f"https://docs.google.com/spreadsheets/d/{m['planilha_id']}" if m.get("mostrar_planilha") else None,
         "atualizado_em": dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).isoformat(timespec="minutes"),
         "grupo_principal": m.get("grupo_principal", m["nome"]),
+        "kpi_skus": m.get("kpi_skus", []),
         "eventos": eventos,
     }
     pasta = RAIZ / caminho(m)
@@ -321,7 +359,6 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--marca", help="slug da marca (padrão: todas)")
     ap.add_argument("--grid-json", help="usar uma resposta salva do spreadsheets.get em vez de chamar o Google")
-    ap.add_argument("--grid-skus-json", help="(teste) resposta salva da aba SKUs")
     ap.add_argument("--nova-marca", nargs=3, metavar=("SLUG", "NOME", "PLANILHA_ID"))
     ap.add_argument("--senha", help="com --nova-marca: protege o dashboard com esta senha")
     ap.add_argument("--links", action="store_true")
@@ -350,8 +387,6 @@ def main():
         return
     grid = json.loads(Path(a.grid_json).read_text()) if a.grid_json else None
     for m in marcas:
-        if a.grid_skus_json:
-            m["_grid_skus"] = json.loads(Path(a.grid_skus_json).read_text())
         publicar(m, grid)
 
 
