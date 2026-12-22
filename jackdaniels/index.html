@@ -88,7 +88,8 @@ tbody tr:hover td { background: rgba(255,255,255,0.02); }
 .links { display: flex; gap: 6px; flex-wrap: wrap; }
 .tag-ws { background: rgba(255,255,255,0.08); color: var(--text); border: 1px dashed var(--border2); }
 tr.secao td { background: var(--surface2); font-size: 11px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: .5px; padding: 8px 10px; }
-tr.subtotal td { color: var(--text2); font-weight: 600; border-bottom: 1px solid var(--border2); }
+tr.subtotal td { color: var(--text3); font-weight: 600; font-size: 12px; }
+tfoot td:first-child { white-space: nowrap; overflow: visible; max-width: 0; }
 .tag { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: var(--surface3); color: var(--text2); white-space: nowrap; }
 .filtros { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
 .filtros select, .filtros input { font: inherit; font-size: 13px; background: var(--surface2); border: 1px solid var(--border2); color: var(--text); padding: 8px 10px; border-radius: 9px; }
@@ -578,12 +579,10 @@ function filtrar() {
   const linha = e => `<tr>${C.map(c => { const v = c.f(e); return `<td class="${[c.n ? 'n' : '', c.sep ? 'sep' : '', c.sub ? 'sub' : '', v === '' ? 'vazio' : ''].join(' ')}">${v === '' ? '—' : v}</td>`; }).join('')}</tr>`;
   const somaLinha = (F, rot, cls) => `<tr class="${cls}">${C.map((c, i) => `<td class="${[c.n ? 'n' : '', c.sep ? 'sep' : ''].join(' ')}">${i === 0 ? rot : c.tot && F.length ? c.tot(F) : ''}</td>`).join('')}</tr>`;
   const feitosDe = X => X.filter(e => e.st !== 'agendado' && e.pax);
-  const blocos = [{ nome: 'Ativação completa', L: L.filter(e => !e.ws) }, { nome: 'Welcome shot · experimentação (fora das comparações)', L: L.filter(e => e.ws) }].filter(x => x.L.length);
-  T.querySelector('tbody').innerHTML = blocos.length > 1
-    ? blocos.map(x => `<tr class="secao"><td colspan="${C.length}">${esc(x.nome)} · ${x.L.length} evento${x.L.length > 1 ? 's' : ''}</td></tr>` + x.L.map(linha).join('') + somaLinha(feitosDe(x.L), 'Subtotal', 'subtotal')).join('')
-    : L.map(linha).join('');
+  T.querySelector('tbody').innerHTML = L.map(linha).join('');  // ordem cronológica; welcome shot só leva a etiqueta
   const F = L.filter(e => e.st !== 'agendado' && e.pax);
-  T.querySelector('tfoot').innerHTML = F.length ? `<tr class="total">${C.map((c, i) => `<td class="${[c.n ? 'n' : '', c.sep ? 'sep' : ''].join(' ')}">${i === 0 ? (L.some(e => e.ws) && L.some(e => !e.ws) ? 'Total geral' : 'Total') + (L.length < window.__EV.length ? ' (filtro)' : '') : c.tot ? c.tot(F) : ''}</td>`).join('')}</tr>` : '';
+  T.querySelector('tfoot').innerHTML = F.length ? `<tr class="total">${C.map((c, i) => `<td class="${[c.n ? 'n' : '', c.sep ? 'sep' : ''].join(' ')}">${i === 0 ? 'Total' + (L.length < window.__EV.length ? ' (filtro)' : '') : c.tot ? c.tot(F) : ''}</td>`).join('')}</tr>` +
+    (F.some(e => e.ws) && F.some(e => !e.ws) ? somaLinha(F.filter(e => !e.ws), 'Só ativação completa (base dos insights)', 'subtotal') : '') : '';
   T.querySelectorAll('th.sort').forEach(h => h.onclick = () => {
     const k = h.dataset.k, mesmo = ORD.k === k;
     ORD = { k, asc: mesmo ? !ORD.asc : (k === 'data' || k === 'evento' || k === 'formato' || k === 'destaque') }; filtrar();
