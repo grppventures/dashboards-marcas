@@ -70,6 +70,12 @@ Mostra eventos entregues, público, volume geral e o volume de até 4 SKUs, defi
 em `kpi_skus` no `marcas.json` (sem isso, usa os 4 SKUs de maior volume).
 Garrafas de 1 L: volume em litros = garrafas; per capita em ml = litros × 1.000 ÷ público.
 
+### Tipo de ativação (coluna na aba principal)
+Coluna **Tipo de Ativação**: "Ativação completa" ou "Welcome Shot". Eventos de welcome shot
+(experimentação, 1 a 2 caixas) entram no total entregue e na tabela, em bloco separado,
+mas ficam fora de todos os cruzamentos, médias e insights. Linhas sem data são ignoradas
+(servem para anotações abaixo da tabela).
+
 Opcionais: **Status** (se preenchida, manda: "Entregue", "Agendado", "Em produção")
 e **Observação**.
 

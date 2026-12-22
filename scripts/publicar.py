@@ -55,6 +55,7 @@ COLUNAS = {
     "percapta": ["volume percapta", "volume per capita", "percapta"],
     "destaque": ["destaques do cardapio", "destaque do cardapio", "destaque"],
     "status": ["status", "situacao"],
+    "ativacao": ["tipo de ativacao", "ativacao", "tipo"],
     "observacao": ["observacao", "observacoes", "obs"],
 }
 
@@ -193,8 +194,8 @@ def eventos_da_planilha(linhas, ano, filtro_marca=None):
     eventos = []
     for row in linhas[cab_i + 1:]:
         nome = cel(row, "evento")["t"]
-        if not nome:
-            continue
+        if not nome or not data_iso(cel(row, "data")["t"], ano):
+            continue  # linhas sem data (anotações abaixo da tabela) não são eventos
         marca = cel(row, "marca")["t"]
         if filtro_marca and norm(marca) != norm(filtro_marca):
             continue
@@ -211,6 +212,7 @@ def eventos_da_planilha(linhas, ano, filtro_marca=None):
             "percapta_planilha": numero(cel(row, "percapta")["t"]),
             "destaque": cel(row, "destaque")["t"],
             "status": cel(row, "status")["t"],
+            "ativacao": cel(row, "ativacao")["t"],
             "observacao": cel(row, "observacao")["t"],
             "pos_evento": {"nome": pos["t"], "url": pos["url"]} if (pos["t"] or pos["url"]) else None,
             "fotos": {"nome": fotos["t"], "url": fotos["url"]} if fotos["url"] else None,

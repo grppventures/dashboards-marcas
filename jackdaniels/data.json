@@ -11,7 +11,7 @@
  "periodo": "Temporada 2026",
  "ano": 2026,
  "planilha_url": null,
- "atualizado_em": "2026-12-21T08:29-03:00",
+ "atualizado_em": "2026-12-22T09:20-03:00",
  "grupo_principal": "Jack Daniel's",
  "kpi_skus": [
   {
@@ -44,6 +44,7 @@
    "percapta_planilha": 61.12,
    "destaque": "Jack Daniel's N7",
    "status": "",
+   "ativacao": "Ativação completa",
    "observacao": "",
    "pos_evento": {
     "nome": "Retronejo 27/06 - Jack Daniel's.pptx",
@@ -107,6 +108,7 @@
    "percapta_planilha": 25.48,
    "destaque": "Jack Daniel's N7",
    "status": "",
+   "ativacao": "Ativação completa",
    "observacao": "",
    "pos_evento": {
     "nome": "Astral 25/07 - Jack Daniel's.pptx",
@@ -170,6 +172,7 @@
    "percapta_planilha": 6.69,
    "destaque": "Jack Daniel's Fire",
    "status": "",
+   "ativacao": "Welcome Shot",
    "observacao": "",
    "pos_evento": {
     "nome": "Bar dos Bixos 31/07- Jack Daniels.pptx",
@@ -208,6 +211,7 @@
    "percapta_planilha": 21.12,
    "destaque": "Jack Daniel's N7",
    "status": "",
+   "ativacao": "Ativação completa",
    "observacao": "",
    "pos_evento": {
     "nome": "Glamurosa 01/08 - Jack Daniel's.pptx",
@@ -276,6 +280,7 @@
    "percapta_planilha": 39.38,
    "destaque": "Jack Daniel's N7",
    "status": "",
+   "ativacao": "Ativação completa",
    "observacao": "",
    "pos_evento": {
     "nome": "Control 07/08 - Jack Daniel's.pptx",
@@ -344,6 +349,7 @@
    "percapta_planilha": 5.3,
    "destaque": "Jack Daniel's Fire",
    "status": "",
+   "ativacao": "Welcome Shot",
    "observacao": "",
    "pos_evento": {
     "nome": "Gvjada 15/08 - Jack Daniels.pptx",
@@ -382,6 +388,7 @@
    "percapta_planilha": 18.67,
    "destaque": "Jack Daniel's N7",
    "status": "",
+   "ativacao": "Ativação completa",
    "observacao": "",
    "pos_evento": {
     "nome": "Boca Boca 22/08 - Jack Daniel's.pptx",
@@ -450,6 +457,7 @@
    "percapta_planilha": 73.45,
    "destaque": "Jack Daniel's Blackberry",
    "status": "",
+   "ativacao": "Ativação completa",
    "observacao": "",
    "pos_evento": {
     "nome": "Lúcio 29/08 - Brown Forman.pptx",
@@ -518,6 +526,7 @@
    "percapta_planilha": 101.18,
    "destaque": "Jack Daniel's Blackberry",
    "status": "",
+   "ativacao": "Ativação completa",
    "observacao": "",
    "pos_evento": {
     "nome": "Pandora 11/09 - Jack Daniel's.pptx",
@@ -576,6 +585,7 @@
    "percapta_planilha": 48.55,
    "destaque": "Jack Daniel's Apple",
    "status": "",
+   "ativacao": "Ativação completa",
    "observacao": "",
    "pos_evento": {
     "nome": "Pororoca 12/09 - Jack Daniels.pptx",
@@ -634,6 +644,7 @@
    "percapta_planilha": 6.61,
    "destaque": "Jack Daniel's Blackberry",
    "status": "",
+   "ativacao": "Welcome Shot",
    "observacao": "",
    "pos_evento": {
     "nome": "Mackbixos 18/09 - Jack Daniels.pptx",
@@ -672,6 +683,7 @@
    "percapta_planilha": 18.55,
    "destaque": "Jack Daniel's Blackberry",
    "status": "",
+   "ativacao": "Welcome Shot",
    "observacao": "",
    "pos_evento": {
     "nome": "Quintaneja 24/09 - Jack Daniels.pptx",
@@ -707,6 +719,7 @@
    "percapta_planilha": 49.79,
    "destaque": "Jack Daniel's Apple",
    "status": "",
+   "ativacao": "Ativação completa",
    "observacao": "",
    "pos_evento": {
     "nome": "Gioconda 02/10 - Brown Forman.pptx",
@@ -785,6 +798,7 @@
    "percapta_planilha": 21.23,
    "destaque": "Jack Daniel's N7",
    "status": "",
+   "ativacao": "Ativação completa",
    "observacao": "",
    "pos_evento": {
     "nome": "Astral 03/10 - Jack Daniel's.pptx",
@@ -853,6 +867,7 @@
    "percapta_planilha": 51.65,
    "destaque": "Jack Daniel's N7",
    "status": "",
+   "ativacao": "Ativação completa",
    "observacao": "",
    "pos_evento": {
     "nome": "Monte Carlo 23/10 - Brown Forman.pptx",
@@ -926,6 +941,7 @@
    "percapta_planilha": 22.98,
    "destaque": "Jack Daniel's Fire",
    "status": "",
+   "ativacao": "Welcome Shot",
    "observacao": "",
    "pos_evento": {
     "nome": "Quinta Funk 05/11 - Jack Daniel's.pptx",
@@ -964,6 +980,7 @@
    "percapta_planilha": 180.51,
    "destaque": "Jack Daniel's Fire",
    "status": "",
+   "ativacao": "Ativação completa",
    "observacao": "",
    "pos_evento": {
     "nome": "Bota Fora 06/11 - Brown Forman.pptx",
@@ -1032,6 +1049,7 @@
    "percapta_planilha": 41.96,
    "destaque": "Jack Daniel's N7",
    "status": "",
+   "ativacao": "Ativação completa",
    "observacao": "",
    "pos_evento": {
     "nome": "Control 04/12  - Jack Daniel's.pptx",
@@ -1100,6 +1118,7 @@
    "percapta_planilha": 35.03,
    "destaque": "Jack Daniel's N7",
    "status": "",
+   "ativacao": "Ativação completa",
    "observacao": "",
    "pos_evento": {
     "nome": "Astral 05/12 - Jack Daniel's.pptx",
@@ -1168,6 +1187,7 @@
    "percapta_planilha": 27.45,
    "destaque": "Jack Daniel's N7",
    "status": "",
+   "ativacao": "Ativação completa",
    "observacao": "",
    "pos_evento": {
     "nome": "Glamurosa 12/12 - Jack Daniel's.pptx",
@@ -1236,6 +1256,7 @@
    "percapta_planilha": 6.7,
    "destaque": "Jack Daniel's Fire",
    "status": "",
+   "ativacao": "Welcome Shot",
    "observacao": "",
    "pos_evento": {
     "nome": "Saidera 12/12 - Jack Daniels.pptx",
