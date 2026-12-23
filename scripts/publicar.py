@@ -133,15 +133,18 @@ def ler_planilha(planilha_id, aba, extras=("SKUs", "Perfil")):
     from google.auth.transport.requests import AuthorizedSession
 
     escopo = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
-    if os.environ.get("GOOGLE_SA_JSON"):
+    if not (os.environ.get("GOOGLE_SA_JSON") or os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")):
+        import fontes
+        s = fontes.sessao()
+        cred = None
+    elif os.environ.get("GOOGLE_SA_JSON"):
         cred = service_account.Credentials.from_service_account_info(
             json.loads(os.environ["GOOGLE_SA_JSON"]), scopes=escopo)
-    elif os.environ.get("GOOGLE_APPLICATION_CREDENTIALS"):
+    else:
         cred = service_account.Credentials.from_service_account_file(
             os.environ["GOOGLE_APPLICATION_CREDENTIALS"], scopes=escopo)
-    else:
-        sys.exit("Faltam as credenciais do Google (GOOGLE_SA_JSON ou GOOGLE_APPLICATION_CREDENTIALS).")
-    s = AuthorizedSession(cred)
+    if cred is not None:
+        s = AuthorizedSession(cred)
     url = f"https://sheets.googleapis.com/v4/spreadsheets/{planilha_id}"
     meta = s.get(url, params={"fields": "sheets.properties.title"}, timeout=60)
     if meta.status_code == 403:
@@ -349,6 +352,9 @@ def dados_contrato(c, ano, grid=None, estoque_cfg=None):
         eventos = eventos_de_planilha({**fonte, "filtro_marca": c.get("filtro_marca")}, ano, grid)
         if fonte.get("decks"):
             eventos = fontes.completar_com_decks(eventos, c, ano)
+    if c.get("ingresse", True):
+        import ingresse
+        eventos = ingresse.completar(eventos)
     estoque_cfg = c.get("estoque", estoque_cfg)
     if estoque_cfg and c.get("usar_estoque", True):
         eventos = fontes.aplicar_estoque(eventos, c, base_estoque(estoque_cfg))
@@ -396,12 +402,22 @@ def publicar(m, grid=None):
     return payload
 
 
+
+
 def carregar_config():
+    """Segredo MARCAS_CONFIG (no GitHub Actions) ou marcas.json local (fora do git).
+    Senhas também podem vir do segredo MARCAS_SENHAS = {"slug": "senha"}."""
     if os.environ.get("MARCAS_CONFIG"):
-        return json.loads(os.environ["MARCAS_CONFIG"])
-    if CONFIG_LOCAL.exists():
-        return json.loads(CONFIG_LOCAL.read_text())
-    return {"marcas": []}
+        cfg = json.loads(os.environ["MARCAS_CONFIG"])
+    elif CONFIG_LOCAL.exists():
+        cfg = json.loads(CONFIG_LOCAL.read_text())
+    else:
+        cfg = {"marcas": []}
+    senhas = json.loads(os.environ.get("MARCAS_SENHAS") or "{}")
+    for m in cfg["marcas"]:
+        if senhas.get(m["slug"]):
+            m["senha"] = senhas[m["slug"]]
+    return cfg
 
 
 def link(m):

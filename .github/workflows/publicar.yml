@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write   # entrar no Google sem chave (federação de identidade)
 
 concurrency:
   group: publicar
@@ -31,10 +32,18 @@ jobs:
           path: .cache/decks
           key: decks-${{ github.run_id }}
           restore-keys: decks-
-      - name: Ler planilhas e gerar dados cifrados
+      - name: Entrar no Google (sem chave)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+      - name: Ler planilhas, pós-eventos, estoque e Ingresse
         env:
           MARCAS_CONFIG: ${{ secrets.MARCAS_CONFIG }}
-          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          MARCAS_SENHAS: ${{ secrets.MARCAS_SENHAS }}
+          INGRESSE_CLIENT_ID: ${{ secrets.INGRESSE_CLIENT_ID }}
+          INGRESSE_CLIENT_SECRET: ${{ secrets.INGRESSE_CLIENT_SECRET }}
+          INGRESSE_ORG_ID: ${{ secrets.INGRESSE_ORG_ID }}
         run: |
           if [ -n "${{ github.event.inputs.marca }}" ]; then
             python scripts/publicar.py --marca "${{ github.event.inputs.marca }}"

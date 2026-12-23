@@ -64,6 +64,11 @@ def sessao():
         from google.oauth2 import service_account
         from google.auth.transport.requests import AuthorizedSession
         escopo = ["https://www.googleapis.com/auth/drive.readonly", "https://www.googleapis.com/auth/spreadsheets.readonly"]
+        if not (os.environ.get("GOOGLE_SA_JSON") or os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")):
+            import google.auth  # GitHub Actions com federação de identidade (sem chave), como no dashboards-festas
+            cred, _ = google.auth.default(scopes=escopo)
+            _sessao = AuthorizedSession(cred)
+            return _sessao
         if os.environ.get("GOOGLE_SA_JSON"):
             cred = service_account.Credentials.from_service_account_info(json.loads(os.environ["GOOGLE_SA_JSON"]), scopes=escopo)
         elif os.environ.get("GOOGLE_APPLICATION_CREDENTIALS"):

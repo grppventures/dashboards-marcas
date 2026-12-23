@@ -92,9 +92,22 @@ Sem coluna Status, o status é automático:
 disparado na aba *Actions → Publicar dashboards de marca → Run workflow*.
 
 Segredos do repositório (*Settings → Secrets and variables → Actions*):
-- `GOOGLE_SA_JSON`: JSON da conta de serviço do Google com a API do Sheets ativada.
-  Compartilhe cada planilha de acompanhamento com o e-mail dessa conta (Leitor).
-- `MARCAS_CONFIG`: conteúdo do `marcas.json` (marcas, planilhas e senhas). Veja `marcas.exemplo.json`.
+- `MARCAS_CONFIG`: conteúdo do `marcas.json` (marcas, contratos, planilhas, pastas). Veja `marcas.exemplo.json`.
+- `GCP_WIF_PROVIDER` e `GCP_SERVICE_ACCOUNT`: login no Google sem chave (mesma federação e conta leitora
+  usadas pelo repositório de dashboards de festas). O provedor precisa aceitar este repositório, e a conta
+  precisa ser leitora das planilhas, da planilha de estoque e do Drive compartilhado dos pós-eventos.
+- `INGRESSE_CLIENT_ID`, `INGRESSE_CLIENT_SECRET`, `INGRESSE_ORG_ID`: os mesmos do repositório de festas.
+  Trazem ingressos pagos e ticket médio; faixa etária e sexo continuam vindo do pós-evento.
+- `MARCAS_SENHAS` (opcional): `{"slug-da-marca": "senha"}` para proteger um dashboard.
+
+### De onde vem cada número
+| Dado | Fonte |
+|---|---|
+| Lista de eventos | planilha de acompanhamento (JD, Smirnoff Ice) ou pasta de pós-eventos (Johnnie Walker) |
+| Público, faixa etária, sexo, ticket | pós-evento (.pptx); ticket e público pagante também pela Ingresse |
+| Consumo por SKU | fechamento da planilha de estoque (aba Fechamento Eventos); sem fechamento, o pós-evento |
+| RTD, cerveja e destilados do bar | mesmo fechamento, com grupo e litragem da aba Validação de dados |
+| Fotos | link "MÍDIAS CLICAR AQUI" do pós-evento (ou coluna Fotos da planilha) |
 
 **Manual (no computador):**
 ```bash
