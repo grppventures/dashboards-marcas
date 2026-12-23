@@ -37,6 +37,8 @@ import sys
 import unicodedata
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 RAIZ = Path(__file__).resolve().parent.parent
 CONFIG_LOCAL = RAIZ / "marcas.json"
 BASE_URL = os.environ.get("DASH_BASE_URL", "https://grppventures.github.io/dashboards-marcas")
@@ -304,28 +306,62 @@ def caminho(m):
     return (m.get("caminho") or re.sub(r"[^a-z0-9]", "", norm(m["slug"]))).strip("/")
 
 
-def publicar(m, grid=None):
-    ano = m.get("ano", dt.date.today().year)
-    resp = grid if grid is not None else ler_planilha(m["planilha_id"], m.get("aba"), m.get("aba_skus", "SKUs"))
-    eventos = eventos_da_planilha(linhas_do_grid(resp, m.get("aba")), ano, m.get("filtro_marca"))
+def eventos_de_planilha(cfg, ano, grid=None):
+    """Eventos de uma planilha de acompanhamento (+ abas SKUs e Perfil, se existirem)."""
+    resp = grid if grid is not None else ler_planilha(cfg["planilha_id"], cfg.get("aba"))
+    eventos = eventos_da_planilha(linhas_do_grid(resp, cfg.get("aba")), ano, cfg.get("filtro_marca"))
     skus = skus_da_planilha(linhas_do_grid(resp, "SKUs"), ano)
     perfil = perfil_da_planilha(linhas_do_grid(resp, "Perfil"), ano)
     for e in eventos:
         chave = (norm(e["evento"]), e["data"])
         e["skus"] = skus.get(chave, [])
         e["perfil"] = perfil.get(chave)
+    return eventos
+
+
+GRIDS_LOCAIS = {}  # (teste) id do contrato -> resposta salva da planilha
+
+
+def dados_contrato(c, ano, grid=None):
+    """Eventos e configuração de exibição de um contrato (ou de uma marca de contrato único)."""
+    import fontes
+    fonte = c.get("fonte") or {"tipo": "planilha", "planilha_id": c.get("planilha_id"), "aba": c.get("aba")}
+    if fonte["tipo"] == "pasta":
+        eventos = fontes.eventos_pasta(c, ano)
+    else:
+        if grid is None and GRIDS_LOCAIS.get(c.get("id")):
+            grid = json.loads(Path(GRIDS_LOCAIS[c["id"]]).read_text())
+        eventos = eventos_de_planilha({**fonte, "filtro_marca": c.get("filtro_marca")}, ano, grid)
+        if fonte.get("decks"):
+            eventos = fontes.completar_com_decks(eventos, c, ano)
+    return {
+        "id": c.get("id") or c.get("slug"), "nome": c["nome"], "cor": c.get("cor", "#c8892b"),
+        "unidade": c.get("unidade", {"rotulo": "L", "nome": "garrafas de 1 L", "ml": 1000}),
+        "grupo_principal": c.get("grupo_principal", c["nome"]),
+        "kpi_skus": c.get("kpi_skus", []), "sku_ref": c.get("sku_ref"), "mercado": c.get("mercado"),
+        "logo": c.get("logo"), "eventos": eventos,
+    }
+
+
+def publicar(m, grid=None):
+    ano = m.get("ano", dt.date.today().year)
     payload = {
         "marca": {"nome": m["nome"], "cor": m.get("cor", "#c8892b")},
         "agencia": {"nome": m.get("agencia", "Trupe"), "instagram": m.get("instagram", "@trupe.ag")},
         "titulo": m.get("titulo", "Acompanhamento de patrocínio"),
         "periodo": m.get("periodo", ""),
         "ano": m.get("ano"),
-        "planilha_url": f"https://docs.google.com/spreadsheets/d/{m['planilha_id']}" if m.get("mostrar_planilha") else None,
         "atualizado_em": dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).isoformat(timespec="minutes"),
-        "grupo_principal": m.get("grupo_principal", m["nome"]),
-        "kpi_skus": m.get("kpi_skus", []),
-        "eventos": eventos,
     }
+    if m.get("contratos"):
+        payload["contratos"] = [dados_contrato(c, ano) for c in m["contratos"]]
+        n = sum(len(c["eventos"]) for c in payload["contratos"])
+        resumo = " · ".join(f"{c['nome']} {len(c['eventos'])}" for c in payload["contratos"])
+    else:
+        unico = dados_contrato(m, ano, grid)
+        payload.update({k: v for k, v in unico.items() if k not in ("id", "nome", "cor")})
+        payload["marca"]["cor"] = unico["cor"]
+        n, resumo = len(unico["eventos"]), ""
     pasta = RAIZ / caminho(m)
     pasta.mkdir(parents=True, exist_ok=True)
     for velho in ("data.json", "data.enc"):
@@ -338,7 +374,7 @@ def publicar(m, grid=None):
         (pasta / "data.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1))
     shutil.copyfile(RAIZ / "template" / "index.html", pasta / "index.html")
     modo = "com senha" if m.get("senha") else "com chave no link" if m.get("chave") else "aberto"
-    print(f"✓ {m['nome']}: {len(eventos)} eventos → {caminho(m)}/ ({modo})")
+    print(f"✓ {m['nome']}: {n} eventos{' (' + resumo + ')' if resumo else ''} → {caminho(m)}/ ({modo})")
     return payload
 
 
@@ -362,6 +398,8 @@ def main():
     ap.add_argument("--marca", help="slug da marca (padrão: todas)")
     ap.add_argument("--grid-json", help="usar uma resposta salva do spreadsheets.get em vez de chamar o Google")
     ap.add_argument("--nova-marca", nargs=3, metavar=("SLUG", "NOME", "PLANILHA_ID"))
+    ap.add_argument("--grid-contrato", action="append", default=[], metavar="ID=ARQUIVO", help="(teste) planilha salva de um contrato")
+    ap.add_argument("--decks-locais", help="(teste) pasta com <id>.pptx/<id>.md em vez de baixar do Drive")
     ap.add_argument("--senha", help="com --nova-marca: protege o dashboard com esta senha")
     ap.add_argument("--links", action="store_true")
     a = ap.parse_args()
@@ -388,6 +426,12 @@ def main():
             print(f"{m['nome']}: {link(m)}")
         return
     grid = json.loads(Path(a.grid_json).read_text()) if a.grid_json else None
+    for x in a.grid_contrato:
+        k, v = x.split("=", 1)
+        GRIDS_LOCAIS[k] = v
+    if a.decks_locais:
+        import fontes
+        fontes.DECKS_LOCAIS = a.decks_locais
     for m in marcas:
         publicar(m, grid)
 

@@ -24,7 +24,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install cryptography google-auth requests
+      - run: pip install cryptography google-auth requests python-pptx
+      - name: Cache dos pós-eventos já lidos
+        uses: actions/cache@v4
+        with:
+          path: .cache/decks
+          key: decks-${{ github.run_id }}
+          restore-keys: decks-
       - name: Ler planilhas e gerar dados cifrados
         env:
           MARCAS_CONFIG: ${{ secrets.MARCAS_CONFIG }}

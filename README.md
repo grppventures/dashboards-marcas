@@ -104,6 +104,23 @@ python scripts/publicar.py --marca jack-daniels
 git add -A && git commit -m "Atualiza" && git push
 ```
 
+## Marcas com mais de um contrato (ex.: Diageo)
+
+Link: `https://grppventures.github.io/dashboards-marcas/diageo/` — no topo, uma aba por contrato
+(`?c=johnnie-walker`, `?c=smirnoff-ice`). Cada contrato no `marcas.json` diz de onde vêm os dados:
+
+- `"fonte": {"tipo": "pasta", "pasta_id": "..."}`: cada pós-evento (.pptx ou Google Slides) da pasta vira
+  um evento; um deck com várias capas (ex.: Campos do Jordão) vira vários eventos.
+- `"fonte": {"tipo": "planilha", "planilha_id": "...", "decks": true}`: a planilha define os eventos e o
+  volume; o pós-evento linkado em cada linha completa perfil do público, SKUs e mídias.
+- Do pós-evento saem: público, faixa etária, ticket médio, % feminino/masculino, tabelas de consumo e o
+  link "MÍDIAS CLICAR AQUI" (`scripts/posevento.py`). Nomes de SKU padronizados e tamanho de cada garrafa
+  (para o per capita em ml) em `scripts/fontes.py` (CATALOGO).
+- Outras chaves do contrato: `ignorar_skus`, `somente_skus`, `ml_padrao`, `unidade`, `kpi_skus` (com `regex`
+  para somar famílias, ex. todas as Johnnie Walker), `sku_ref` (SKU de referência dos insights de idade), `logo`.
+- A conta de serviço precisa ser **leitora do Drive compartilhado** onde estão os pós-eventos.
+- Logos por contrato: `diageo/marca-johnnie-walker.png`, `diageo/marca-smirnoff-ice.png`.
+
 ## Nova marca
 
 ```bash

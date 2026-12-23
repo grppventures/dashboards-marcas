@@ -10,8 +10,12 @@
  "titulo": "Acompanhamento de patrocínio",
  "periodo": "Temporada 2026",
  "ano": 2026,
- "planilha_url": null,
- "atualizado_em": "2026-12-22T09:22-03:00",
+ "atualizado_em": "2026-12-23T10:42-03:00",
+ "unidade": {
+  "rotulo": "L",
+  "nome": "garrafas de 1 L",
+  "ml": 1000
+ },
  "grupo_principal": "Jack Daniel's",
  "kpi_skus": [
   {
@@ -31,6 +35,9 @@
    "rotulo": "Jack Daniel's Blackberry"
   }
  ],
+ "sku_ref": null,
+ "mercado": null,
+ "logo": null,
  "eventos": [
   {
    "evento": "Retronejo",
