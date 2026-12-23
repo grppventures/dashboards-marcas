@@ -28,6 +28,7 @@ header { background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
 .logos { display: flex; align-items: center; gap: 12px; }
 .logo-slot { height: 48px; min-width: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .logo-slot img { display: block; }
+.logo-slot[hidden], .logos .x[hidden] { display: none; }
 .logo-slot.vazio { border: 1px dashed var(--border2); padding: 0 12px; color: var(--text3); font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; text-align: center; line-height: 1.2; }
 .logos .x { color: var(--text3); font-size: 16px; }
 .hd-info { flex: 1; min-width: 200px; }
@@ -165,6 +166,8 @@ footer { max-width: 1280px; margin: 0 auto; padding: 10px 24px 40px; color: var(
     <div class="logos">
       <div class="logo-slot vazio" id="logo-agencia">Logo<br>Trupe</div>
       <span class="x">×</span>
+      <div class="logo-slot" id="logo-mae" hidden></div>
+      <span class="x" id="sep-mae" hidden>·</span>
       <div class="logo-slot vazio" id="logo-marca">Logo<br>marca</div>
     </div>
     <div class="hd-info">
@@ -249,6 +252,16 @@ footer { max-width: 1280px; margin: 0 auto; padding: 10px 24px 40px; color: var(
     <div class="section-title">Destaques da temporada</div>
     <div class="insights" id="insights"></div>
 
+    <div id="bloco-mercado" hidden>
+      <div class="section-title" id="titulo-mercado">Mercado do bar</div>
+      <p class="nota" style="margin:-4px 0 12px">Fechamento do estoque de cada evento, em litros. Só eventos com fechamento lançado.</p>
+      <div class="insights" id="insights-mercado"></div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="card"><h3 id="h-mercado-1"></h3><div class="hint" id="hint-mercado-1"></div><div class="chart-box"><canvas id="ch-mercado-1"></canvas></div></div>
+        <div class="card"><h3 id="h-mercado-2"></h3><div class="hint" id="hint-mercado-2"></div><div class="chart-box alto"><canvas id="ch-mercado-2"></canvas></div></div>
+      </div>
+      <div class="card" id="card-mercado-3" style="margin-top:12px"><h3 id="h-mercado-3"></h3><div class="hint" id="hint-mercado-3"></div><div class="chart-box"><canvas id="ch-mercado-3"></canvas></div></div>
+    </div>
     <div id="bloco-ws" hidden>
       <div class="section-title">Welcome shot · experimentação</div>
       <div class="card">
@@ -407,11 +420,12 @@ function mostrar(D) {
     const nav = $('contratos');
     nav.hidden = false;
     nav.innerHTML = D.contratos.map(c => `<a href="?c=${encodeURIComponent(c.id)}${location.hash}" class="${c.id === C.id ? 'on' : ''}">${esc(c.nome)}</a>`).join('');
-    D = { ...D, ...C, marca: { nome: C.nome, cor: C.cor }, marca_mae: D.marca.nome, contratos: undefined };
+    D = { ...D, ...C, marca: { nome: C.nome, cor: C.cor }, marca_mae: D.marca.nome, logo_mae: D.marca.logo, contratos: undefined };
   }
   if (D.unidade) UN = { rotulo: D.unidade.rotulo || 'L', nome: D.unidade.rotulo === 'un' ? 'unidades' : 'garrafas', ml: D.unidade.ml || null, longo: D.unidade.nome || 'garrafas' };
   if (!UN.ml && !D.eventos.some(e => e.litros != null)) UN.ml = 1000;
   window.__skuRef = D.sku_ref || null;
+  window.__painel = D.painel_mercado || null;
   render(D);
 }
 
@@ -430,6 +444,7 @@ function render(D) {
   $('logo-agencia').innerHTML = 'Logo<br>' + esc(D.agencia.nome);
   $('logo-marca').innerHTML = 'Logo<br>' + esc(D.marca.nome);
   logo($('logo-agencia'), ['../assets/trupe.svg', '../assets/trupe.png']);
+  if (D.logo_mae) { $('logo-mae').hidden = false; $('sep-mae').hidden = false; logo($('logo-mae'), [D.logo_mae + '.svg', D.logo_mae + '.png']); }
   logo($('logo-marca'), D.logo ? [D.logo + '.svg', D.logo + '.png', 'marca.svg', 'marca.png'] : ['marca.svg', 'marca.png', 'marca.jpg']);
   $('rodape-agencia').textContent = `Relatório preparado por ${D.agencia.nome}${D.agencia.instagram ? ' · ' + D.agencia.instagram : ''}`;
   $('rodape-atualizado').textContent = 'Dados da planilha de acompanhamento de marca';
@@ -512,6 +527,7 @@ function render(D) {
   filtrar();
 
   perfilPublico(comNum, media);
+  mercado(comNum);
   $('nota-whisky-perfil').hidden = !window.__temMercado;
   $('titulo-mix').textContent = `${UN.nome[0].toUpperCase() + UN.nome.slice(1)} por SKU na temporada`;
   $('titulo-volume-evento').textContent = `${UN.nome[0].toUpperCase() + UN.nome.slice(1)} consumidas em cada evento`;
@@ -539,6 +555,19 @@ function catalogoSkus(EV, principal) {
     skus: [...skus.entries()].sort((a, b) => b[1] - a[1]).map(([sku, total]) => ({ sku, total, curto: sku.replace(new RegExp('^' + principal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+', 'i'), '') }))
   })).sort((a, b) => (b.principal - a.principal) || (ORDEM_GRUPOS(a.grupo) - ORDEM_GRUPOS(b.grupo)) || a.grupo.localeCompare(b.grupo));
 }
+// ---------- mercado do bar (fechamento do estoque) ----------
+const PM = () => window.__painel;           // 'rtd' (Smirnoff Ice) | 'destilados' (Diageo) | null
+const mk = e => !e.ws && e.mercado ? e.mercado : null;
+const somaL = o => Object.values(o || {}).reduce((a, x) => a + (x.l || 0), 0);
+const rtdL = e => mk(e) ? somaL(mk(e).rtd) : null;
+const iceL = e => mk(e) ? ((mk(e).rtd || {})['Smirnoff Ice'] || {}).l || 0 : null;
+const cervL = e => mk(e) ? (mk(e).cerveja || {}).l || 0 : null;
+const destL = e => mk(e) ? somaL(mk(e).destilados) : null;
+const pctRtd = e => { const t = rtdL(e); return t ? iceL(e) / t : null; };
+const iceCerv = e => { const c = cervL(e); return c ? iceL(e) / c : null; };
+const pctDest = e => { const t = destL(e); return t ? litrosDe(e) / t : null; };
+const barra100 = (v, cor) => v == null ? '' : `<span class="minibar"><span style="width:${Math.min(100, v * 100)}%${cor ? ';background:' + cor : ''}"></span></span>`;
+
 // welcome shot = ativação de experimentação (1 a 2 caixas): entra no total entregue, mas não nas comparações
 const ehWS = e => /welcome|experiment/i.test(e.ativacao || '');
 // destilados do bar = tudo o que o pós-evento mediu (só quando há o consumo de vodka/gin dos bar players)
@@ -576,6 +605,14 @@ function colunas() {
   C.push({ t: 'Per capita (ml)', k: 'p1000', n: 1, sep: VISAO !== 'total',
     f: e => ag(e) ? '—' : nf(e.p1000, 1) + (VISAO === 'total' ? `<span class="minibar"><span style="width:${(e.p1000 || 0) / max * 100}%"></span></span>` : ''),
     tot: F => { const pax = soma(F, e => e.pax), vol = soma(F, e => litrosDe(e)); return nf(p1000(vol, pax), 1) + (VISAO === 'total' ? '<span class="minibar" style="visibility:hidden"></span>' : ''); } });
+  const somaF = (F, f) => F.reduce((a, e) => a + (f(e) || 0), 0);
+  if (VISAO === 'total' && PM() === 'rtd') C.push(
+    { t: 'RTD do bar (L)', k: 'rtdL', n: 1, v: rtdL, f: e => mk(e) ? nf(rtdL(e)) : '<span class="pendente" title="Sem fechamento de estoque para este evento">sem dado</span>', tot: F => nf(somaF(F, rtdL)) },
+    { t: '% Ice no RTD', k: 'pctRtd', n: 1, v: pctRtd, f: e => pctRtd(e) == null ? '' : pct(pctRtd(e)) + barra100(pctRtd(e)), tot: F => { const t = somaF(F, rtdL); return t ? pct(somaF(F, iceL) / t) + '<span class="minibar" style="visibility:hidden"></span>' : ''; } },
+    { t: 'Ice ÷ cerveja', k: 'iceCerv', n: 1, v: iceCerv, f: e => iceCerv(e) == null ? (mk(e) ? '<span class="pendente" title="Sem cerveja no bar">sem cerveja</span>' : '') : nf(iceCerv(e), 1) + '×', tot: F => { const c = somaF(F, cervL); return c ? nf(somaF(F, iceL) / c, 1) + '×' : ''; } });
+  if (VISAO === 'total' && PM() === 'destilados') C.push(
+    { t: 'Destilados do bar (L)', k: 'destL', n: 1, v: destL, f: e => mk(e) ? nf(destL(e)) : '<span class="pendente" title="Sem fechamento de estoque para este evento">sem dado</span>', tot: F => nf(somaF(F, destL)) },
+    { t: '% Diageo', k: 'pctDest', n: 1, v: pctDest, f: e => pctDest(e) == null ? '' : pct(pctDest(e)) + barra100(pctDest(e)), tot: F => { const t = somaF(F.filter(mk), destL); return t ? pct(somaF(F.filter(mk), litrosDe) / t) + '<span class="minibar" style="visibility:hidden"></span>' : ''; } });
   if (VISAO === 'total' && window.__temMercado) C.push(
     { t: 'Destilados (L)', k: 'destilados', n: 1, v: e => destilados(e), f: e => { const d = destilados(e); return e.ws ? `<span class="pendente" title="Welcome shot: só a ativação de entrada conta">—</span>` : d == null ? `<span class="pendente" title="O pós-evento não trouxe o consumo de vodka e gin">sem dado</span>` : nf(d); },
       tot: F => { const L = F.filter(e => destilados(e) != null); return L.length ? nf(L.reduce((a, e) => a + destilados(e), 0)) : ''; } },
@@ -624,8 +661,72 @@ function filtrar() {
   });
   $('f-conta').textContent = `${L.length} de ${window.__EV.length} eventos`;
   $('nota-tabela').textContent = VISAO === 'total'
-    ? `“Per capita” = mililitros da marca por pessoa: volume em litros × 1.000 ÷ público${UN.rotulo === 'L' ? '' : ` (${UN.longo})`}. O total usa a média ponderada (volume total ÷ público total).` + (window.__temMercado ? ' “Destilados” soma vodka, gin, whisky e licores do bar; “% whisky” é a parte de whisky e licores de whisky nesse total.' : '')
+    ? `“Per capita” = mililitros da marca por pessoa: volume em litros × 1.000 ÷ público${UN.rotulo === 'L' ? '' : ` (${UN.longo})`}. O total usa a média ponderada (volume total ÷ público total).` + (window.__temMercado ? ' “Destilados” soma vodka, gin, whisky e licores do bar; “% whisky” é a parte de whisky e licores de whisky nesse total.' : '') +
+      (PM() === 'rtd' ? ' “RTD do bar” soma todos os prontos para beber consumidos no evento (Smirnoff Ice, Skol Beats, Corote, Xeque Mate, Drinkiss e outros), em litros, pelo fechamento do estoque. “Ice ÷ cerveja” = litros de Ice para cada litro de cerveja.' : '') +
+      (PM() === 'destilados' ? ' “Destilados do bar” soma vodka, gin, whisky, tequila, rum, cachaça e licores consumidos no evento, em litros, pelo fechamento do estoque; “% Diageo” é a parte das marcas Diageo nesse total.' : '')
     : 'Garrafas por SKU, conforme o pós-evento de cada festa. “—” indica que o SKU não foi servido ou não foi medido naquele evento. “Per capita (ml)” considera o volume total da marca.';
+}
+
+function mercado(comNum, nomeMarca) {
+  const L = comNum.filter(mk);
+  $('bloco-mercado').hidden = !(PM() && L.length);
+  if (!PM() || !L.length) return;
+  const I = [];
+  if (PM() === 'rtd') {
+    const fam = {}; L.forEach(e => Object.entries(mk(e).rtd || {}).forEach(([k, v]) => { fam[k] = (fam[k] || 0) + v.l; }));
+    const tot = Object.values(fam).reduce((a, b) => a + b, 0), ice = fam['Smirnoff Ice'] || 0;
+    const rivais = Object.entries(fam).filter(([k]) => k !== 'Smirnoff Ice' && !/^Outros/.test(k)).sort((a, b) => b[1] - a[1]);
+    I.push({ k: 'Ice no RTD do bar', v: `${pct(ice / tot)} do volume`, p: `${nf(ice)} L de Smirnoff Ice de ${nf(tot)} L de RTD consumidos em ${L.length} eventos com fechamento de estoque.` });
+    if (rivais[0]) I.push({ k: 'Ice × maior concorrente', v: `${nf(ice / rivais[0][1], 1)}× ${rivais[0][0]}`, p: `${rivais.map(([k, v]) => `${k}: ${nf(v)} L`).join(' · ')}.` });
+    const C = L.filter(e => cervL(e) > 0), ic = C.reduce((a, e) => a + iceL(e), 0), cv = C.reduce((a, e) => a + cervL(e), 0);
+    if (C.length) I.push({ k: 'Ice × cerveja', v: `${nf(ic / cv, 1)} L de Ice por litro de cerveja`, p: `Nos ${C.length} eventos com cerveja no bar: ${nf(ic)} L de Ice contra ${nf(cv)} L de cerveja. Ice passou a cerveja em ${C.filter(e => iceL(e) > cervL(e)).length} deles.` });
+    const top = [...L].filter(e => pctRtd(e) != null).sort((a, b) => pctRtd(b) - pctRtd(a));
+    if (top.length > 2) I.push({ k: 'Maior participação no RTD', v: `${top[0].evento.trim()} · ${pct(pctRtd(top[0]))}`, p: `Menor: ${top[top.length - 1].evento.trim()} (${pct(pctRtd(top[top.length - 1]))}).` });
+    window.__mercadoFam = Object.entries(fam).sort((a, b) => b[1] - a[1]);
+    $('titulo-mercado').textContent = 'Ice no mercado de RTD';
+  } else {
+    const cat = {}; L.forEach(e => Object.entries(mk(e).destilados || {}).forEach(([k, v]) => { cat[k] = (cat[k] || 0) + v.l; }));
+    const tot = Object.values(cat).reduce((a, b) => a + b, 0), dg = L.reduce((a, e) => a + litrosDe(e), 0);
+    I.push({ k: 'Diageo nos destilados do bar', v: `${pct(dg / tot)} do volume`, p: `${nf(dg)} L de marcas Diageo de ${nf(tot)} L de destilados consumidos em ${L.length} eventos com fechamento de estoque.` });
+    const top = [...L].sort((a, b) => pctDest(b) - pctDest(a));
+    if (top.length > 2) I.push({ k: 'Maior participação Diageo', v: `${top[0].evento.trim()} · ${pct(pctDest(top[0]))}`, p: `Menor: ${top[top.length - 1].evento.trim()} (${pct(pctDest(top[top.length - 1]))}).` });
+    window.__mercadoFam = Object.entries(cat).sort((a, b) => b[1] - a[1]);
+    $('titulo-mercado').textContent = 'Diageo no mercado de destilados';
+  }
+  $('insights-mercado').innerHTML = I.map(i => `<div class="insight"><div class="k">${esc(i.k)}</div><div class="v">${esc(i.v)}</div><p>${esc(i.p)}</p></div>`).join('');
+  window.__mercadoEv = L;
+}
+
+function graficosMercado(brand) {
+  const L = window.__mercadoEv;
+  if (!PM() || !L || !L.length) return;
+  const cinza = 'rgba(255,255,255,0.28)', lbl = e => dCurta(e.data) + ' ' + e.evento.trim();
+  const FAM = window.__mercadoFam;
+  const rtd = PM() === 'rtd';
+  $('h-mercado-1').textContent = rtd ? 'RTD consumido na temporada, por marca' : 'Destilados consumidos na temporada, por categoria';
+  $('hint-mercado-1').textContent = 'Litros somados de todos os eventos com fechamento de estoque.';
+  CHARTS.push(new Chart($('ch-mercado-1'), { type: 'bar',
+    data: { labels: FAM.map(x => x[0]), datasets: [{ data: FAM.map(x => x[1]), backgroundColor: FAM.map(x => rtd && x[0] === 'Smirnoff Ice' ? brand : cinza), borderRadius: { topRight: 4, bottomRight: 4 }, borderSkipped: 'left', maxBarThickness: 22 }] },
+    options: { indexAxis: 'y', scales: { x: { ...eixoY('litros') }, y: { grid: { display: false }, border: { display: false } } }, plugins: { tooltip: { callbacks: { label: c => `${nf(c.raw)} L` } } } } }));
+  const ord = [...L].sort((a, b) => (rtd ? pctRtd(b) - pctRtd(a) : pctDest(b) - pctDest(a)));
+  $('h-mercado-2').textContent = rtd ? 'Participação do Ice no RTD, por evento' : 'Participação Diageo nos destilados, por evento';
+  $('hint-mercado-2').textContent = rtd ? '% dos litros de RTD do bar que foram Smirnoff Ice.' : '% dos litros de destilados do bar que foram marcas Diageo.';
+  CHARTS.push(new Chart($('ch-mercado-2'), { type: 'bar',
+    data: { labels: ord.map(lbl), datasets: [{ data: ord.map(e => (rtd ? pctRtd(e) : pctDest(e)) * 100), backgroundColor: brand, borderRadius: { topRight: 4, bottomRight: 4 }, borderSkipped: 'left', maxBarThickness: 18 }] },
+    options: { indexAxis: 'y', scales: { x: { ...eixoY('%'), max: 100, ticks: { callback: v => v + '%' } }, y: { grid: { display: false }, border: { display: false }, ticks: { autoSkip: false, font: { size: 11 } } } },
+      plugins: { tooltip: { callbacks: { label: c => { const e = ord[c.dataIndex]; return rtd ? [`${pct(pctRtd(e))} do RTD`, `Ice ${nf(iceL(e))} L de ${nf(rtdL(e))} L`] : [`${pct(pctDest(e))} dos destilados`, `Diageo ${nf(litrosDe(e))} L de ${nf(destL(e))} L`]; } } } } } }));
+  $('card-mercado-3').hidden = !rtd;
+  if (rtd) {
+    const C = L.filter(e => cervL(e) > 0);
+    $('h-mercado-3').textContent = 'Ice × cerveja, por evento';
+    $('hint-mercado-3').textContent = 'Litros de Smirnoff Ice e de cerveja em cada evento com cerveja no bar.';
+    CHARTS.push(new Chart($('ch-mercado-3'), { type: 'bar',
+      data: { labels: C.map(lbl), datasets: [
+        { label: 'Smirnoff Ice', data: C.map(iceL), backgroundColor: brand, ...barra },
+        { label: 'Cerveja', data: C.map(cervL), backgroundColor: cssVar('--s1'), ...barra }] },
+      options: { scales: { y: eixoY('litros'), x: { ...eixoX(), ticks: { maxRotation: 60, minRotation: 45, autoSkip: false, font: { size: 11 } } } },
+        plugins: { legend: { display: true, position: 'bottom', labels: { boxWidth: 10, boxHeight: 10, padding: 14 } }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${nf(c.raw)} L` } } } } }));
+  }
 }
 
 function welcomeShot(WS) {
@@ -806,6 +907,7 @@ function graficos(EV, feitos, comNum, media, brand, comTodos) {
     options: { scales: { y: eixoY('ml por pessoa'), x: eixoX() }, plugins: { tooltip: { callbacks: { label: c => { const g = porMes[c.dataIndex]; return [`${nf(g.p1000, 1)} ml por pessoa`, `${g.eventos} evento(s)`]; } } } } }
   }));
   graficosPerfil(brand);
+  graficosMercado(brand);
 }
 
 function analises(EV, comNum, media, totVol, totPax) {

@@ -122,6 +122,8 @@ def _ler_um(blocos, ano_padrao=None, cabecalho=None):
                 if i >= 2 and not re.search(r"\d", textos[i - 2]) and (not d["evento"] or (cabecalho or {}).get("multi")):
                     d["evento"] = textos[i - 2].strip().title()
             break
+    if d.get("_dia_mes"):
+        d["dia_mes_titulo"] = list(d["_dia_mes"])
     if not d["data"] and d.get("_dia_mes") and ano_padrao:
         dia, mes = d["_dia_mes"]
         d["data"] = f"{int(ano_padrao):04d}-{mes:02d}-{dia:02d}"

@@ -24,10 +24,10 @@ CACHE = RAIZ / ".cache" / "decks"
 # (regex no nome que vem do deck, nome padronizado, categoria, ml por unidade)
 # Volumes por garrafa usados para o per capita em ml. Ajuste aqui se o tamanho mudar.
 CATALOGO = [
-    (r"smirnoff ice.*(green|apple)", "Smirnoff Ice Green Apple", "RTD", 275),
-    (r"smirnoff ice.*rasp", "Smirnoff Ice Raspberry", "RTD", 275),
-    (r"smirnoff ice.*tropic", "Smirnoff Ice Tropical", "RTD", 275),
-    (r"smirnoff ice", "Smirnoff Ice Original", "RTD", 275),
+    (r"smirnoff ice.*(green|apple)", "Smirnoff Ice Green Apple", "RTD", 269),
+    (r"smirnoff ice.*rasp", "Smirnoff Ice Raspberry", "RTD", 269),
+    (r"smirnoff ice.*tropic", "Smirnoff Ice Tropical", "RTD", 269),
+    (r"smirnoff ice", "Smirnoff Ice Original", "RTD", 269),
     (r"black label", "Johnnie Walker Black Label", "Whisky", 1000),
     (r"gold label", "Johnnie Walker Gold Label", "Whisky", 750),
     (r"blue label", "Johnnie Walker Blue Label", "Whisky", 750),
@@ -176,7 +176,21 @@ def _litros(skus, padrao_ml=None):
     return round(tot, 1) if ok or tot else None
 
 
+def _data_do_deck(d, arq):
+    """Decks são copiados uns dos outros e às vezes a capa fica com a data antiga.
+    Ordem de confiança: DD/MM no nome do arquivo > DD/MM no título > data por extenso na capa."""
+    ano = (d.get("data") or "2026")[:4]
+    if d.get("deck_compartilhado"):
+        return d.get("data")
+    m = re.search(r"(?<!\d)(\d{1,2})/(\d{1,2})(?!\d)", arq.get("name", ""))
+    dm = (int(m.group(1)), int(m.group(2))) if m else tuple(d.get("dia_mes_titulo") or ()) or None
+    if dm:
+        return f"{ano}-{dm[1]:02d}-{dm[0]:02d}"
+    return d.get("data")
+
+
 def evento_de_deck(d, contrato, arq):
+    d = {**d, "data": _data_do_deck(d, arq)}
     skus = _skus(d, contrato)
     return {
         "evento": d["evento"] or arq.get("name", "").split(" - ")[0], "data": d["data"], "data_txt": "",
@@ -250,4 +264,42 @@ def completar_com_decks(eventos, contrato, ano):
             e["litros"] = _litros(e["skus"], ml)
         elif e.get("volume") and contrato.get("ml_padrao"):
             e["litros"] = round(e["volume"] * contrato["ml_padrao"] / 1000, 1)
+    return eventos
+
+
+# ---------------------------------------------------------------- estoque (consumo real)
+def aplicar_estoque(eventos, contrato, base):
+    """Liga cada evento ao fechamento do estoque: mercado do bar (RTD, cerveja, destilados) e,
+    se o contrato pedir ("skus_do_estoque"), os SKUs da marca com a litragem do cadastro."""
+    import estoque
+    rx = contrato.get("somente_skus")
+    sem = []
+    for e in eventos:
+        ev = estoque.achar_evento(base, e["evento"], e.get("data"))
+        r = estoque.resumo(base, ev, rx)
+        if not r:
+            sem.append(e["evento"])
+            continue
+        e["mercado"] = {k: r[k] for k in ("evento_estoque", "rtd", "cerveja", "destilados")}
+        if contrato.get("skus_do_estoque") and r["marca"]:
+            soma = {}
+            for it in r["marca"]:
+                nome, cat, ml = sku_padrao(it["produto"])
+                k = soma.setdefault(nome, {"grupo": contrato.get("grupo_principal", contrato["nome"]), "sku": nome,
+                                           "categoria": cat, "ml": it["ml"] or ml, "garrafas": 0})
+                k["garrafas"] += it["un"]
+            for k in soma.values():
+                k["garrafas"] = round(k["garrafas"])
+            novos = list(soma.values())
+            tot = sum(k["garrafas"] for k in novos)
+            if e.get("volume") and abs(tot - e["volume"]) > 0.03 * e["volume"]:
+                print(f"  ! {e['evento']} {e['data']}: informado {e['volume']} × estoque {tot} (vale o estoque)")
+            if e.get("volume") and tot != e["volume"]:
+                e["volume_informado"] = e["volume"]
+            e["skus"] = novos
+            e["volume"] = tot
+            e.pop("divergencia", None)
+            e["litros"] = _litros(novos, contrato.get("ml_padrao"))
+    if sem:
+        print(f"  · sem fechamento de estoque: {', '.join(sem)}")
     return eventos

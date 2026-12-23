@@ -1,7 +1,8 @@
 {
  "marca": {
   "nome": "Jack Daniel's",
-  "cor": "#c8892b"
+  "cor": "#c8892b",
+  "logo": null
  },
  "agencia": {
   "nome": "Trupe",
@@ -10,7 +11,7 @@
  "titulo": "Acompanhamento de patrocínio",
  "periodo": "Temporada 2026",
  "ano": 2026,
- "atualizado_em": "2026-12-23T10:42-03:00",
+ "atualizado_em": "2026-12-23T10:55-03:00",
  "unidade": {
   "rotulo": "L",
   "nome": "garrafas de 1 L",
@@ -38,6 +39,7 @@
  "sku_ref": null,
  "mercado": null,
  "logo": null,
+ "painel_mercado": null,
  "eventos": [
   {
    "evento": "Retronejo",

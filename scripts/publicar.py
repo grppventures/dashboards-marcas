@@ -320,9 +320,24 @@ def eventos_de_planilha(cfg, ano, grid=None):
 
 
 GRIDS_LOCAIS = {}  # (teste) id do contrato -> resposta salva da planilha
+ESTOQUE_LOCAL = None  # (teste) pasta com fechamento.csv e validacao.csv
+_ESTOQUE = {}
 
 
-def dados_contrato(c, ano, grid=None):
+def base_estoque(cfg):
+    """Fechamento do estoque (lido uma vez por execução)."""
+    import estoque, fontes
+    chave = cfg["planilha_id"]
+    if chave not in _ESTOQUE:
+        if ESTOQUE_LOCAL:
+            _ESTOQUE[chave] = estoque.ler_csv_local(Path(ESTOQUE_LOCAL) / "fechamento.csv", Path(ESTOQUE_LOCAL) / "validacao.csv")
+        else:
+            _ESTOQUE[chave] = estoque.ler_planilha_estoque(fontes.sessao(), chave, cfg.get("aba_consumo", "Fechamento Eventos"),
+                                                           cfg.get("aba_produtos", "Validação de dados"))
+    return _ESTOQUE[chave]
+
+
+def dados_contrato(c, ano, grid=None, estoque_cfg=None):
     """Eventos e configuração de exibição de um contrato (ou de uma marca de contrato único)."""
     import fontes
     fonte = c.get("fonte") or {"tipo": "planilha", "planilha_id": c.get("planilha_id"), "aba": c.get("aba")}
@@ -334,19 +349,22 @@ def dados_contrato(c, ano, grid=None):
         eventos = eventos_de_planilha({**fonte, "filtro_marca": c.get("filtro_marca")}, ano, grid)
         if fonte.get("decks"):
             eventos = fontes.completar_com_decks(eventos, c, ano)
+    estoque_cfg = c.get("estoque", estoque_cfg)
+    if estoque_cfg and c.get("usar_estoque", True):
+        eventos = fontes.aplicar_estoque(eventos, c, base_estoque(estoque_cfg))
     return {
         "id": c.get("id") or c.get("slug"), "nome": c["nome"], "cor": c.get("cor", "#c8892b"),
         "unidade": c.get("unidade", {"rotulo": "L", "nome": "garrafas de 1 L", "ml": 1000}),
         "grupo_principal": c.get("grupo_principal", c["nome"]),
         "kpi_skus": c.get("kpi_skus", []), "sku_ref": c.get("sku_ref"), "mercado": c.get("mercado"),
-        "logo": c.get("logo"), "eventos": eventos,
+        "logo": c.get("logo"), "painel_mercado": c.get("painel_mercado"), "eventos": eventos,
     }
 
 
 def publicar(m, grid=None):
     ano = m.get("ano", dt.date.today().year)
     payload = {
-        "marca": {"nome": m["nome"], "cor": m.get("cor", "#c8892b")},
+        "marca": {"nome": m["nome"], "cor": m.get("cor", "#c8892b"), "logo": m.get("logo")},
         "agencia": {"nome": m.get("agencia", "Trupe"), "instagram": m.get("instagram", "@trupe.ag")},
         "titulo": m.get("titulo", "Acompanhamento de patrocínio"),
         "periodo": m.get("periodo", ""),
@@ -354,11 +372,11 @@ def publicar(m, grid=None):
         "atualizado_em": dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).isoformat(timespec="minutes"),
     }
     if m.get("contratos"):
-        payload["contratos"] = [dados_contrato(c, ano) for c in m["contratos"]]
+        payload["contratos"] = [dados_contrato(c, ano, None, m.get("estoque")) for c in m["contratos"]]
         n = sum(len(c["eventos"]) for c in payload["contratos"])
         resumo = " · ".join(f"{c['nome']} {len(c['eventos'])}" for c in payload["contratos"])
     else:
-        unico = dados_contrato(m, ano, grid)
+        unico = dados_contrato(m, ano, grid, m.get("estoque"))
         payload.update({k: v for k, v in unico.items() if k not in ("id", "nome", "cor")})
         payload["marca"]["cor"] = unico["cor"]
         n, resumo = len(unico["eventos"]), ""
@@ -399,6 +417,7 @@ def main():
     ap.add_argument("--grid-json", help="usar uma resposta salva do spreadsheets.get em vez de chamar o Google")
     ap.add_argument("--nova-marca", nargs=3, metavar=("SLUG", "NOME", "PLANILHA_ID"))
     ap.add_argument("--grid-contrato", action="append", default=[], metavar="ID=ARQUIVO", help="(teste) planilha salva de um contrato")
+    ap.add_argument("--estoque-local", help="(teste) pasta com fechamento.csv e validacao.csv do estoque")
     ap.add_argument("--decks-locais", help="(teste) pasta com <id>.pptx/<id>.md em vez de baixar do Drive")
     ap.add_argument("--senha", help="com --nova-marca: protege o dashboard com esta senha")
     ap.add_argument("--links", action="store_true")
@@ -426,6 +445,8 @@ def main():
             print(f"{m['nome']}: {link(m)}")
         return
     grid = json.loads(Path(a.grid_json).read_text()) if a.grid_json else None
+    global ESTOQUE_LOCAL
+    ESTOQUE_LOCAL = a.estoque_local
     for x in a.grid_contrato:
         k, v = x.split("=", 1)
         GRIDS_LOCAIS[k] = v
