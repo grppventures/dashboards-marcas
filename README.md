@@ -108,6 +108,15 @@ Segredos do repositório (*Settings → Secrets and variables → Actions*):
 | Consumo por SKU | fechamento da planilha de estoque (aba Fechamento Eventos); sem fechamento, o pós-evento |
 | RTD, cerveja e destilados do bar | mesmo fechamento, com grupo e litragem da aba Validação de dados |
 | Fotos | link "MÍDIAS CLICAR AQUI" do pós-evento (ou coluna Fotos da planilha) |
+| Bar vendido (top bebidas, faturamento, fatia da marca) | DPEN: produtos vendidos da sessão do evento, guardados em `dados/dpen/<marca>.json` |
+
+### Bar vendido · DPEN
+A DPEN não tem API aberta. Para cada bar vendido, abra o evento no portal.dpen.com.br → Ver Sessão →
+"Carregar Produtos Vendidos", copie a lista num arquivo texto (`PRODUTO|QTD|TOTAL`, uma por linha) e rode:
+```bash
+python scripts/dpen.py importar --marca diageo --evento "Boiler Deck" --data 2026-12-18 --arquivo boiler.txt
+```
+Só o resumo (top 5 por quantidade e por faturamento, faturamento total e da marca) vai para o repositório.
 
 **Manual (no computador):**
 ```bash

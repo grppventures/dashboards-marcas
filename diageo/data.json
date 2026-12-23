@@ -11,7 +11,7 @@
  "titulo": "Acompanhamento de patrocínio",
  "periodo": "Temporada 2026",
  "ano": 2026,
- "atualizado_em": "2026-12-23T10:55-03:00",
+ "atualizado_em": "2026-12-23T14:59-03:00",
  "contratos": [
   {
    "id": "johnnie-walker",
@@ -49,933 +49,707 @@
    "painel_mercado": "destilados",
    "eventos": [
     {
-     "evento": "Formatura Link",
-     "data": "2026-02-07",
+     "evento": "Blefe",
+     "data": "2026-11-07",
      "data_txt": "",
      "marca": "Johnnie Walker",
-     "local": "Vila Dos Ipês",
-     "pax": 1207,
-     "formato": "",
-     "volume": 420,
-     "litros": 329.2,
+     "local": "Teatro Mars",
+     "pax": 641,
+     "formato": "Open Bar",
+     "volume": 127,
+     "litros": 116.0,
      "percapta_planilha": null,
      "destaque": "",
      "status": "",
      "ativacao": "",
      "observacao": "",
      "pos_evento": {
-      "nome": "Formatura Link 07/02 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1JzNBCn7LznPRSmd806vAspnUxFDEK_aK/view"
+      "nome": "Blefe 07/11  - Diageo.pptx",
+      "url": "https://drive.google.com/file/d/1COdmQcNmJ-U665aypg5gayF5nqjmDv21/view"
      },
      "fotos": {
       "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1CyeG7EC0-X2wKyGl3zU-WfPbFNFUWRzP?usp=drive_link"
+      "url": "https://drive.google.com/drive/folders/1UvZKZXm1PzDg6C_lIB2Z2O5eUinWFBhX?usp=sharing"
      },
      "skus": [
       {
        "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
+       "sku": "Johnnie Walker Gold Label",
+       "categoria": "Whisky",
        "ml": 750,
-       "garrafas": 67
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Don Julio 1942",
-       "categoria": "Tequila",
-       "ml": 750,
-       "garrafas": 7
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Don Julio Blanco",
-       "categoria": "Tequila",
-       "ml": 750,
-       "garrafas": 14
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Cîroc Red Berry",
-       "categoria": "Vodka",
-       "ml": 750,
-       "garrafas": 19
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Cîroc",
-       "categoria": "Vodka",
-       "ml": 750,
-       "garrafas": 52
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Ketel One",
-       "categoria": "Vodka",
-       "ml": 1000,
-       "garrafas": 28
+       "garrafas": 3
       },
       {
        "grupo": "Diageo",
        "sku": "Johnnie Walker Black Label",
        "categoria": "Whisky",
        "ml": 1000,
-       "garrafas": 29
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Blue Label",
-       "categoria": "Whisky",
-       "ml": 750,
-       "garrafas": 70
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Gold Label",
-       "categoria": "Whisky",
-       "ml": 750,
-       "garrafas": 134
-      }
-     ],
-     "perfil": {
-      "faixa": "18-55",
-      "ticket": 853.33,
-      "fem": 54,
-      "masc": 46,
-      "idade_min": 18,
-      "idade_max": 55,
-      "idade_media": 36.5
-     },
-     "deck_id": "1JzNBCn7LznPRSmd806vAspnUxFDEK_aK",
-     "mercado": {
-      "evento_estoque": "Formatura Link 07/02",
-      "rtd": {},
-      "cerveja": {
-       "un": 1256.0,
-       "l": 399.4
-      },
-      "destilados": {
-       "Cachaça": {
-        "un": 8.6,
-        "l": 8.6
-       },
-       "Gin": {
-        "un": 67.0,
-        "l": 50.2
-       },
-       "Licor": {
-        "un": 110.5,
-        "l": 82.9
-       },
-       "Rum": {
-        "un": 8.0,
-        "l": 7.8
-       },
-       "Destilado": {
-        "un": 17.4,
-        "l": 10.9
-       },
-       "Tequila": {
-        "un": 21.0,
-        "l": 15.8
-       },
-       "Vodka": {
-        "un": 98.7,
-        "l": 81.0
-       },
-       "Whisky": {
-        "un": 232.5,
-        "l": 181.6
-       }
-      }
-     },
-     "volume_informado": 424
-    },
-    {
-     "evento": "Retronejo",
-     "data": "2026-02-28",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Hangar Campo De Marte",
-     "pax": 4400,
-     "formato": "Open Bar",
-     "volume": 717,
-     "litros": 659.2,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Retronejo 28/02 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1fqW4APEERFhtqY9qit62nWW5HcbZxDBX/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/17KGZsH-f6TAiFa7vwUimOubAGN3Q40HF?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 231
+       "garrafas": 23
       },
       {
        "grupo": "Diageo",
        "sku": "Ketel One",
        "categoria": "Vodka",
        "ml": 1000,
-       "garrafas": 486
-      }
-     ],
-     "perfil": {
-      "faixa": "22-30",
-      "ticket": 358.9,
-      "fem": 55,
-      "masc": 45,
-      "idade_min": 22,
-      "idade_max": 30,
-      "idade_media": 26.0
-     },
-     "deck_id": "1fqW4APEERFhtqY9qit62nWW5HcbZxDBX",
-     "mercado": {
-      "evento_estoque": "Retronejo 28/02",
-      "rtd": {
-       "Skol Beats": {
-        "un": 605.0,
-        "l": 162.7
-       },
-       "Outros RTD": {
-        "un": 252.0,
-        "l": 88.2
-       }
+       "garrafas": 60
       },
-      "cerveja": {
-       "un": 266.0,
-       "l": 1576.1
-      },
-      "destilados": {
-       "Cachaça": {
-        "un": 55.2,
-        "l": 41.4
-       },
-       "Gin": {
-        "un": 230.8,
-        "l": 173.1
-       },
-       "Licor": {
-        "un": 443.3,
-        "l": 332.5
-       },
-       "Whisky": {
-        "un": 212.2,
-        "l": 212.2
-       },
-       "Vodka": {
-        "un": 485.7,
-        "l": 485.7
-       }
-      }
-     },
-     "volume_informado": 716
-    },
-    {
-     "evento": "Blefe",
-     "data": "2026-03-06",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Palacete Centro",
-     "pax": 446,
-     "formato": "Open Bar",
-     "volume": 76,
-     "litros": 64.2,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Blefe 06/03 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1FUqXDrgvYe2ncLnokRlmsuRmR2yKTpCc/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1zLbkzECi_Q-f0diLcX2tdpQjhGX5UTbc?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 45
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Don Julio Blanco",
-       "categoria": "Tequila",
-       "ml": 750,
-       "garrafas": 2
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Ketel One",
-       "categoria": "Vodka",
-       "ml": 1000,
-       "garrafas": 29
-      }
-     ],
-     "perfil": {
-      "faixa": "18-24",
-      "ticket": 290.22,
-      "fem": 52,
-      "masc": 48,
-      "idade_min": 18,
-      "idade_max": 24,
-      "idade_media": 21.0
-     },
-     "deck_id": "1FUqXDrgvYe2ncLnokRlmsuRmR2yKTpCc",
-     "mercado": {
-      "evento_estoque": "Blefe 06/03",
-      "rtd": {},
-      "cerveja": {
-       "un": 246.0,
-       "l": 83.1
-      },
-      "destilados": {
-       "Gin": {
-        "un": 44.6,
-        "l": 33.5
-       },
-       "Licor": {
-        "un": 46.2,
-        "l": 34.6
-       },
-       "Whisky": {
-        "un": 28.4,
-        "l": 28.4
-       },
-       "Tequila": {
-        "un": 2.0,
-        "l": 1.5
-       },
-       "Vodka": {
-        "un": 28.9,
-        "l": 28.9
-       }
-      }
-     },
-     "volume_informado": 80
-    },
-    {
-     "evento": "Glamurosa",
-     "data": "2026-03-07",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "",
-     "pax": 680,
-     "formato": "Bar Vendido",
-     "volume": 111,
-     "litros": 87.2,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Glamurosa 07/03 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/17gNSfiLGhdG2Kn7sM_VCH83Y5fHTooqi/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1Dkrdf9jWyH3pOeGpgq3Glu5XOPpJtRsR?usp=sharing"
-     },
-     "skus": [
       {
        "grupo": "Diageo",
        "sku": "Tanqueray",
        "categoria": "Gin",
        "ml": 750,
        "garrafas": 41
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Cîroc",
-       "categoria": "Vodka",
-       "ml": 750,
-       "garrafas": 54
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Black Label",
-       "categoria": "Whisky",
-       "ml": 1000,
-       "garrafas": 16
       }
      ],
      "perfil": {
-      "faixa": "25-30",
-      "ticket": 143.47,
-      "fem": 64,
-      "masc": 36,
-      "idade_min": 25,
-      "idade_max": 30,
-      "idade_media": 27.5
+      "faixa": "20-24",
+      "ticket": 382.04,
+      "fem": 54,
+      "masc": 46,
+      "idade_min": 20,
+      "idade_max": 24,
+      "idade_media": 22.0
      },
-     "deck_id": "17gNSfiLGhdG2Kn7sM_VCH83Y5fHTooqi",
+     "deck_id": "1COdmQcNmJ-U665aypg5gayF5nqjmDv21",
      "mercado": {
-      "evento_estoque": "Glamurosa 07/03",
-      "rtd": {
-       "Xeque Mate": {
-        "un": 193.0,
-        "l": 69.9
-       }
-      },
+      "evento_estoque": "Blefe 07/11",
+      "rtd": {},
       "cerveja": {
-       "un": 507.0,
-       "l": 167.3
+       "un": 708.0,
+       "l": 233.6
       },
       "destilados": {
-       "Cachaça": {
-        "un": 3.5,
-        "l": 3.0
+       "Licor": {
+        "un": 34.0,
+        "l": 25.4
+       },
+       "Whisky": {
+        "un": 222.0,
+        "l": 35.0
+       },
+       "Vodka": {
+        "un": 60.0,
+        "l": 60.0
        },
        "Gin": {
-        "un": 41.1,
+        "un": 41.0,
         "l": 30.8
        },
-       "Licor": {
-        "un": 184.9,
-        "l": 138.7
-       },
-       "Vodka": {
-        "un": 54.3,
-        "l": 40.7
-       },
-       "Whisky": {
-        "un": 16.1,
-        "l": 16.1
-       }
-      }
-     },
-     "volume_informado": 117
-    },
-    {
-     "evento": "Boca Boca",
-     "data": "2026-03-14",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Praça Das Artes",
-     "pax": 3641,
-     "formato": "Bar Vendido",
-     "volume": 331,
-     "litros": 288.8,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Boca Boca 14/03 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1bAPfnJikfUSedCQxbs6Eqa2rXYd1L8HU/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/133-AdckD_zDP9sGisE6OHI3lPLZsxyoN?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 169
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Ketel One",
-       "categoria": "Vodka",
-       "ml": 1000,
-       "garrafas": 162
-      }
-     ],
-     "perfil": {
-      "faixa": "25-30",
-      "ticket": 220.69,
-      "fem": 55,
-      "masc": 45,
-      "idade_min": 25,
-      "idade_max": 30,
-      "idade_media": 27.5
-     },
-     "deck_id": "1bAPfnJikfUSedCQxbs6Eqa2rXYd1L8HU",
-     "mercado": {
-      "evento_estoque": "Boca Boca 14/03",
-      "rtd": {
-       "Xeque Mate": {
-        "un": 1649.0,
-        "l": 596.9
-       },
-       "Outros RTD de marca": {
-        "un": 114.0,
-        "l": 30.7
-       },
-       "Outros RTD": {
-        "un": 4.1,
-        "l": 2.7
-       }
-      },
-      "cerveja": {
-       "un": 3135.0,
-       "l": 1097.2
-      },
-      "destilados": {
-       "Cachaça": {
-        "un": 10.8,
-        "l": 7.7
-       },
-       "Gin": {
-        "un": 168.9,
-        "l": 126.7
-       },
-       "Licor": {
-        "un": 24.2,
-        "l": 18.1
-       },
-       "Whisky": {
-        "un": 61.9,
-        "l": 61.9
-       },
-       "Vodka": {
-        "un": 161.8,
-        "l": 161.8
-       }
-      }
-     },
-     "volume_informado": 345
-    },
-    {
-     "evento": "Baile Da Beatrizinha",
-     "data": "2026-04-11",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Casa Morumbi",
-     "pax": 783,
-     "formato": "Open Bar",
-     "volume": 208,
-     "litros": 163.8,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Baile da Beatrizinha 11/04 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1sXk-_ND9mqlLOnEMil6o1_fpmmYtGa_q/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1ieXPEOzybYdtZJKTauulKmhugB18eBSB?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 59
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Cîroc",
-       "categoria": "Vodka",
-       "ml": 750,
-       "garrafas": 118
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Black Label",
-       "categoria": "Whisky",
-       "ml": 1000,
-       "garrafas": 31
-      }
-     ],
-     "perfil": {
-      "faixa": "22-28",
-      "ticket": 532.22,
-      "fem": 52,
-      "masc": 48,
-      "idade_min": 22,
-      "idade_max": 28,
-      "idade_media": 25.0
-     },
-     "deck_id": "1sXk-_ND9mqlLOnEMil6o1_fpmmYtGa_q",
-     "mercado": {
-      "evento_estoque": "Baile da Beatrizinha 11/04",
-      "rtd": {
-       "Smirnoff Ice": {
-        "un": 44.0,
-        "l": 12.1
-       },
-       "Xeque Mate": {
-        "un": 23.0,
-        "l": 8.3
-       }
-      },
-      "cerveja": {
-       "un": 261.0,
-       "l": 87.0
-      },
-      "destilados": {
-       "Gin": {
-        "un": 58.6,
-        "l": 44.0
-       },
-       "Cachaça": {
-        "un": 4.2,
-        "l": 3.2
-       },
-       "Licor": {
-        "un": 30.5,
-        "l": 22.9
-       },
-       "Vodka": {
-        "un": 117.7,
-        "l": 88.3
-       },
-       "Whisky": {
-        "un": 30.7,
-        "l": 30.7
+       "Tequila": {
+        "un": 4.0,
+        "l": 3.0
        }
       }
      }
     },
     {
-     "evento": "Pot Pourri",
-     "data": "2026-04-25",
+     "evento": "Boca Boca",
+     "data": "2026-11-14",
      "data_txt": "",
      "marca": "Johnnie Walker",
-     "local": "Casa Morumbi",
-     "pax": 526,
+     "local": "Hangar Campo De Marte",
+     "pax": 4239,
      "formato": "Bar Vendido",
-     "volume": 73,
-     "litros": 66.0,
+     "volume": 515,
+     "litros": 468.2,
      "percapta_planilha": null,
      "destaque": "",
      "status": "",
      "ativacao": "",
      "observacao": "",
      "pos_evento": {
-      "nome": "Pot Pourri 25/04 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1DzHO9CYN8TEVckzD9E1DO0NFxpK0Jn3B/view"
+      "nome": "Boca Boca 14/11 - Diageo.pptx",
+      "url": "https://drive.google.com/file/d/1aKoPeYelQ5zQ3q4mOTDeNlW-stiS4KIX/view"
      },
      "fotos": {
       "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1HbNPf8Nma9EwazSjYXEqf1u2cZSYsG8s?usp=sharing"
+      "url": "https://drive.google.com/drive/folders/1hHP5iZN74GZGTK0aQqtKkjHo4vCLKSQa?usp=sharing"
      },
      "skus": [
       {
        "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 28
+       "sku": "Johnnie Walker Black Label",
+       "categoria": "Whisky",
+       "ml": 1000,
+       "garrafas": 104
       },
       {
        "grupo": "Diageo",
        "sku": "Ketel One",
        "categoria": "Vodka",
        "ml": 1000,
-       "garrafas": 45
+       "garrafas": 224
+      },
+      {
+       "grupo": "Diageo",
+       "sku": "Tanqueray",
+       "categoria": "Gin",
+       "ml": 750,
+       "garrafas": 187
       }
      ],
      "perfil": {
       "faixa": "25-30",
-      "ticket": 154.07,
-      "fem": 51,
-      "masc": 49,
+      "ticket": 227.19,
+      "fem": 56,
+      "masc": 44,
       "idade_min": 25,
       "idade_max": 30,
       "idade_media": 27.5
      },
-     "deck_id": "1DzHO9CYN8TEVckzD9E1DO0NFxpK0Jn3B",
+     "deck_id": "1aKoPeYelQ5zQ3q4mOTDeNlW-stiS4KIX",
      "mercado": {
-      "evento_estoque": "Pot-pourri 25/04",
+      "evento_estoque": "Boca Boca 14/11",
       "rtd": {
-       "Skol Beats": {
-        "un": 38.0,
-        "l": 10.2
+       "Xeque Mate": {
+        "un": 1338.0,
+        "l": 484.4
+       },
+       "Smirnoff Ice": {
+        "un": 441.0,
+        "l": 118.6
+       },
+       "Outros RTD de marca": {
+        "un": 32.0,
+        "l": 8.8
        }
       },
       "cerveja": {
-       "un": 481.0,
-       "l": 10093.5
+       "un": 1834.0,
+       "l": 605.2
       },
       "destilados": {
-       "Cachaça": {
-        "un": 0.2,
-        "l": 0.2
-       },
-       "Gin": {
-        "un": 27.8,
-        "l": 20.9
+       "Whisky": {
+        "un": 104.5,
+        "l": 104.5
        },
        "Licor": {
-        "un": 2.1,
-        "l": 1.6
+        "un": 51.5,
+        "l": 38.6
+       },
+       "Cachaça": {
+        "un": 11.3,
+        "l": 10.2
        },
        "Vodka": {
-        "un": 44.9,
-        "l": 44.9
+        "un": 224.4,
+        "l": 224.4
        },
-       "Whisky": {
-        "un": 6.7,
-        "l": 6.7
+       "Gin": {
+        "un": 187.3,
+        "l": 140.5
        }
       }
      },
-     "volume_informado": 121
+     "volume_informado": 505,
+     "dpen": {
+      "evento": "Boca Boca",
+      "data": "2026-11-14",
+      "sessao": "14/11/2026 20:30 - 15/11/2026 06:30",
+      "faturamento": 504120.0,
+      "faturamento_bebidas": 441973.0,
+      "faturamento_marca": 131030.0,
+      "doses_bebidas": 11130,
+      "doses_marca": 2804,
+      "clientes": 2623,
+      "top": [
+       {
+        "produto": "VODKA + RED BULL",
+        "qtd": 1545,
+        "total": 67980.0,
+        "marca": false
+       },
+       {
+        "produto": "XEQUE MATE",
+        "qtd": 1219,
+        "total": 36570.0,
+        "marca": false
+       },
+       {
+        "produto": "GIN & RED BULL",
+        "qtd": 782,
+        "total": 34408.0,
+        "marca": false
+       },
+       {
+        "produto": "APEROL SPRITZ",
+        "qtd": 723,
+        "total": 33258.0,
+        "marca": false
+       },
+       {
+        "produto": "CORONA",
+        "qtd": 666,
+        "total": 14652.0,
+        "marca": false
+       }
+      ],
+      "top_faturamento": [
+       {
+        "produto": "VODKA + RED BULL",
+        "qtd": 1545,
+        "total": 67980.0,
+        "marca": false
+       },
+       {
+        "produto": "XEQUE MATE",
+        "qtd": 1219,
+        "total": 36570.0,
+        "marca": false
+       },
+       {
+        "produto": "GIN & RED BULL",
+        "qtd": 782,
+        "total": 34408.0,
+        "marca": false
+       },
+       {
+        "produto": "APEROL SPRITZ",
+        "qtd": 723,
+        "total": 33258.0,
+        "marca": false
+       },
+       {
+        "produto": "KETEL ONE & RED BULL ZERO",
+        "qtd": 439,
+        "total": 19304.0,
+        "marca": true
+       }
+      ],
+      "top_marca": [
+       {
+        "produto": "KETEL ONE & RED BULL ZERO",
+        "qtd": 439,
+        "total": 19304.0
+       },
+       {
+        "produto": "TANQUERAY FITZGERALD",
+        "qtd": 407,
+        "total": 18722.0
+       },
+       {
+        "produto": "TANQUERAY & TÔNICA",
+        "qtd": 298,
+        "total": 12218.0
+       },
+       {
+        "produto": "SMIRNOFF ICE",
+        "qtd": 283,
+        "total": 7075.0
+       },
+       {
+        "produto": "JHONNIE BLACK PENICILIN",
+        "qtd": 191,
+        "total": 8788.0
+       }
+      ]
+     }
     },
     {
-     "evento": "Sunflower",
-     "data": "2026-05-09",
+     "evento": "Xamego",
+     "data": "2026-11-27",
      "data_txt": "",
      "marca": "Johnnie Walker",
-     "local": "Barraco",
-     "pax": 346,
+     "local": "Solon",
+     "pax": 684,
      "formato": "Bar Vendido",
      "volume": 115,
-     "litros": 98.7,
+     "litros": 101.5,
      "percapta_planilha": null,
      "destaque": "",
      "status": "",
      "ativacao": "",
      "observacao": "",
      "pos_evento": {
-      "nome": "Sunflower 09/05 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1wIgn9YHpRa7yFQPsvnpPTWQxtTnAEQZS/view"
+      "nome": "Xamego 27/11 - Diageo.pptx",
+      "url": "https://drive.google.com/file/d/1S1S4-PbDJxc07NKm1uTq02FsuMKgTnta/view"
      },
      "fotos": {
       "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1S-LnddNIK-nVzuqi68ZFvuh4ZxSnJw9N?usp=sharing"
+      "url": "https://drive.google.com/drive/folders/17p72qmld2Uf232s63kUg_ag5gTrAiqbg?usp=sharing"
      },
      "skus": [
       {
        "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
+       "sku": "Cîroc",
+       "categoria": "Vodka",
        "ml": 750,
-       "garrafas": 56
+       "garrafas": 33
       },
       {
        "grupo": "Diageo",
        "sku": "Ketel One",
        "categoria": "Vodka",
        "ml": 1000,
-       "garrafas": 34
+       "garrafas": 47
       },
       {
        "grupo": "Diageo",
-       "sku": "Don Julio Blanco",
-       "categoria": "Tequila",
+       "sku": "Tanqueray",
+       "categoria": "Gin",
        "ml": 750,
-       "garrafas": 2
+       "garrafas": 21
       },
       {
        "grupo": "Diageo",
        "sku": "Johnnie Walker Black Label",
        "categoria": "Whisky",
        "ml": 1000,
-       "garrafas": 17
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Blonde",
-       "categoria": "Whisky",
-       "ml": 700,
-       "garrafas": 6
+       "garrafas": 14
       }
      ],
      "perfil": {
-      "faixa": "22-28",
-      "ticket": 169.12,
-      "fem": 49,
-      "masc": 51,
+      "faixa": "22-26",
+      "ticket": 154.91,
+      "fem": 59,
+      "masc": 41,
       "idade_min": 22,
-      "idade_max": 28,
-      "idade_media": 25.0
+      "idade_max": 26,
+      "idade_media": 24.0
      },
-     "deck_id": "1wIgn9YHpRa7yFQPsvnpPTWQxtTnAEQZS",
+     "deck_id": "1S1S4-PbDJxc07NKm1uTq02FsuMKgTnta",
      "mercado": {
-      "evento_estoque": "Sunflower 09/05",
-      "rtd": {
-       "Xeque Mate": {
-        "un": 429.0,
-        "l": 155.3
-       },
-       "Outros RTD de marca": {
-        "un": 15.0,
-        "l": 4.0
-       }
-      },
+      "evento_estoque": "Xamego 27/11",
+      "rtd": {},
       "cerveja": {
-       "un": 804.0,
-       "l": 265.3
+       "un": 434.0,
+       "l": 143.2
       },
       "destilados": {
-       "Gin": {
-        "un": 56.4,
-        "l": 42.3
-       },
        "Vodka": {
-        "un": 33.8,
-        "l": 33.8
-       },
-       "Tequila": {
-        "un": 2.4,
-        "l": 1.8
+        "un": 79.6,
+        "l": 71.3
        },
        "Licor": {
-        "un": 25.5,
-        "l": 19.1
+        "un": 14.7,
+        "l": 11.0
        },
-       "Destilado": {
-        "un": 7.2,
-        "l": 4.3
-       },
-       "Cachaça": {
-        "un": 3.5,
-        "l": 2.5
+       "Gin": {
+        "un": 21.4,
+        "l": 16.0
        },
        "Whisky": {
-        "un": 23.2,
-        "l": 21.3
+        "un": 14.2,
+        "l": 14.2
        }
       }
      },
-     "volume_informado": 122
+     "volume_informado": 119,
+     "dpen": {
+      "evento": "Xamego",
+      "data": "2026-11-27",
+      "sessao": "27/11/2026 21:00 - 28/11/2026 06:00",
+      "faturamento": 97223.0,
+      "faturamento_bebidas": 85496.0,
+      "faturamento_marca": 69046.0,
+      "doses_bebidas": 478,
+      "doses_marca": 222,
+      "clientes": 177,
+      "top": [
+       {
+        "produto": "VODKA + RED BULL",
+        "qtd": 103,
+        "total": 4532.0,
+        "marca": false
+       },
+       {
+        "produto": "DOSE VODKA KETEL ONE",
+        "qtd": 47,
+        "total": 1786.0,
+        "marca": true
+       },
+       {
+        "produto": "KETEL ONE + 5 SOFTS",
+        "qtd": 35,
+        "total": 22750.0,
+        "marca": true
+       },
+       {
+        "produto": "TROPICAL GIN",
+        "qtd": 35,
+        "total": 1540.0,
+        "marca": false
+       },
+       {
+        "produto": "CIROC + 5 SOFTS",
+        "qtd": 33,
+        "total": 23430.0,
+        "marca": true
+       }
+      ],
+      "top_faturamento": [
+       {
+        "produto": "CIROC + 5 SOFTS",
+        "qtd": 33,
+        "total": 23430.0,
+        "marca": true
+       },
+       {
+        "produto": "KETEL ONE + 5 SOFTS",
+        "qtd": 35,
+        "total": 22750.0,
+        "marca": true
+       },
+       {
+        "produto": "TANQUERAY + 5 SOFTS",
+        "qtd": 15,
+        "total": 9750.0,
+        "marca": true
+       },
+       {
+        "produto": "BLACK LABEL + 5 SOFTS",
+        "qtd": 12,
+        "total": 8040.0,
+        "marca": true
+       },
+       {
+        "produto": "VODKA + RED BULL",
+        "qtd": 103,
+        "total": 4532.0,
+        "marca": false
+       }
+      ],
+      "top_marca": [
+       {
+        "produto": "DOSE VODKA KETEL ONE",
+        "qtd": 47,
+        "total": 1786.0
+       },
+       {
+        "produto": "KETEL ONE + 5 SOFTS",
+        "qtd": 35,
+        "total": 22750.0
+       },
+       {
+        "produto": "CIROC + 5 SOFTS",
+        "qtd": 33,
+        "total": 23430.0
+       },
+       {
+        "produto": "DOSE WHISKY BLACK LABEL",
+        "qtd": 18,
+        "total": 684.0
+       },
+       {
+        "produto": "TANQUERAY + 5 SOFTS",
+        "qtd": 15,
+        "total": 9750.0
+       }
+      ]
+     }
     },
     {
-     "evento": "Gioconda",
-     "data": "2026-05-22",
+     "evento": "Mimosa",
+     "data": "2026-11-28",
      "data_txt": "",
      "marca": "Johnnie Walker",
-     "local": "Hangar Campo De Marte",
-     "pax": 3663,
-     "formato": "Open Bar",
-     "volume": 32,
-     "litros": 24.0,
+     "local": "Casa Morumbi",
+     "pax": 526,
+     "formato": "Bar Vendido",
+     "volume": 56,
+     "litros": 51.2,
      "percapta_planilha": null,
      "destaque": "",
      "status": "",
      "ativacao": "",
      "observacao": "",
      "pos_evento": {
-      "nome": "Gioconda 22/05 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1FA2Lz8KTX7-gr_EvFtI_EuTKMf_xawrR/view"
+      "nome": "Mimosa 28/11 - Diageo.pptx",
+      "url": "https://drive.google.com/file/d/1hbRhMQCjib4t7bRuUdKdIXnCgbdDgHfF/view"
      },
      "fotos": {
       "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1AIUVGfvEXWdmRR3M7ZppydDOnkYwZlyF?usp=sharing"
+      "url": "https://drive.google.com/drive/folders/1ElYMB9iDPfdTqahV6T42G3MYqgBa5ZE1?usp=sharing"
      },
      "skus": [
       {
        "grupo": "Diageo",
-       "sku": "Don Julio Blanco",
-       "categoria": "Tequila",
-       "ml": 750,
-       "garrafas": 30
+       "sku": "Ketel One",
+       "categoria": "Vodka",
+       "ml": 1000,
+       "garrafas": 27
       },
       {
        "grupo": "Diageo",
-       "sku": "Johnnie Walker Gold Label",
-       "categoria": "Whisky",
+       "sku": "Tanqueray",
+       "categoria": "Gin",
        "ml": 750,
-       "garrafas": 2
+       "garrafas": 19
+      },
+      {
+       "grupo": "Diageo",
+       "sku": "Johnnie Walker Black Label",
+       "categoria": "Whisky",
+       "ml": 1000,
+       "garrafas": 10
       }
      ],
      "perfil": {
-      "faixa": "18-25",
-      "ticket": 191.22,
-      "fem": 48,
-      "masc": 52,
-      "idade_min": 18,
-      "idade_max": 25,
-      "idade_media": 21.5
+      "faixa": "22-28",
+      "ticket": 162.92,
+      "fem": 61,
+      "masc": 39,
+      "idade_min": 22,
+      "idade_max": 28,
+      "idade_media": 25.0
      },
-     "deck_id": "1FA2Lz8KTX7-gr_EvFtI_EuTKMf_xawrR",
+     "deck_id": "1hbRhMQCjib4t7bRuUdKdIXnCgbdDgHfF",
      "mercado": {
-      "evento_estoque": "Gioconda Venuta 22/05",
-      "rtd": {
-       "Drinkiss": {
-        "un": 2484.0,
-        "l": 819.7
-       },
-       "Xeque Mate": {
-        "un": 648.0,
-        "l": 234.6
-       },
-       "Outros RTD de marca": {
-        "un": 328.0,
-        "l": 118.7
-       },
-       "Outros RTD": {
-        "un": 20.5,
-        "l": 14.3
-       }
-      },
+      "evento_estoque": "Mimosa 28/11",
+      "rtd": {},
       "cerveja": {
-       "un": 464.0,
-       "l": 162.4
+       "un": 544.0,
+       "l": 179.5
       },
       "destilados": {
-       "Gin": {
-        "un": 167.1,
-        "l": 125.3
-       },
        "Licor": {
-        "un": 494.0,
-        "l": 370.5
+        "un": 1.1,
+        "l": 0.8
        },
-       "Whisky": {
-        "un": 204.8,
-        "l": 204.3
-       },
-       "Tequila": {
-        "un": 30.0,
-        "l": 22.5
+       "Cachaça": {
+        "un": 1.9,
+        "l": 1.7
        },
        "Vodka": {
-        "un": 425.0,
-        "l": 425.0
+        "un": 27.0,
+        "l": 27.0
+       },
+       "Gin": {
+        "un": 18.6,
+        "l": 14.0
+       },
+       "Whisky": {
+        "un": 10.1,
+        "l": 10.1
        }
       }
      },
-     "volume_informado": 30
+     "volume_informado": 57,
+     "dpen": {
+      "evento": "Mimosa",
+      "data": "2026-11-28",
+      "sessao": "28/11/2026 17:30 - 29/11/2026 03:30",
+      "faturamento": 56434.0,
+      "faturamento_bebidas": 51327.0,
+      "faturamento_marca": 16730.0,
+      "doses_bebidas": 1391,
+      "doses_marca": 389,
+      "clientes": 314,
+      "top": [
+       {
+        "produto": "HEINEKEN",
+        "qtd": 304,
+        "total": 6688.0,
+        "marca": false
+       },
+       {
+        "produto": "VODKA + RED BULL",
+        "qtd": 144,
+        "total": 6336.0,
+        "marca": false
+       },
+       {
+        "produto": "FITZGERALD",
+        "qtd": 108,
+        "total": 4968.0,
+        "marca": true
+       },
+       {
+        "produto": "APEROL SPRITZ",
+        "qtd": 107,
+        "total": 4922.0,
+        "marca": false
+       },
+       {
+        "produto": "AMSTEL",
+        "qtd": 57,
+        "total": 1140.0,
+        "marca": false
+       }
+      ],
+      "top_faturamento": [
+       {
+        "produto": "HEINEKEN",
+        "qtd": 304,
+        "total": 6688.0,
+        "marca": false
+       },
+       {
+        "produto": "VODKA + RED BULL",
+        "qtd": 144,
+        "total": 6336.0,
+        "marca": false
+       },
+       {
+        "produto": "FITZGERALD",
+        "qtd": 108,
+        "total": 4968.0,
+        "marca": true
+       },
+       {
+        "produto": "APEROL SPRITZ",
+        "qtd": 107,
+        "total": 4922.0,
+        "marca": false
+       },
+       {
+        "produto": "BLACK LABEL ÁGUA DE COCO",
+        "qtd": 54,
+        "total": 2484.0,
+        "marca": true
+       }
+      ],
+      "top_marca": [
+       {
+        "produto": "FITZGERALD",
+        "qtd": 108,
+        "total": 4968.0
+       },
+       {
+        "produto": "BLACK LABEL ÁGUA DE COCO",
+        "qtd": 54,
+        "total": 2484.0
+       },
+       {
+        "produto": "DOSE VODKA KETEL ONE",
+        "qtd": 54,
+        "total": 2052.0
+       },
+       {
+        "produto": "KETEL ONE & CRANBERRY",
+        "qtd": 46,
+        "total": 1886.0
+       },
+       {
+        "produto": "PENICILLIN",
+        "qtd": 31,
+        "total": 1426.0
+       }
+      ]
+     }
     },
     {
-     "evento": "Mimosa",
-     "data": "2026-05-22",
+     "evento": "Retronejo",
+     "data": "2026-11-28",
      "data_txt": "",
      "marca": "Johnnie Walker",
-     "local": "Barraco",
-     "pax": 346,
-     "formato": "Bar Vendido",
-     "volume": 55,
-     "litros": 49.9,
+     "local": "Hangar Campo De Marte",
+     "pax": 4338,
+     "formato": "Open Bar",
+     "volume": 830,
+     "litros": 754.8,
      "percapta_planilha": null,
      "destaque": "",
      "status": "",
      "ativacao": "",
      "observacao": "",
      "pos_evento": {
-      "nome": "Mimosa 22/05 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/14rGD_m4S2xryq5jlvRABYiCyxKxaSQm3/view"
+      "nome": "Retronejo 28/11 - Diageo.pptx",
+      "url": "https://drive.google.com/file/d/1wQoBuPuCTywOTKTGrDEPsOtfdXzMIY8L/view"
      },
      "fotos": {
       "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1GA587p9CfM7wjx-9gfhh6z9CKGbEt0iv?usp=sharing"
+      "url": "https://drive.google.com/drive/folders/1nbAFjKtUKkmDvHpiqPevbXUf-1al951G?usp=sharing"
      },
      "skus": [
       {
@@ -983,7 +757,204 @@
        "sku": "Tanqueray",
        "categoria": "Gin",
        "ml": 750,
-       "garrafas": 18
+       "garrafas": 301
+      },
+      {
+       "grupo": "Diageo",
+       "sku": "Ketel One",
+       "categoria": "Vodka",
+       "ml": 1000,
+       "garrafas": 416
+      },
+      {
+       "grupo": "Diageo",
+       "sku": "Johnnie Walker Black Label",
+       "categoria": "Whisky",
+       "ml": 1000,
+       "garrafas": 103
+      },
+      {
+       "grupo": "Diageo",
+       "sku": "Johnnie Walker Red Label",
+       "categoria": "Whisky",
+       "ml": 1000,
+       "garrafas": 10
+      }
+     ],
+     "perfil": {
+      "faixa": "22-30",
+      "ticket": 370.51,
+      "fem": 55,
+      "masc": 45,
+      "idade_min": 22,
+      "idade_max": 30,
+      "idade_media": 26.0
+     },
+     "deck_id": "1wQoBuPuCTywOTKTGrDEPsOtfdXzMIY8L",
+     "mercado": {
+      "evento_estoque": "Retronejo 28/11",
+      "rtd": {
+       "Smirnoff Ice": {
+        "un": 1687.0,
+        "l": 453.8
+       },
+       "Skol Beats": {
+        "un": 746.0,
+        "l": 200.7
+       },
+       "Outros RTD de marca": {
+        "un": 560.0,
+        "l": 150.6
+       }
+      },
+      "cerveja": {
+       "un": 242.0,
+       "l": 84.7
+      },
+      "destilados": {
+       "Gin": {
+        "un": 301.1,
+        "l": 225.5
+       },
+       "Licor": {
+        "un": 302.4,
+        "l": 226.8
+       },
+       "Vodka": {
+        "un": 416.0,
+        "l": 416.0
+       },
+       "Whisky": {
+        "un": 216.2,
+        "l": 216.2
+       }
+      }
+     },
+     "volume_informado": 939
+    },
+    {
+     "evento": "O Picco",
+     "data": "2026-12-12",
+     "data_txt": "",
+     "marca": "Johnnie Walker",
+     "local": "Espaço Marginal Pinheiros",
+     "pax": 459,
+     "formato": "Open Bar",
+     "volume": 79,
+     "litros": 71.0,
+     "percapta_planilha": null,
+     "destaque": "",
+     "status": "",
+     "ativacao": "",
+     "observacao": "",
+     "pos_evento": {
+      "nome": "O Picco 12/12- Diageo.pptx",
+      "url": "https://drive.google.com/file/d/1gil1sU7TPWuCX7OfIvARN_vPK9OvyKsG/view"
+     },
+     "fotos": {
+      "nome": "Mídias",
+      "url": "https://drive.google.com/drive/folders/1RfMUELQwREyWPH72tEdn9Fi4-MM2Wo2w?usp=sharing"
+     },
+     "skus": [
+      {
+       "grupo": "Diageo",
+       "sku": "Tanqueray",
+       "categoria": "Gin",
+       "ml": 750,
+       "garrafas": 32
+      },
+      {
+       "grupo": "Diageo",
+       "sku": "Ketel One",
+       "categoria": "Vodka",
+       "ml": 1000,
+       "garrafas": 36
+      },
+      {
+       "grupo": "Diageo",
+       "sku": "Johnnie Walker Black Label",
+       "categoria": "Whisky",
+       "ml": 1000,
+       "garrafas": 11
+      }
+     ],
+     "perfil": {
+      "faixa": "20-25",
+      "ticket": 378.12,
+      "fem": 56,
+      "masc": 44,
+      "idade_min": 20,
+      "idade_max": 25,
+      "idade_media": 22.5
+     },
+     "deck_id": "1gil1sU7TPWuCX7OfIvARN_vPK9OvyKsG",
+     "mercado": {
+      "evento_estoque": "O Picco 12/12",
+      "rtd": {
+       "Smirnoff Ice": {
+        "un": 2.0,
+        "l": 0.5
+       }
+      },
+      "cerveja": {
+       "un": 276.0,
+       "l": 91.1
+      },
+      "destilados": {
+       "Gin": {
+        "un": 32.4,
+        "l": 24.3
+       },
+       "Licor": {
+        "un": 29.3,
+        "l": 22.0
+       },
+       "Tequila": {
+        "un": 3.0,
+        "l": 2.2
+       },
+       "Vodka": {
+        "un": 36.0,
+        "l": 36.0
+       },
+       "Whisky": {
+        "un": 11.1,
+        "l": 11.1
+       }
+      }
+     },
+     "volume_informado": 86
+    },
+    {
+     "evento": "Boiler Deck",
+     "data": "2026-12-18",
+     "data_txt": "",
+     "marca": "Johnnie Walker",
+     "local": "Teatro Mars",
+     "pax": 596,
+     "formato": "Bar Vendido",
+     "volume": 69,
+     "litros": 62.5,
+     "percapta_planilha": null,
+     "destaque": "",
+     "status": "",
+     "ativacao": "",
+     "observacao": "",
+     "pos_evento": {
+      "nome": "Boiler Deck 18/12 - Diageo.pptx",
+      "url": "https://drive.google.com/file/d/1yr-UDgnaoLSUOMbbgjgd9V_zbcOXW5hf/view"
+     },
+     "fotos": {
+      "nome": "Mídias",
+      "url": "https://drive.google.com/drive/folders/1S90dwTMztffZolz5odGf8wcu5EDcqhvp?usp=sharing"
+     },
+     "skus": [
+      {
+       "grupo": "Diageo",
+       "sku": "Tanqueray",
+       "categoria": "Gin",
+       "ml": 750,
+       "garrafas": 26
       },
       {
        "grupo": "Diageo",
@@ -997,1543 +968,51 @@
        "sku": "Johnnie Walker Black Label",
        "categoria": "Whisky",
        "ml": 1000,
-       "garrafas": 8
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Blonde",
-       "categoria": "Whisky",
-       "ml": 700,
-       "garrafas": 2
-      }
-     ],
-     "perfil": {
-      "faixa": "22-28",
-      "ticket": 169.12,
-      "fem": 49,
-      "masc": 51,
-      "idade_min": 22,
-      "idade_max": 28,
-      "idade_media": 25.0
-     },
-     "deck_id": "14rGD_m4S2xryq5jlvRABYiCyxKxaSQm3",
-     "mercado": {
-      "evento_estoque": "Mimosa 23/05",
-      "rtd": {},
-      "cerveja": {
-       "un": 630.0,
-       "l": 207.9
-      },
-      "destilados": {
-       "Cachaça": {
-        "un": 2.4,
-        "l": 2.2
-       },
-       "Gin": {
-        "un": 18.0,
-        "l": 13.5
-       },
-       "Licor": {
-        "un": 4.5,
-        "l": 3.4
-       },
-       "Vodka": {
-        "un": 27.2,
-        "l": 27.2
-       },
-       "Whisky": {
-        "un": 10.1,
-        "l": 9.6
-       }
-      }
-     },
-     "volume_informado": 58
-    },
-    {
-     "evento": "Boca Boca",
-     "data": "2026-05-30",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Hangar Campo De Marte",
-     "pax": 4200,
-     "formato": "Bar Vendido",
-     "volume": 461,
-     "litros": 413.0,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Boca Boca 30/05 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1KgIsKlgYzzq_vIUF1gmaYnwDuUlHww_Y/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1AX1AbweG5sfEjLjEvODDB9P8zI9EdZVh?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 186
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Ketel One",
-       "categoria": "Vodka",
-       "ml": 1000,
-       "garrafas": 205
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Black Label",
-       "categoria": "Whisky",
-       "ml": 1000,
-       "garrafas": 65
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Blonde",
-       "categoria": "Whisky",
-       "ml": 700,
-       "garrafas": 5
-      }
-     ],
-     "perfil": {
-      "faixa": "24-30",
-      "ticket": 222.18,
-      "fem": 55,
-      "masc": 45,
-      "idade_min": 24,
-      "idade_max": 30,
-      "idade_media": 27.0
-     },
-     "deck_id": "1KgIsKlgYzzq_vIUF1gmaYnwDuUlHww_Y",
-     "mercado": {
-      "evento_estoque": "Boca Boca 30/05",
-      "rtd": {
-       "Xeque Mate": {
-        "un": 1788.0,
-        "l": 647.3
-       },
-       "Outros RTD de marca": {
-        "un": 94.0,
-        "l": 25.3
-       },
-       "Outros RTD": {
-        "un": 3.0,
-        "l": 2.0
-       }
-      },
-      "cerveja": {
-       "un": 1753.0,
-       "l": 578.5
-      },
-      "destilados": {
-       "Cachaça": {
-        "un": 16.7,
-        "l": 13.9
-       },
-       "Gin": {
-        "un": 185.7,
-        "l": 139.3
-       },
-       "Licor": {
-        "un": 61.9,
-        "l": 46.4
-       },
-       "Rum": {
-        "un": 0.8,
-        "l": 0.8
-       },
-       "Vodka": {
-        "un": 205.1,
-        "l": 205.1
-       },
-       "Whisky": {
-        "un": 70.5,
-        "l": 68.9
-       }
-      }
-     },
-     "volume_informado": 465
-    },
-    {
-     "evento": "Oboé",
-     "data": "2026-06-04",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Campos Hall",
-     "pax": 2485,
-     "formato": "Open Bar",
-     "volume": 413,
-     "litros": 359.4,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Campos do Jordão 2026 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1i7LgGKFBwst1hXxUdokNeuxyX0oSTDF-/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1SgGIW1_rgzI5PLQwqGn5Sd9yIZpUzB_5?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Gordon's",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 39
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 90
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray Royale",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 19
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Ketel One",
-       "categoria": "Vodka",
-       "ml": 1000,
-       "garrafas": 24
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Smirnoff",
-       "categoria": "Vodka",
-       "ml": 998,
-       "garrafas": 172
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Black Label",
-       "categoria": "Whisky",
-       "ml": 1000,
-       "garrafas": 4
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Gold Label",
-       "categoria": "Whisky",
-       "ml": 750,
-       "garrafas": 65
-      }
-     ],
-     "perfil": {
-      "faixa": "18-22",
-      "ticket": 346.13,
-      "fem": 52,
-      "masc": 48,
-      "idade_min": 18,
-      "idade_max": 22,
-      "idade_media": 20.0
-     },
-     "deck_id": "1i7LgGKFBwst1hXxUdokNeuxyX0oSTDF-",
-     "mercado": {
-      "evento_estoque": "Oboé Campos 04/06",
-      "rtd": {},
-      "cerveja": {
-       "un": 239.0,
-       "l": 81.7
-      },
-      "destilados": {
-       "Gin": {
-        "un": 147.8,
-        "l": 110.8
-       },
-       "Licor": {
-        "un": 109.0,
-        "l": 81.8
-       },
-       "Vodka": {
-        "un": 331.2,
-        "l": 330.9
-       },
-       "Whisky": {
-        "un": 69.0,
-        "l": 52.8
-       }
-      }
-     },
-     "volume_informado": 488
-    },
-    {
-     "evento": "Sertanejo De Inverno",
-     "data": "2026-06-05",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Campos Hall",
-     "pax": 1396,
-     "formato": "Bar Vendido",
-     "volume": 246,
-     "litros": 204.2,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Campos do Jordão 2026 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1i7LgGKFBwst1hXxUdokNeuxyX0oSTDF-/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1SgGIW1_rgzI5PLQwqGn5Sd9yIZpUzB_5?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 89
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Cîroc",
-       "categoria": "Vodka",
-       "ml": 750,
-       "garrafas": 48
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Ketel One",
-       "categoria": "Vodka",
-       "ml": 1000,
-       "garrafas": 42
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Smirnoff",
-       "categoria": "Vodka",
-       "ml": 998,
-       "garrafas": 1
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Black Label",
-       "categoria": "Whisky",
-       "ml": 1000,
-       "garrafas": 36
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Gold Label",
-       "categoria": "Whisky",
-       "ml": 750,
-       "garrafas": 30
-      }
-     ],
-     "perfil": {
-      "faixa": "25-30",
-      "ticket": 158.96,
-      "fem": 52,
-      "masc": 48,
-      "idade_min": 25,
-      "idade_max": 30,
-      "idade_media": 27.5
-     },
-     "deck_id": "1i7LgGKFBwst1hXxUdokNeuxyX0oSTDF-",
-     "mercado": {
-      "evento_estoque": "Sertanejo de Inverno 05/06",
-      "rtd": {},
-      "cerveja": {
-       "un": 1055.0,
-       "l": 353.8
-      },
-      "destilados": {
-       "Gin": {
-        "un": 89.1,
-        "l": 66.8
-       },
-       "Licor": {
-        "un": 21.6,
-        "l": 16.2
-       },
-       "Vodka": {
-        "un": 91.8,
-        "l": 79.7
-       },
-       "Whisky": {
-        "un": 66.2,
-        "l": 58.8
-       }
-      }
-     },
-     "volume_informado": 250
-    },
-    {
-     "evento": "Soul Campos",
-     "data": "2026-06-06",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Campos Hall",
-     "pax": 2338,
-     "formato": "Open Bar",
-     "volume": 297,
-     "litros": 259.6,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Campos do Jordão 2026 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1i7LgGKFBwst1hXxUdokNeuxyX0oSTDF-/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1SgGIW1_rgzI5PLQwqGn5Sd9yIZpUzB_5?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Gordon's",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 90
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 46
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Cîroc",
-       "categoria": "Vodka",
-       "ml": 750,
-       "garrafas": 2
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Ketel One",
-       "categoria": "Vodka",
-       "ml": 1000,
-       "garrafas": 50
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Smirnoff",
-       "categoria": "Vodka",
-       "ml": 998,
-       "garrafas": 80
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Black Label",
-       "categoria": "Whisky",
-       "ml": 1000,
-       "garrafas": 19
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Blonde",
-       "categoria": "Whisky",
-       "ml": 700,
-       "garrafas": 5
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Gold Label",
-       "categoria": "Whisky",
-       "ml": 750,
-       "garrafas": 5
-      }
-     ],
-     "perfil": {
-      "faixa": "18-25",
-      "ticket": 295.98,
-      "fem": 51,
-      "masc": 49,
-      "idade_min": 18,
-      "idade_max": 25,
-      "idade_media": 21.5
-     },
-     "deck_id": "1i7LgGKFBwst1hXxUdokNeuxyX0oSTDF-",
-     "mercado": {
-      "evento_estoque": "Soul Campos 06/06",
-      "rtd": {},
-      "cerveja": {
-       "un": 589.0,
-       "l": 205.8
-      },
-      "destilados": {
-       "Gin": {
-        "un": 136.0,
-        "l": 102.0
-       },
-       "Licor": {
-        "un": 94.5,
-        "l": 70.9
-       },
-       "Vodka": {
-        "un": 131.9,
-        "l": 131.3
-       },
-       "Whisky": {
-        "un": 28.8,
-        "l": 26.0
-       }
-      }
-     },
-     "volume_informado": 463
-    },
-    {
-     "evento": "Sussurro",
-     "data": "2026-06-12",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Vila Aragon",
-     "pax": 579,
-     "formato": "Open Bar",
-     "volume": 141,
-     "litros": 129.0,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Sussurro 12/06 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1lKfXybXRS1JJgz-T45Swxk6DxtuU4Z-C/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1cIcQMm4Eiq2o47eBlAdkjQKs1h-TZLEY?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 36
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Ketel One",
-       "categoria": "Vodka",
-       "ml": 1000,
-       "garrafas": 75
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Black Label",
-       "categoria": "Whisky",
-       "ml": 1000,
-       "garrafas": 20
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Blonde",
-       "categoria": "Whisky",
-       "ml": 700,
-       "garrafas": 10
-      }
-     ],
-     "perfil": {
-      "faixa": "18-23",
-      "ticket": 285.35,
-      "fem": 52,
-      "masc": 48,
-      "idade_min": 18,
-      "idade_max": 23,
-      "idade_media": 20.5
-     },
-     "deck_id": "1lKfXybXRS1JJgz-T45Swxk6DxtuU4Z-C",
-     "mercado": {
-      "evento_estoque": "Sussuro 12/06",
-      "rtd": {
-       "Xeque Mate": {
-        "un": 60.0,
-        "l": 21.7
-       },
-       "Smirnoff Ice": {
-        "un": 72.0,
-        "l": 19.4
-       }
-      },
-      "cerveja": {
-       "un": 227.0,
-       "l": 78.2
-      },
-      "destilados": {
-       "Gin": {
-        "un": 36.0,
-        "l": 27.0
-       },
-       "Licor": {
-        "un": 91.0,
-        "l": 68.2
-       },
-       "Vodka": {
-        "un": 81.0,
-        "l": 81.0
-       },
-       "Whisky": {
-        "un": 29.3,
-        "l": 26.4
-       }
-      }
-     },
-     "volume_informado": 142
-    },
-    {
-     "evento": "Retronejo",
-     "data": "2026-06-27",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Hangar Campo De Marte",
-     "pax": 4254,
-     "formato": "Open Bar",
-     "volume": 897,
-     "litros": 820.5,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Retronejo 27/06 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1_4sM_5CoH3noDcY_onsvh2MPIZWTqFRO/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1RvXkm8hiPpjufGIjDZ1eNWLC8zZ7wP1C?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 306
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Ketel One",
-       "categoria": "Vodka",
-       "ml": 1000,
-       "garrafas": 591
-      }
-     ],
-     "perfil": {
-      "faixa": "20-30",
-      "ticket": 367.73,
-      "fem": 58,
-      "masc": 42,
-      "idade_min": 20,
-      "idade_max": 30,
-      "idade_media": 25.0
-     },
-     "deck_id": "1_4sM_5CoH3noDcY_onsvh2MPIZWTqFRO",
-     "mercado": {
-      "evento_estoque": "Retronejo  27/06",
-      "rtd": {
-       "Skol Beats": {
-        "un": 912.0,
-        "l": 245.3
-       },
-       "Smirnoff Ice": {
-        "un": 768.0,
-        "l": 206.6
-       }
-      },
-      "cerveja": {
-       "un": 449.0,
-       "l": 1547.3
-      },
-      "destilados": {
-       "Gin": {
-        "un": 305.9,
-        "l": 229.4
-       },
-       "Licor": {
-        "un": 304.8,
-        "l": 228.6
-       },
-       "Whisky": {
-        "un": 263.1,
-        "l": 263.1
-       },
-       "Vodka": {
-        "un": 590.8,
-        "l": 590.8
-       }
-      }
-     },
-     "volume_informado": 900
-    },
-    {
-     "evento": "Blefe",
-     "data": "2026-07-25",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Teatro Mars",
-     "pax": 626,
-     "formato": "Open Bar",
-     "volume": 137,
-     "litros": 120.8,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Blefe 25/07- Diageo.pptx",
-      "url": "https://drive.google.com/file/d/16mF8Dv9fmFpNeYLaGFi6jcAB9iwiHjSq/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1_BfRX6jwuWVPPj1mw8urRBFPk74ETgkj?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 65
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Ketel One",
-       "categoria": "Vodka",
-       "ml": 1000,
-       "garrafas": 53
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Black Label",
-       "categoria": "Whisky",
-       "ml": 1000,
-       "garrafas": 19
+       "garrafas": 16
       }
      ],
      "perfil": {
       "faixa": "20-24",
-      "ticket": 350.23,
-      "fem": 58,
-      "masc": 42,
+      "ticket": 171.98,
+      "fem": 51,
+      "masc": 49,
       "idade_min": 20,
       "idade_max": 24,
       "idade_media": 22.0
      },
-     "deck_id": "16mF8Dv9fmFpNeYLaGFi6jcAB9iwiHjSq",
+     "deck_id": "1yr-UDgnaoLSUOMbbgjgd9V_zbcOXW5hf",
      "mercado": {
-      "evento_estoque": "Blefe 25/07",
-      "rtd": {},
+      "evento_estoque": "Boiler Deck 18/12",
+      "rtd": {
+       "Smirnoff Ice": {
+        "un": 138.0,
+        "l": 37.1
+       }
+      },
       "cerveja": {
-       "un": 154.0,
-       "l": 50.8
+       "un": 582.0,
+       "l": 192.1
       },
       "destilados": {
-       "Gin": {
-        "un": 64.9,
-        "l": 48.7
-       },
        "Licor": {
-        "un": 65.9,
-        "l": 49.4
+        "un": 3.9,
+        "l": 2.9
        },
-       "Whisky": {
-        "un": 28.4,
-        "l": 23.4
-       },
-       "Tequila": {
-        "un": 0.2,
-        "l": 0.2
+       "Gin": {
+        "un": 26.2,
+        "l": 19.6
        },
        "Vodka": {
-        "un": 53.0,
-        "l": 53.0
-       }
-      }
-     }
-    },
-    {
-     "evento": "Control",
-     "data": "2026-08-07",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Hangar Campo De Marte",
-     "pax": 3784,
-     "formato": "Open Bar",
-     "volume": 711,
-     "litros": 653.8,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Control 07/08 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1iSvFfTm4Lsq1JNqVTgz5dqyyhO-Q5GKE/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1jYxWi8i9KPZU6Uygo2UQdCtLjZ1Y-lDa?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 229
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Ketel One",
-       "categoria": "Vodka",
-       "ml": 1000,
-       "garrafas": 482
-      }
-     ],
-     "perfil": {
-      "faixa": "18-24",
-      "ticket": 353.28,
-      "fem": 58,
-      "masc": 42,
-      "idade_min": 18,
-      "idade_max": 24,
-      "idade_media": 21.0
-     },
-     "deck_id": "1iSvFfTm4Lsq1JNqVTgz5dqyyhO-Q5GKE",
-     "mercado": {
-      "evento_estoque": "Control 07/08",
-      "rtd": {
-       "Xeque Mate": {
-        "un": 299.0,
-        "l": 108.2
-       }
-      },
-      "cerveja": {
-       "un": 1037.0,
-       "l": 342.2
-      },
-      "destilados": {
-       "Gin": {
-        "un": 229.1,
-        "l": 171.8
-       },
-       "Licor": {
-        "un": 383.5,
-        "l": 289.6
-       },
-       "Cachaça": {
         "un": 26.7,
-        "l": 20.0
-       },
-       "Rum": {
-        "un": 0.7,
-        "l": 0.7
+        "l": 26.7
        },
        "Whisky": {
-        "un": 149.3,
-        "l": 149.3
-       },
-       "Vodka": {
-        "un": 482.3,
-        "l": 482.3
+        "un": 16.0,
+        "l": 16.0
        }
       }
      },
-     "volume_informado": 703
-    },
-    {
-     "evento": "Pot Pourri",
-     "data": "2026-08-08",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Casa Morumbi",
-     "pax": 537,
-     "formato": "Bar Vendido",
-     "volume": 109,
-     "litros": 95.8,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Pot Pourri 08/08 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/12RzoSGGkHB3brmkcfvm71oRE33m2rffY/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/10fp3BLgbmi8cYaNHT4JsO7wmnIN_hcYF?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 53
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Ketel One",
-       "categoria": "Vodka",
-       "ml": 1000,
-       "garrafas": 56
-      }
-     ],
-     "perfil": {
-      "faixa": "25-30",
-      "ticket": 169.91,
-      "fem": 55,
-      "masc": 45,
-      "idade_min": 25,
-      "idade_max": 30,
-      "idade_media": 27.5
-     },
-     "deck_id": "12RzoSGGkHB3brmkcfvm71oRE33m2rffY",
-     "mercado": {
-      "evento_estoque": "Pot-pourri 08/08",
-      "rtd": {
-       "Skol Beats": {
-        "un": 59.0,
-        "l": 15.9
-       }
-      },
-      "cerveja": {
-       "un": 642.0,
-       "l": 213.3
-      },
-      "destilados": {
-       "Cachaça": {
-        "un": 0.2,
-        "l": 0.2
-       },
-       "Gin": {
-        "un": 52.8,
-        "l": 39.6
-       },
-       "Licor": {
-        "un": 18.0,
-        "l": 13.5
-       },
-       "Vodka": {
-        "un": 55.6,
-        "l": 55.6
-       },
-       "Whisky": {
-        "un": 9.2,
-        "l": 9.2
-       }
-      }
-     },
-     "volume_informado": 121
-    },
-    {
-     "evento": "Boca Boca",
-     "data": "2026-08-22",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Hangar Campo De Marte",
-     "pax": 4043,
-     "formato": "Bar Vendido",
-     "volume": 368,
-     "litros": 324.0,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Boca Boca 22/08- Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1AGMbX0wJBd2O-D8JZMHZsKdL9Z7U4KTO/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1V-QD45oDNRPl4tTqbZxOrbDDUOQRnV9R?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 176
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Ketel One",
-       "categoria": "Vodka",
-       "ml": 1000,
-       "garrafas": 192
-      }
-     ],
-     "perfil": {
-      "faixa": "22-30",
-      "ticket": 172.84,
-      "fem": 55,
-      "masc": 45,
-      "idade_min": 22,
-      "idade_max": 30,
-      "idade_media": 26.0
-     },
-     "deck_id": "1AGMbX0wJBd2O-D8JZMHZsKdL9Z7U4KTO",
-     "mercado": {
-      "evento_estoque": "Boca Boca 22/08",
-      "rtd": {
-       "Xeque Mate": {
-        "un": 1894.0,
-        "l": 685.6
-       },
-       "Smirnoff Ice": {
-        "un": 408.0,
-        "l": 111.1
-       },
-       "Outros RTD de marca": {
-        "un": 30.0,
-        "l": 8.2
-       }
-      },
-      "cerveja": {
-       "un": 3462.0,
-       "l": 1142.5
-      },
-      "destilados": {
-       "Cachaça": {
-        "un": 6.6,
-        "l": 5.5
-       },
-       "Gin": {
-        "un": 175.5,
-        "l": 131.6
-       },
-       "Licor": {
-        "un": 59.3,
-        "l": 46.0
-       },
-       "Whisky": {
-        "un": 103.0,
-        "l": 103.0
-       },
-       "Vodka": {
-        "un": 191.8,
-        "l": 191.8
-       }
-      }
-     },
-     "volume_informado": 137
-    },
-    {
-     "evento": "Formatura Link",
-     "data": "2026-08-22",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Vila Dos Ipês",
-     "pax": 1434,
-     "formato": "Open Bar",
-     "volume": 423,
-     "litros": 324.8,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Formatura Link 22/08 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/18sryYe-VRFCWcu9MH1eA3Cs4TtQ6JFy_/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1dGDTuLWf3O2Gz1BU2QJHN-ZZ1p-RXLym?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 67
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Don Julio 1942",
-       "categoria": "Tequila",
-       "ml": 750,
-       "garrafas": 3
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Don Julio Blanco",
-       "categoria": "Tequila",
-       "ml": 750,
-       "garrafas": 12
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Cîroc",
-       "categoria": "Vodka",
-       "ml": 750,
-       "garrafas": 172
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Black Label",
-       "categoria": "Whisky",
-       "ml": 1000,
-       "garrafas": 30
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Blue Label",
-       "categoria": "Whisky",
-       "ml": 750,
-       "garrafas": 56
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Gold Label",
-       "categoria": "Whisky",
-       "ml": 750,
-       "garrafas": 83
-      }
-     ],
-     "perfil": {
-      "faixa": "18-55",
-      "ticket": 878.44,
-      "fem": 52,
-      "masc": 48,
-      "idade_min": 18,
-      "idade_max": 55,
-      "idade_media": 36.5
-     },
-     "deck_id": "18sryYe-VRFCWcu9MH1eA3Cs4TtQ6JFy_",
-     "mercado": {
-      "evento_estoque": "Formatura Link 22/08",
-      "rtd": {},
-      "cerveja": {
-       "un": 899.0,
-       "l": 294.9
-      },
-      "destilados": {
-       "Cachaça": {
-        "un": 9.6,
-        "l": 7.2
-       },
-       "Gin": {
-        "un": 67.1,
-        "l": 50.3
-       },
-       "Licor": {
-        "un": 115.4,
-        "l": 86.5
-       },
-       "Rum": {
-        "un": 5.0,
-        "l": 4.9
-       },
-       "Destilado": {
-        "un": 17.0,
-        "l": 10.4
-       },
-       "Tequila": {
-        "un": 14.9,
-        "l": 11.2
-       },
-       "Vodka": {
-        "un": 171.6,
-        "l": 128.7
-       },
-       "Whisky": {
-        "un": 169.1,
-        "l": 134.3
-       }
-      }
-     }
-    },
-    {
-     "evento": "Baile Da Breakfast",
-     "data": "2026-09-19",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Casa Morumbi",
-     "pax": 623,
-     "formato": "Open Bar",
-     "volume": 146,
-     "litros": 113.8,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Baile Da Breakfast  19/09 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1G0dcSYed59zqMuQ0g-2MGFFDkOMNznUR/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1bS87olw7a3OXLABOl9eX1r7DiJD09vuY?hl=pt-br"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Cîroc",
-       "categoria": "Vodka",
-       "ml": 750,
-       "garrafas": 84
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 45
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Black Label",
-       "categoria": "Whisky",
-       "ml": 1000,
-       "garrafas": 17
-      }
-     ],
-     "perfil": {
-      "faixa": "20-25",
-      "ticket": 485.61,
-      "fem": 59,
-      "masc": 41,
-      "idade_min": 20,
-      "idade_max": 25,
-      "idade_media": 22.5
-     },
-     "deck_id": "1G0dcSYed59zqMuQ0g-2MGFFDkOMNznUR",
-     "mercado": {
-      "evento_estoque": "Breakfast 19/09",
-      "rtd": {
-       "Smirnoff Ice": {
-        "un": 2.0,
-        "l": 0.5
-       }
-      },
-      "cerveja": {
-       "un": 154.0,
-       "l": 50.8
-      },
-      "destilados": {
-       "Vodka": {
-        "un": 83.8,
-        "l": 62.8
-       },
-       "Gin": {
-        "un": 44.6,
-        "l": 33.5
-       },
-       "Whisky": {
-        "un": 17.4,
-        "l": 17.4
-       },
-       "Licor": {
-        "un": 35.9,
-        "l": 26.9
-       }
-      }
-     },
-     "volume_informado": 149
-    },
-    {
-     "evento": "Sussurro",
-     "data": "2026-10-16",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Teatro Mars",
-     "pax": 616,
-     "formato": "Open Bar",
-     "volume": 145,
-     "litros": 136.0,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Sussurro 16/10 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1ig9Z7WSnApP0HRi1Wn0n-i5OoVQH7Wlu/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1q6M2f3XqCooQXeCADcxsygOl_XCPBTt1?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 36
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Ketel One",
-       "categoria": "Vodka",
-       "ml": 1000,
-       "garrafas": 91
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Black Label",
-       "categoria": "Whisky",
-       "ml": 1000,
-       "garrafas": 18
-      }
-     ],
-     "perfil": {
-      "faixa": "18-23",
-      "ticket": 282.17,
-      "fem": 55,
-      "masc": 45,
-      "idade_min": 18,
-      "idade_max": 23,
-      "idade_media": 20.5
-     },
-     "deck_id": "1ig9Z7WSnApP0HRi1Wn0n-i5OoVQH7Wlu",
-     "mercado": {
-      "evento_estoque": "Sussurro 16/10",
-      "rtd": {
-       "Smirnoff Ice": {
-        "un": 150.0,
-        "l": 40.4
-       }
-      },
-      "cerveja": {
-       "un": 339.0,
-       "l": 111.9
-      },
-      "destilados": {
-       "Gin": {
-        "un": 35.5,
-        "l": 26.6
-       },
-       "Licor": {
-        "un": 66.5,
-        "l": 49.9
-       },
-       "Vodka": {
-        "un": 91.4,
-        "l": 91.4
-       },
-       "Whisky": {
-        "un": 17.5,
-        "l": 17.5
-       }
-      }
-     },
-     "volume_informado": 146
-    },
-    {
-     "evento": "Pot Pourri",
-     "data": "2026-10-24",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Casa Morumbi",
-     "pax": 725,
-     "formato": "Bar Vendido",
-     "volume": 101,
-     "litros": 92.0,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Pot Pourri 24/10 - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1_QPEnYIEGnYxIS15k77pXJ2EAJh_pP7U/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/183Ox9uqdPmmxLtJgDWEM_geTmwOB3dL9?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Johnnie Walker Black Label",
-       "categoria": "Whisky",
-       "ml": 1000,
-       "garrafas": 6
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Ketel One",
-       "categoria": "Vodka",
-       "ml": 1000,
-       "garrafas": 59
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 36
-      }
-     ],
-     "perfil": {
-      "faixa": "24-30",
-      "ticket": 125.85,
-      "fem": 51,
-      "masc": 49,
-      "idade_min": 24,
-      "idade_max": 30,
-      "idade_media": 27.0
-     },
-     "deck_id": "1_QPEnYIEGnYxIS15k77pXJ2EAJh_pP7U",
-     "mercado": {
-      "evento_estoque": "Pot-pourri 24/10",
-      "rtd": {
-       "Skol Beats": {
-        "un": 108.0,
-        "l": 29.1
-       }
-      },
-      "cerveja": {
-       "un": 738.0,
-       "l": 244.7
-      },
-      "destilados": {
-       "Whisky": {
-        "un": 11.0,
-        "l": 11.0
-       },
-       "Vodka": {
-        "un": 59.0,
-        "l": 59.0
-       },
-       "Gin": {
-        "un": 35.5,
-        "l": 26.6
-       },
-       "Cachaça": {
-        "un": 1.6,
-        "l": 1.2
-       },
-       "Licor": {
-        "un": 12.3,
-        "l": 9.2
-       }
-      }
-     },
-     "volume_informado": 110
-    },
-    {
-     "evento": "Control",
-     "data": "2026-12-04",
-     "data_txt": "",
-     "marca": "Johnnie Walker",
-     "local": "Hangar Campo De Marte",
-     "pax": 2955,
-     "formato": "Open Bar",
-     "volume": 516,
-     "litros": 476.8,
-     "percapta_planilha": null,
-     "destaque": "",
-     "status": "",
-     "ativacao": "",
-     "observacao": "",
-     "pos_evento": {
-      "nome": "Control 04/12  - Diageo.pptx",
-      "url": "https://drive.google.com/file/d/1Ecl869UWpudPtNph6pEaI-g9R8DVBqgR/view"
-     },
-     "fotos": {
-      "nome": "Mídias",
-      "url": "https://drive.google.com/drive/folders/1YyLm9DdFC2L2tX49zsbJHRZnMpyCrYEn?usp=sharing"
-     },
-     "skus": [
-      {
-       "grupo": "Diageo",
-       "sku": "Tanqueray",
-       "categoria": "Gin",
-       "ml": 750,
-       "garrafas": 153
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Don Julio Blanco",
-       "categoria": "Tequila",
-       "ml": 750,
-       "garrafas": 4
-      },
-      {
-       "grupo": "Diageo",
-       "sku": "Ketel One",
-       "categoria": "Vodka",
-       "ml": 1000,
-       "garrafas": 359
-      }
-     ],
-     "perfil": {
-      "faixa": "18-24",
-      "ticket": 328.62,
-      "fem": 55,
-      "masc": 55,
-      "idade_min": 18,
-      "idade_max": 24,
-      "idade_media": 21.0
-     },
-     "deck_id": "1Ecl869UWpudPtNph6pEaI-g9R8DVBqgR",
-     "mercado": {
-      "evento_estoque": "Control 04/12",
-      "rtd": {
-       "Xeque Mate": {
-        "un": 230.0,
-        "l": 83.3
-       }
-      },
-      "cerveja": {
-       "un": 446.0,
-       "l": 147.2
-      },
-      "destilados": {
-       "Licor": {
-        "un": 195.6,
-        "l": 147.2
-       },
-       "Whisky": {
-        "un": 107.5,
-        "l": 107.5
-       },
-       "Cachaça": {
-        "un": 14.0,
-        "l": 10.5
-       },
-       "Gin": {
-        "un": 153.0,
-        "l": 114.8
-       },
-       "Tequila": {
-        "un": 4.0,
-        "l": 3.0
-       },
-       "Vodka": {
-        "un": 359.3,
-        "l": 359.3
-       }
-      }
-     },
-     "volume_informado": 703
+     "volume_informado": 85
     }
    ]
   },

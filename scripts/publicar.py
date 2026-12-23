@@ -340,7 +340,7 @@ def base_estoque(cfg):
     return _ESTOQUE[chave]
 
 
-def dados_contrato(c, ano, grid=None, estoque_cfg=None):
+def dados_contrato(c, ano, grid=None, estoque_cfg=None, marca=None):
     """Eventos e configuração de exibição de um contrato (ou de uma marca de contrato único)."""
     import fontes
     fonte = c.get("fonte") or {"tipo": "planilha", "planilha_id": c.get("planilha_id"), "aba": c.get("aba")}
@@ -358,6 +358,9 @@ def dados_contrato(c, ano, grid=None, estoque_cfg=None):
     estoque_cfg = c.get("estoque", estoque_cfg)
     if estoque_cfg and c.get("usar_estoque", True):
         eventos = fontes.aplicar_estoque(eventos, c, base_estoque(estoque_cfg))
+    if marca:
+        import dpen
+        eventos = dpen.aplicar(eventos, marca)
     return {
         "id": c.get("id") or c.get("slug"), "nome": c["nome"], "cor": c.get("cor", "#c8892b"),
         "unidade": c.get("unidade", {"rotulo": "L", "nome": "garrafas de 1 L", "ml": 1000}),
@@ -378,11 +381,11 @@ def publicar(m, grid=None):
         "atualizado_em": dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).isoformat(timespec="minutes"),
     }
     if m.get("contratos"):
-        payload["contratos"] = [dados_contrato(c, ano, None, m.get("estoque")) for c in m["contratos"]]
+        payload["contratos"] = [dados_contrato(c, ano, None, m.get("estoque"), m["slug"]) for c in m["contratos"]]
         n = sum(len(c["eventos"]) for c in payload["contratos"])
         resumo = " · ".join(f"{c['nome']} {len(c['eventos'])}" for c in payload["contratos"])
     else:
-        unico = dados_contrato(m, ano, grid, m.get("estoque"))
+        unico = dados_contrato(m, ano, grid, m.get("estoque"), m["slug"])
         payload.update({k: v for k, v in unico.items() if k not in ("id", "nome", "cor")})
         payload["marca"]["cor"] = unico["cor"]
         n, resumo = len(unico["eventos"]), ""

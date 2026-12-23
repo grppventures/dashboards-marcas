@@ -1,0 +1,308 @@
+{
+ "boca boca|2026-11-14": {
+  "evento": "Boca Boca",
+  "data": "2026-11-14",
+  "sessao": "14/11/2026 20:30 - 15/11/2026 06:30",
+  "faturamento": 504120.0,
+  "faturamento_bebidas": 441973.0,
+  "faturamento_marca": 131030.0,
+  "doses_bebidas": 11130,
+  "doses_marca": 2804,
+  "clientes": 2623,
+  "top": [
+   {
+    "produto": "VODKA + RED BULL",
+    "qtd": 1545,
+    "total": 67980.0,
+    "marca": false
+   },
+   {
+    "produto": "XEQUE MATE",
+    "qtd": 1219,
+    "total": 36570.0,
+    "marca": false
+   },
+   {
+    "produto": "GIN & RED BULL",
+    "qtd": 782,
+    "total": 34408.0,
+    "marca": false
+   },
+   {
+    "produto": "APEROL SPRITZ",
+    "qtd": 723,
+    "total": 33258.0,
+    "marca": false
+   },
+   {
+    "produto": "CORONA",
+    "qtd": 666,
+    "total": 14652.0,
+    "marca": false
+   }
+  ],
+  "top_faturamento": [
+   {
+    "produto": "VODKA + RED BULL",
+    "qtd": 1545,
+    "total": 67980.0,
+    "marca": false
+   },
+   {
+    "produto": "XEQUE MATE",
+    "qtd": 1219,
+    "total": 36570.0,
+    "marca": false
+   },
+   {
+    "produto": "GIN & RED BULL",
+    "qtd": 782,
+    "total": 34408.0,
+    "marca": false
+   },
+   {
+    "produto": "APEROL SPRITZ",
+    "qtd": 723,
+    "total": 33258.0,
+    "marca": false
+   },
+   {
+    "produto": "KETEL ONE & RED BULL ZERO",
+    "qtd": 439,
+    "total": 19304.0,
+    "marca": true
+   }
+  ],
+  "top_marca": [
+   {
+    "produto": "KETEL ONE & RED BULL ZERO",
+    "qtd": 439,
+    "total": 19304.0
+   },
+   {
+    "produto": "TANQUERAY FITZGERALD",
+    "qtd": 407,
+    "total": 18722.0
+   },
+   {
+    "produto": "TANQUERAY & TÔNICA",
+    "qtd": 298,
+    "total": 12218.0
+   },
+   {
+    "produto": "SMIRNOFF ICE",
+    "qtd": 283,
+    "total": 7075.0
+   },
+   {
+    "produto": "JHONNIE BLACK PENICILIN",
+    "qtd": 191,
+    "total": 8788.0
+   }
+  ]
+ },
+ "mimosa|2026-11-28": {
+  "evento": "Mimosa",
+  "data": "2026-11-28",
+  "sessao": "28/11/2026 17:30 - 29/11/2026 03:30",
+  "faturamento": 56434.0,
+  "faturamento_bebidas": 51327.0,
+  "faturamento_marca": 16730.0,
+  "doses_bebidas": 1391,
+  "doses_marca": 389,
+  "clientes": 314,
+  "top": [
+   {
+    "produto": "HEINEKEN",
+    "qtd": 304,
+    "total": 6688.0,
+    "marca": false
+   },
+   {
+    "produto": "VODKA + RED BULL",
+    "qtd": 144,
+    "total": 6336.0,
+    "marca": false
+   },
+   {
+    "produto": "FITZGERALD",
+    "qtd": 108,
+    "total": 4968.0,
+    "marca": true
+   },
+   {
+    "produto": "APEROL SPRITZ",
+    "qtd": 107,
+    "total": 4922.0,
+    "marca": false
+   },
+   {
+    "produto": "AMSTEL",
+    "qtd": 57,
+    "total": 1140.0,
+    "marca": false
+   }
+  ],
+  "top_faturamento": [
+   {
+    "produto": "HEINEKEN",
+    "qtd": 304,
+    "total": 6688.0,
+    "marca": false
+   },
+   {
+    "produto": "VODKA + RED BULL",
+    "qtd": 144,
+    "total": 6336.0,
+    "marca": false
+   },
+   {
+    "produto": "FITZGERALD",
+    "qtd": 108,
+    "total": 4968.0,
+    "marca": true
+   },
+   {
+    "produto": "APEROL SPRITZ",
+    "qtd": 107,
+    "total": 4922.0,
+    "marca": false
+   },
+   {
+    "produto": "BLACK LABEL ÁGUA DE COCO",
+    "qtd": 54,
+    "total": 2484.0,
+    "marca": true
+   }
+  ],
+  "top_marca": [
+   {
+    "produto": "FITZGERALD",
+    "qtd": 108,
+    "total": 4968.0
+   },
+   {
+    "produto": "BLACK LABEL ÁGUA DE COCO",
+    "qtd": 54,
+    "total": 2484.0
+   },
+   {
+    "produto": "DOSE VODKA KETEL ONE",
+    "qtd": 54,
+    "total": 2052.0
+   },
+   {
+    "produto": "KETEL ONE & CRANBERRY",
+    "qtd": 46,
+    "total": 1886.0
+   },
+   {
+    "produto": "PENICILLIN",
+    "qtd": 31,
+    "total": 1426.0
+   }
+  ]
+ },
+ "xamego|2026-11-27": {
+  "evento": "Xamego",
+  "data": "2026-11-27",
+  "sessao": "27/11/2026 21:00 - 28/11/2026 06:00",
+  "faturamento": 97223.0,
+  "faturamento_bebidas": 85496.0,
+  "faturamento_marca": 69046.0,
+  "doses_bebidas": 478,
+  "doses_marca": 222,
+  "clientes": 177,
+  "top": [
+   {
+    "produto": "VODKA + RED BULL",
+    "qtd": 103,
+    "total": 4532.0,
+    "marca": false
+   },
+   {
+    "produto": "DOSE VODKA KETEL ONE",
+    "qtd": 47,
+    "total": 1786.0,
+    "marca": true
+   },
+   {
+    "produto": "KETEL ONE + 5 SOFTS",
+    "qtd": 35,
+    "total": 22750.0,
+    "marca": true
+   },
+   {
+    "produto": "TROPICAL GIN",
+    "qtd": 35,
+    "total": 1540.0,
+    "marca": false
+   },
+   {
+    "produto": "CIROC + 5 SOFTS",
+    "qtd": 33,
+    "total": 23430.0,
+    "marca": true
+   }
+  ],
+  "top_faturamento": [
+   {
+    "produto": "CIROC + 5 SOFTS",
+    "qtd": 33,
+    "total": 23430.0,
+    "marca": true
+   },
+   {
+    "produto": "KETEL ONE + 5 SOFTS",
+    "qtd": 35,
+    "total": 22750.0,
+    "marca": true
+   },
+   {
+    "produto": "TANQUERAY + 5 SOFTS",
+    "qtd": 15,
+    "total": 9750.0,
+    "marca": true
+   },
+   {
+    "produto": "BLACK LABEL + 5 SOFTS",
+    "qtd": 12,
+    "total": 8040.0,
+    "marca": true
+   },
+   {
+    "produto": "VODKA + RED BULL",
+    "qtd": 103,
+    "total": 4532.0,
+    "marca": false
+   }
+  ],
+  "top_marca": [
+   {
+    "produto": "DOSE VODKA KETEL ONE",
+    "qtd": 47,
+    "total": 1786.0
+   },
+   {
+    "produto": "KETEL ONE + 5 SOFTS",
+    "qtd": 35,
+    "total": 22750.0
+   },
+   {
+    "produto": "CIROC + 5 SOFTS",
+    "qtd": 33,
+    "total": 23430.0
+   },
+   {
+    "produto": "DOSE WHISKY BLACK LABEL",
+    "qtd": 18,
+    "total": 684.0
+   },
+   {
+    "produto": "TANQUERAY + 5 SOFTS",
+    "qtd": 15,
+    "total": 9750.0
+   }
+  ]
+ }
+}
